@@ -1,0 +1,12 @@
+{
+  "schema": "bank-experiment/1.0",
+  "name": "pilot-account-delay",
+  "seed": 20261027,
+  "warmup_seconds": 10,
+  "duration_seconds": 60,
+  "max_in_flight": 8,
+  "max_dispatch_lag_ms": 250,
+  "mix": {"transfer": 0.6, "balance": 0.25, "history": 0.15},
+  "traffic": [{"start_seconds": 0, "end_seconds": 60, "rps": 1}],
+  "fault": {"kind": "delay", "target": "bank-account", "start_seconds": 20, "duration_seconds": 15, "delay_ms": 700}
+}

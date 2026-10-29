@@ -1,0 +1,11 @@
+{
+  "schema": "bank-experiment/1.0", "name": "probe-variable-traffic", "seed": 7,
+  "warmup_seconds": 5, "duration_seconds": 30, "max_in_flight": 8,
+  "mix": {"transfer": 0.6, "balance": 0.25, "history": 0.15},
+  "traffic": [
+    {"start_seconds": 0, "end_seconds": 10, "rps": 1},
+    {"start_seconds": 10, "end_seconds": 20, "rps": 2},
+    {"start_seconds": 20, "end_seconds": 30, "rps": 1}
+  ],
+  "fault": null
+}

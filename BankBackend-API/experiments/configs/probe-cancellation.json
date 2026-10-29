@@ -1,0 +1,11 @@
+{
+  "schema": "bank-experiment/1.0",
+  "name": "probe-cancellation",
+  "seed": 7,
+  "warmup_seconds": 5,
+  "duration_seconds": 30,
+  "max_in_flight": 4,
+  "mix": {"transfer": 0.6, "balance": 0.25, "history": 0.15},
+  "traffic": [{"start_seconds": 0, "end_seconds": 30, "rps": 1}],
+  "fault": {"kind": "delay", "target": "bank-account", "start_seconds": 5, "duration_seconds": 10, "delay_ms": 700}
+}
