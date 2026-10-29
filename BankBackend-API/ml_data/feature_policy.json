@@ -1,0 +1,21 @@
+{
+  "schema": "telemetry-features/1.1",
+  "bank_server_scope": "Microsoft.AspNetCore",
+  "window_seconds": 10,
+  "history_seconds": 60,
+  "max_metric_gap_seconds": 12,
+  "minimum_quantile_observations": 5,
+  "minimum_prototype_training_windows_per_service": 30,
+  "bank_candidate_features": [
+    "cpu_cores", "memory_bytes", "request_rate", "trace_latency_p50_seconds",
+    "trace_error_fraction", "history_cpu_cores", "history_trace_latency_p50_seconds"
+  ],
+  "bank_services": ["bank-account", "bank-customer", "bank-gateway", "bank-risk", "bank-transfer"],
+  "rcaeval_native_metrics": ["cpu", "mem", "load", "workload", "error", "latency", "latency-50", "latency-90", "diskio", "socket"],
+  "availability": "event-time; completed spans and metric timestamps at or before decision time; real ingestion delay is not reconstructed",
+  "empty_or_unknown": "null, never zero-filled or backward-filled",
+  "bank_window_role": "from session partition; healthy training candidates only; development pilots excluded from fitting",
+  "rcaeval_training": "only complete windows ending strictly before injection in train-role cases",
+  "test_policy": "no fitting, feature selection, thresholds or parameter changes from test values",
+  "prototype_minimum_note": "Engineering fit-readiness check only; not independent-sample sufficiency or statistical power"
+}
