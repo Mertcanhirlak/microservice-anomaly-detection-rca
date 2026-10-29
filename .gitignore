@@ -1,35 +1,37 @@
-## [Visual Studio]
-.vs/
-*.user
-*.userosscache
-*.sln.doccache
-
-## [Build Outputs]
-bin/
-obj/
-[Bb]in/
-[Oo]bj/
-publish/
-
-## [NuGet]
-.nuget/
-packages/
-*.nupkg
-
-## [Environment Secrets]
+# Local runtimes, caches and credentials
+/tmp/
+.venv/
+venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 appsettings.Development.json
-# appsettings.json (Genellikle template paylasilir ama kolaylik icin acik birakiyoruz)
-
-## [Logs]
-BankBackend/Logs/
-!BankBackend/Logs/example_log.txt
-*.log
-PROJE_TEKNIK_REHBER.md
-
-## [OS Files]
+.vs/
 .DS_Store
 Thumbs.db
 
-## [Database]
-*.db
+# Generated application output
+**/bin/
+**/obj/
+**/TestResults/
+*.log
+*.dump
 *.localdb
+*.db
+
+# Downloaded third-party telemetry and live experiment state stay local.
+/research/samples/
+/BankBackend-API/experiments/control/
+/BankBackend-API/experiments/receipts/
+/BankBackend-API/experiments/archive/
+/BankBackend-API/experiments/runs/
+/BankBackend-API/experiments/studies/
+/BankBackend-API/datasets/prepared/
+/BankBackend-API/datasets/features/
+/BankBackend-API/models/runs/
+
+# Small, explicitly selected frozen model/evaluation snapshots are added
+# separately; this does not include raw telemetry or generated datasets.

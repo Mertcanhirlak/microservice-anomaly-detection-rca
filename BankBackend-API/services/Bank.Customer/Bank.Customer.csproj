@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.33" />
+    <PackageReference Include="Npgsql" Version="8.0.6" />
+    <PackageReference Include="StackExchange.Redis" Version="2.10.1" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.1" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.20.1" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.20.1" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+    <Compile Include="../../BankBackend/Infrastructure/ServiceTelemetry.cs" Link="Infrastructure/ServiceTelemetry.cs" />
+    <Compile Include="../../BankBackend/Infrastructure/ServiceFaultMiddleware.cs" Link="Infrastructure/ServiceFaultMiddleware.cs" />
+    <Compile Include="../../BankBackend/Infrastructure/ServiceCalls.cs" Link="Infrastructure/ServiceCalls.cs" />
+    <Compile Include="../../BankBackend/Services/CacheService.cs" Link="Services/CacheService.cs" />
+    <Compile Include="../../BankBackend/Interfaces/ICacheService.cs" Link="Services/ICacheService.cs" />
+  </ItemGroup>
+</Project>

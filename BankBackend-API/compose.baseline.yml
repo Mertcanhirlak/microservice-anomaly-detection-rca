@@ -1,0 +1,55 @@
+name: mikroservis-ml-baseline
+
+services:
+  bank-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: baseline-local-only
+      POSTGRES_DB: bank_db
+    ports:
+      - "127.0.0.1:15433:5432"
+    volumes:
+      - baseline-db:/var/lib/postgresql/data
+      - ./init_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed_data.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./BankBackend/db_setup.sql:/docker-entrypoint-initdb.d/03-functions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.11-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  bank-api:
+    image: mikroservis-ml/bank-baseline:local
+    build:
+      context: ./BankBackend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__BankConnection: Host=bank-db;Database=bank_db;Username=postgres;Password=baseline-local-only
+      ConnectionStrings__RedisConnection: redis:6379
+      JwtSettings__Secret: Baseline-Local-Demo-Signing-Key-At-Least-32-Characters
+      AiSettings__OpenAiKey: ""
+      Baseline__ConsoleLoggingOnly: "true"
+    depends_on:
+      bank-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  baseline-db:

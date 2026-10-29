@@ -1,0 +1,16 @@
+**/bin
+**/obj
+**/Logs
+**/TestResults
+.git
+.vs
+validation
+experiments/control
+experiments/receipts
+experiments/archive
+experiments/runs
+experiments/studies
+datasets/prepared
+datasets/features
+models/runs
+**/appsettings.Development.json

@@ -1,0 +1,196 @@
+name: mikroservis-ml-services
+
+x-app-environment: &app-environment
+  ASPNETCORE_ENVIRONMENT: Development
+  ASPNETCORE_URLS: http://+:8080
+  Telemetry__Enabled: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+  JwtSettings__Secret: Microservices-Local-Demo-Signing-Key-At-Least-32-Characters
+  JwtSettings__Issuer: BankBackend
+  JwtSettings__Audience: BankFrontend
+  Services__InternalKey: Local-Service-Demo-Key-At-Least-32-Characters
+  FaultInjection__Enabled: "true"
+  FaultInjection__Directory: /experiment-control
+  FaultInjection__ReceiptDirectory: /experiment-receipts
+
+x-experiment-volumes: &experiment-volumes
+  - ./experiments/control:/experiment-control:ro
+  - ./experiments/receipts:/experiment-receipts
+
+services:
+  account-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: services-local-only
+      POSTGRES_DB: bank_accounts
+    ports:
+      - "127.0.0.1:15434:5432"
+    volumes:
+      - account-db:/var/lib/postgresql/data
+      - ./infrastructure/sql/account/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./infrastructure/sql/04-transfer-requests.sql:/docker-entrypoint-initdb.d/04-receipts.sql:ro
+      - ./infrastructure/sql:/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_accounts"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  customer-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: customer-admin-local-only
+      POSTGRES_DB: bank_customers
+    volumes:
+      - customer-db:/var/lib/postgresql/data
+      - ./infrastructure/sql/customer/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_customers"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  risk-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: risk-admin-local-only
+      POSTGRES_DB: bank_risk
+    volumes:
+      - risk-db:/var/lib/postgresql/data
+      - ./infrastructure/sql/risk/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_risk"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.11-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  bank-account:
+    image: mikroservis-ml/bank-account:local
+    build:
+      context: ./BankBackend
+      dockerfile: Dockerfile
+    environment:
+      <<: *app-environment
+      ConnectionStrings__BankConnection: Host=account-db;Database=bank_accounts;Username=account_app;Password=account-app-local-only
+      AiSettings__OpenAiKey: ""
+      Baseline__ConsoleLoggingOnly: "true"
+      Microservices__Enabled: "true"
+      Microservices__SeparatedData: "true"
+      FaultInjection__Enabled: "true"
+      FaultInjection__ControlFile: /experiment-control/account-fault.json
+    volumes: *experiment-volumes
+    depends_on:
+      account-db:
+        condition: service_healthy
+      customer-db:
+        condition: service_healthy
+
+  bank-customer:
+    image: mikroservis-ml/bank-customer:local
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      args:
+        PROJECT: services/Bank.Customer/Bank.Customer.csproj
+    command: ["Bank.Customer.dll"]
+    volumes: *experiment-volumes
+    environment:
+      <<: *app-environment
+      ConnectionStrings__CustomerConnection: Host=customer-db;Database=bank_customers;Username=customer_app;Password=customer-app-local-only
+      ConnectionStrings__RedisConnection: redis:6379
+    depends_on:
+      customer-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  bank-risk:
+    image: mikroservis-ml/bank-risk:local
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      args:
+        PROJECT: services/Bank.Risk/Bank.Risk.csproj
+    command: ["Bank.Risk.dll"]
+    volumes: *experiment-volumes
+    environment:
+      <<: *app-environment
+      ConnectionStrings__RiskConnection: Host=risk-db;Database=bank_risk;Username=risk_app;Password=risk-app-local-only
+    depends_on:
+      risk-db:
+        condition: service_healthy
+
+  bank-transfer:
+    image: mikroservis-ml/bank-transfer:local
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      args:
+        PROJECT: services/Bank.Transfer/Bank.Transfer.csproj
+    command: ["Bank.Transfer.dll"]
+    volumes: *experiment-volumes
+    environment:
+      <<: *app-environment
+      Services__AccountUrl: http://bank-account:8080/
+    depends_on:
+      - bank-account
+      - bank-customer
+      - bank-risk
+
+  bank-gateway:
+    image: mikroservis-ml/bank-gateway:local
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      args:
+        PROJECT: services/Bank.Gateway/Bank.Gateway.csproj
+    command: ["Bank.Gateway.dll"]
+    volumes: *experiment-volumes
+    environment:
+      <<: *app-environment
+    ports:
+      - "127.0.0.1:18081:8080"
+    depends_on:
+      - bank-transfer
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.164.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./infrastructure/telemetry/collector.yml:/etc/otelcol/config.yaml:ro
+      - ./experiments/archive:/archive
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.22.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=24h"]
+    volumes:
+      - ./infrastructure/telemetry/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus:/prometheus
+    ports:
+      - "127.0.0.1:19090:9090"
+    depends_on:
+      - otel-collector
+
+volumes:
+  account-db:
+  customer-db:
+  risk-db:
+  prometheus:

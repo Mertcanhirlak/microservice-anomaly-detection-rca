@@ -1,0 +1,44 @@
+name: .NET Build and Test
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: baseline-test-only
+          POSTGRES_DB: bank_tests
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bank_tests"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Restore dependencies
+      run: dotnet restore BankBackend.sln
+
+    - name: Build
+      run: dotnet build BankBackend.sln --no-restore -c Release
+
+    - name: Test
+      env:
+        BANK_TEST_CONNECTION: Host=localhost;Port=5432;Database=bank_tests;Username=postgres;Password=baseline-test-only
+      run: dotnet test BankBackend.Tests/BankBackend.Tests.csproj --no-build --no-restore -c Release --verbosity normal
