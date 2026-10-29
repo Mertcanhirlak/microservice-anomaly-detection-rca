@@ -1,0 +1,320 @@
+{
+  "started_at_utc": "2026-10-28T08:57:02.554631+00:00",
+  "checks": [
+    {
+      "name": "JWT required /api/musteriler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "JWT required /api/RiskMasasi",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no customer table in account public schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account role cannot access archived customer data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "internal key required bank-customer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "internal key required bank-risk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "internal key required bank-account",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account login controller removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account customer controller removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account risk controller removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create customer in customer service",
+      "passed": true,
+      "detail": 201
+    },
+    {
+      "name": "customer create response has no password",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer persisted only in customer DB",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot list all customers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot read risk desk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot promote own role",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "admin role JSON contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer update preserves password when omitted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "login remains valid after profile update",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create isolated fixture account",
+      "passed": true,
+      "detail": 201
+    },
+    {
+      "name": "create isolated fixture account",
+      "passed": true,
+      "detail": 201
+    },
+    {
+      "name": "account name from customer HTTP directory",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account projection has no password",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot read another account",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot read another history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot withdraw from another account",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer cannot assign own opening balance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "metadata update cannot overwrite balance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "large transfer passes all five services",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "committed transfer eventually produces risk alert",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "large transfer retry succeeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "large transfer retry succeeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "large transfer retry succeeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "risk alert remains unique after transfer retries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "transfer applied only once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate event delivery accepted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate event creates no second risk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same event ID different payload conflicts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "admin aggregates customer and account HTTP summaries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "risk statistics HTTP composition",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "risk unavailable rejects new transfer before debit",
+      "passed": true,
+      "detail": {
+        "status": 504
+      }
+    },
+    {
+      "name": "risk precheck failure leaves balance unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed ATM movement survives risk outage",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "risk delivery remains in persistent queue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "risk recovery delivers committed event exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "risk queue drains after recovery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer unavailable prevents transfer",
+      "passed": true,
+      "detail": {
+        "status": 504
+      }
+    },
+    {
+      "name": "customer outage leaves balance unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "customer service recovers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deactivate customer with existing accounts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deactivation preserves accounts and balance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deactivation preserves transaction history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deactivated customer cannot log in",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old JWT cannot transfer after deactivation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old JWT cannot withdraw after deactivation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deactivated profile hidden from active list",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "admin can still resolve archived account owner",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "service_events": [
+    {
+      "recorded_at_utc": "2026-10-28T08:57:16.113314+00:00",
+      "action": "stop",
+      "service": "bank-risk"
+    },
+    {
+      "recorded_at_utc": "2026-10-28T08:57:22.232477+00:00",
+      "action": "start",
+      "service": "bank-risk"
+    },
+    {
+      "recorded_at_utc": "2026-10-28T08:57:28.270017+00:00",
+      "action": "stop",
+      "service": "bank-customer"
+    },
+    {
+      "recorded_at_utc": "2026-10-28T08:57:33.462622+00:00",
+      "action": "start",
+      "service": "bank-customer"
+    }
+  ],
+  "five_service_trace_id": "a59965423c455d38ae9af1a6c2b27610",
+  "passed": true,
+  "cleanup": "passed",
+  "finished_at_utc": "2026-10-28T08:57:42.935719+00:00"
+}

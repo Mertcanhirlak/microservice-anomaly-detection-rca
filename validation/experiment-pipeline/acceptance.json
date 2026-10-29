@@ -1,0 +1,468 @@
+{
+  "recorded_at_utc": "2026-10-27T18:37:10.824002+00:00",
+  "sessions": [
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T181153Z-pilot-healthy-b7c5f117",
+      "run_id": "b7c5f117-5a29-4d09-9e96-47a58de96d2b",
+      "name": "pilot-healthy",
+      "plan_sha256": "c2063f55c549df973b3c09da1f2791f1e31b176fc6ed365785cd9a3ca9234f60",
+      "status": "completed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": true,
+        "status": "completed",
+        "artifacts": 11,
+        "errors": []
+      },
+      "measured_requests": 60,
+      "http_status_counts": {
+        "200": 60
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 63.0,
+        "p95": 109.0
+      },
+      "spans": 893,
+      "metric_points": 4586,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 37
+      },
+      "execution_error": null,
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T181536Z-pilot-account-delay-63b644cb",
+      "run_id": "63b644cb-c72c-4e2f-9eb7-deb08773535b",
+      "name": "pilot-account-delay",
+      "plan_sha256": "c2063f55c549df973b3c09da1f2791f1e31b176fc6ed365785cd9a3ca9234f60",
+      "status": "completed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": true,
+        "status": "completed",
+        "artifacts": 12,
+        "errors": []
+      },
+      "measured_requests": 60,
+      "http_status_counts": {
+        "200": 60
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 78.0,
+        "p95": 797.0
+      },
+      "spans": 893,
+      "metric_points": 4943,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 37
+      },
+      "execution_error": null,
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182127Z-pilot-transfer-error-1a769f94",
+      "run_id": "1a769f94-c950-4a60-9fd4-db53d0ca9e99",
+      "name": "pilot-transfer-error",
+      "plan_sha256": "c2063f55c549df973b3c09da1f2791f1e31b176fc6ed365785cd9a3ca9234f60",
+      "status": "failed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": false,
+        "status": "failed",
+        "artifacts": 12,
+        "errors": [
+          "request_plan_not_fully_observed",
+          "no_successful_transfer",
+          "insufficient_service_metric_coverage",
+          "fault_application_not_confirmed",
+          "session_did_not_finish_normally"
+        ]
+      },
+      "measured_requests": 0,
+      "http_status_counts": {},
+      "trace_root_coverage": null,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "spans": 50,
+      "metric_points": 1144,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 2
+      },
+      "execution_error": "[WinError 5] EriÅŸim engellendi: 'C:\\\\Users\\\\ramze\\\\OneDrive\\\\Desktop\\\\mikroservis_ml\\\\BankBackend-API\\\\experiments\\\\control\\\\transfer-fault.json.3bd4fd4387af4614a341856cbbb451f0.tmp' -> 'C:\\\\Users\\\\ramze\\\\OneDrive\\\\Desktop\\\\mikroservis_ml\\\\BankBackend-API\\\\experiments\\\\control\\\\transfer-fault.json'",
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182550Z-pilot-transfer-error-5e27469d",
+      "run_id": "5e27469d-e19a-4381-81df-aa3b6bd5ad23",
+      "name": "pilot-transfer-error",
+      "plan_sha256": "c2063f55c549df973b3c09da1f2791f1e31b176fc6ed365785cd9a3ca9234f60",
+      "status": "failed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": false,
+        "status": "failed",
+        "artifacts": 11,
+        "errors": [
+          "request_plan_not_fully_observed",
+          "no_successful_transfer",
+          "insufficient_service_metric_coverage",
+          "fault_application_not_confirmed",
+          "session_did_not_finish_normally"
+        ]
+      },
+      "measured_requests": 0,
+      "http_status_counts": {},
+      "trace_root_coverage": null,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "spans": 0,
+      "metric_points": 858,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 0
+      },
+      "execution_error": "Fault control ownership changed",
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182643Z-pilot-transfer-error-32cfa7ae",
+      "run_id": "32cfa7ae-67c3-4c1e-9b24-a25fad0b2415",
+      "name": "pilot-transfer-error",
+      "plan_sha256": "c2063f55c549df973b3c09da1f2791f1e31b176fc6ed365785cd9a3ca9234f60",
+      "status": "completed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": true,
+        "status": "completed",
+        "artifacts": 13,
+        "errors": []
+      },
+      "measured_requests": 60,
+      "http_status_counts": {
+        "200": 52,
+        "503": 8
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 62.0,
+        "p95": 109.0
+      },
+      "spans": 789,
+      "metric_points": 5144,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 29
+      },
+      "execution_error": null,
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182922Z-probe-variable-traffic-5a140d91",
+      "run_id": "5a140d91-8673-4ed4-a4cc-e85c2326fd32",
+      "name": "probe-variable-traffic",
+      "plan_sha256": "f95baa9e1e3ce0a7362547b74dae38925070bc1307d4ffaf06740173527ca1f0",
+      "status": "completed",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": true,
+        "status": "completed",
+        "artifacts": 12,
+        "errors": []
+      },
+      "measured_requests": 40,
+      "http_status_counts": {
+        "200": 40
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 62.0,
+        "p95": 109.0
+      },
+      "spans": 585,
+      "metric_points": 3011,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 25
+      },
+      "execution_error": null,
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T183115Z-probe-cancellation-4fe9aa27",
+      "run_id": "4fe9aa27-42d4-45db-9682-79da07f98c01",
+      "name": "probe-cancellation",
+      "plan_sha256": "e947bd875e469b015c00843ca8efff44029a38aa5df70cf71db95046ca37e8b3",
+      "status": "aborted",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": false,
+        "status": "aborted",
+        "artifacts": 13,
+        "errors": [
+          "request_plan_not_fully_observed",
+          "session_did_not_finish_normally"
+        ]
+      },
+      "measured_requests": 8,
+      "http_status_counts": {
+        "200": 8
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 94.0,
+        "p95": 797.0
+      },
+      "spans": 158,
+      "metric_points": 1614,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 6
+      },
+      "execution_error": "Requested cancellation probe",
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T183224Z-probe-cancellation-b204d51f",
+      "run_id": "b204d51f-c354-4d64-8f35-36afb20bed55",
+      "name": "probe-cancellation",
+      "plan_sha256": "e947bd875e469b015c00843ca8efff44029a38aa5df70cf71db95046ca37e8b3",
+      "status": "recovered_partial",
+      "validation": {
+        "integrity_passed": true,
+        "quality_passed": false,
+        "status": "recovered_partial",
+        "artifacts": 11,
+        "errors": [
+          "request_plan_not_fully_observed",
+          "unplanned_gateway_traffic_during_measurement",
+          "fault_application_not_confirmed",
+          "prometheus_snapshot_missing",
+          "session_did_not_finish_normally"
+        ]
+      },
+      "measured_requests": 8,
+      "http_status_counts": {
+        "200": 8
+      },
+      "trace_root_coverage": 1.0,
+      "generator_drops": 0,
+      "latency_ms": {
+        "p50": 94.0,
+        "p95": 781.0
+      },
+      "spans": 162,
+      "metric_points": 1852,
+      "cleanup": {
+        "passed": true,
+        "accounts_removed": 2,
+        "events_removed": 6
+      },
+      "execution_error": "Recovered after process termination; this is not a completed session",
+      "service_images": {
+        "bank-account": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+        "bank-customer": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+        "bank-gateway": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+        "bank-risk": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+        "bank-transfer": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753"
+      }
+    }
+  ],
+  "three_pilots_have_same_request_plan": true,
+  "all_pilots_have_same_application_images": true,
+  "database_after_cleanup": {
+    "account": {
+      "accounts": 3,
+      "movements": 1,
+      "receipts": 0,
+      "outbox": 0,
+      "test_schemas": 0
+    },
+    "customer": {
+      "customers": 3,
+      "active_customers": 3
+    },
+    "risk": {
+      "alerts": 0,
+      "processed_events": 0
+    }
+  },
+  "database_matches_initial_seed": true,
+  "cancellation_recorded_invalid_and_cleaned": true,
+  "proof_results": {
+    "active-run-guard": true,
+    "crash-recovery": true,
+    "persistence": true
+  },
+  "dotnet_tests": {
+    "total": "33",
+    "executed": "33",
+    "passed": "33",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "http_regression": {
+    "acceptance.json": {
+      "passed": true,
+      "checks": 61
+    },
+    "service-ownership-acceptance.json": {
+      "passed": true,
+      "checks": 57
+    }
+  },
+  "controls_inactive": true,
+  "lock_absent": true,
+  "stack": {
+    "account-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-27T17:22:19.472412775Z",
+      "status": "running"
+    },
+    "bank-account": {
+      "image_id": "sha256:5b13674fb07363d9f77ee0048dbe0f1cfa199c1f5f22864196756ece5919b9b7",
+      "image_tag": "mikroservis-ml/bank-account:local",
+      "started_at": "2026-10-27T18:00:44.334810019Z",
+      "status": "running"
+    },
+    "bank-customer": {
+      "image_id": "sha256:20c8cf35d2f9e92d3df58660080308561f7ee4d693e5eddd8d386ba5dbdaebed",
+      "image_tag": "mikroservis-ml/bank-customer:local",
+      "started_at": "2026-10-27T18:35:57.643048972Z",
+      "status": "running"
+    },
+    "bank-gateway": {
+      "image_id": "sha256:dd9f2101fbcececdd72417c369212a6af052155634732ada2090fae5bed4b156",
+      "image_tag": "mikroservis-ml/bank-gateway:local",
+      "started_at": "2026-10-27T18:00:45.193260617Z",
+      "status": "running"
+    },
+    "bank-risk": {
+      "image_id": "sha256:2c5cf1605d2a62fd4d42f44d1947f9891ed96303d3ea75d08a8c67941354ca82",
+      "image_tag": "mikroservis-ml/bank-risk:local",
+      "started_at": "2026-10-27T18:35:46.002114469Z",
+      "status": "running"
+    },
+    "bank-transfer": {
+      "image_id": "sha256:15b9d4d84dd9bb0724ce00fc8a2363608b11fe8956bd7e7b21434a09b9cb5753",
+      "image_tag": "mikroservis-ml/bank-transfer:local",
+      "started_at": "2026-10-27T18:00:44.713008555Z",
+      "status": "running"
+    },
+    "customer-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-27T17:22:20.169095864Z",
+      "status": "running"
+    },
+    "jaeger": {
+      "image_id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "image_tag": "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0",
+      "started_at": "2026-10-27T18:36:21.797817839Z",
+      "status": "running"
+    },
+    "otel-collector": {
+      "image_id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "image_tag": "otel/opentelemetry-collector-contrib:0.164.0",
+      "started_at": "2026-10-27T18:36:21.597634702Z",
+      "status": "running"
+    },
+    "prometheus": {
+      "image_id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "image_tag": "prom/prometheus:v3.5.0",
+      "started_at": "2026-10-27T16:48:51.830149428Z",
+      "status": "running"
+    },
+    "redis": {
+      "image_id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "image_tag": "redis:7.4.11-alpine",
+      "started_at": "2026-10-27T16:48:50.908734037Z",
+      "status": "running"
+    },
+    "risk-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-27T17:22:19.85672041Z",
+      "status": "running"
+    }
+  },
+  "ml_training_completed": false,
+  "note": "Short engineering pilots only. Generator bug fixes changed some source hashes; each run records its own source. Equal plans/images do not establish statistically repeatable performance or ML accuracy.",
+  "passed": true
+}

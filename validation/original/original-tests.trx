@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a3abb838-eb4d-4f4b-8e2d-1b5211674008" name="ramze@MERTCAN 2026-10-27 15:11:03" runUser="MERTCAN\ramze" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-27T15:11:03.9756408+03:00" queuing="2026-10-27T15:11:03.9756411+03:00" start="2026-10-27T15:11:01.8868927+03:00" finish="2026-10-27T15:11:03.9873233+03:00" />
+  <TestSettings name="default" id="b97e06c8-1be2-4e55-93e4-64759eabda8b">
+    <Deployment runDeploymentRoot="ramze_MERTCAN_2026-10-27_15_11_03" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ebb5c783-e993-482e-a403-6c866131d259" testId="dcbda811-ecbd-d3cb-6aa2-205a0a7f82b1" testName="BankBackend.Tests.MusteriServiceTests.SilAsync_VarolanId_SilmeliVeTrueDonmeli" computerName="MERTCAN" duration="00:00:00.0280423" startTime="2026-10-27T15:11:03.8261007+03:00" endTime="2026-10-27T15:11:03.8261008+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ebb5c783-e993-482e-a403-6c866131d259" />
+    <UnitTestResult executionId="cbc7b5f5-89df-4961-a0dd-472125c5f4cb" testId="bd2da941-d247-0a30-274e-c3b12f367a69" testName="BankBackend.Tests.MusteriServiceTests.EkleAsync_YeniMusteri_BasariylaEklenmeli" computerName="MERTCAN" duration="00:00:00.0316883" startTime="2026-10-27T15:11:03.7898234+03:00" endTime="2026-10-27T15:11:03.7898237+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cbc7b5f5-89df-4961-a0dd-472125c5f4cb" />
+    <UnitTestResult executionId="0d443070-f5fb-4993-82a0-e1b66b8895d2" testId="5153976d-b24b-9fa7-b25a-53d8bdfff7e1" testName="BankBackend.Tests.MusteriServiceTests.AramaYapAsync_IsimIle_DogruSonucDonmeli" computerName="MERTCAN" duration="00:00:00.8105519" startTime="2026-10-27T15:11:03.7591455+03:00" endTime="2026-10-27T15:11:03.7592766+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d443070-f5fb-4993-82a0-e1b66b8895d2" />
+    <UnitTestResult executionId="612337ad-2f94-47d0-8bb8-114f6b1907cd" testId="c302be0c-6c28-4b61-9cc7-b70f4164c13f" testName="BankBackend.Tests.MusteriServiceTests.TumMusterileriGetirAsync_VeriVarsa_HepsiniDonmeli" computerName="MERTCAN" duration="00:00:00.0080763" startTime="2026-10-27T15:11:03.7979424+03:00" endTime="2026-10-27T15:11:03.7979425+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="612337ad-2f94-47d0-8bb8-114f6b1907cd" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="BankBackend.Tests.MusteriServiceTests.EkleAsync_YeniMusteri_BasariylaEklenmeli" storage="c:\users\ramze\onedrive\desktop\mikroservis_ml\bankbackend-api\bankbackend.tests\bin\release\net8.0\bankbackend.tests.dll" id="bd2da941-d247-0a30-274e-c3b12f367a69">
+      <Execution id="cbc7b5f5-89df-4961-a0dd-472125c5f4cb" />
+      <TestMethod codeBase="C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\BankBackend.Tests\bin\Release\net8.0\BankBackend.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="BankBackend.Tests.MusteriServiceTests" name="EkleAsync_YeniMusteri_BasariylaEklenmeli" />
+    </UnitTest>
+    <UnitTest name="BankBackend.Tests.MusteriServiceTests.SilAsync_VarolanId_SilmeliVeTrueDonmeli" storage="c:\users\ramze\onedrive\desktop\mikroservis_ml\bankbackend-api\bankbackend.tests\bin\release\net8.0\bankbackend.tests.dll" id="dcbda811-ecbd-d3cb-6aa2-205a0a7f82b1">
+      <Execution id="ebb5c783-e993-482e-a403-6c866131d259" />
+      <TestMethod codeBase="C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\BankBackend.Tests\bin\Release\net8.0\BankBackend.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="BankBackend.Tests.MusteriServiceTests" name="SilAsync_VarolanId_SilmeliVeTrueDonmeli" />
+    </UnitTest>
+    <UnitTest name="BankBackend.Tests.MusteriServiceTests.TumMusterileriGetirAsync_VeriVarsa_HepsiniDonmeli" storage="c:\users\ramze\onedrive\desktop\mikroservis_ml\bankbackend-api\bankbackend.tests\bin\release\net8.0\bankbackend.tests.dll" id="c302be0c-6c28-4b61-9cc7-b70f4164c13f">
+      <Execution id="612337ad-2f94-47d0-8bb8-114f6b1907cd" />
+      <TestMethod codeBase="C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\BankBackend.Tests\bin\Release\net8.0\BankBackend.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="BankBackend.Tests.MusteriServiceTests" name="TumMusterileriGetirAsync_VeriVarsa_HepsiniDonmeli" />
+    </UnitTest>
+    <UnitTest name="BankBackend.Tests.MusteriServiceTests.AramaYapAsync_IsimIle_DogruSonucDonmeli" storage="c:\users\ramze\onedrive\desktop\mikroservis_ml\bankbackend-api\bankbackend.tests\bin\release\net8.0\bankbackend.tests.dll" id="5153976d-b24b-9fa7-b25a-53d8bdfff7e1">
+      <Execution id="0d443070-f5fb-4993-82a0-e1b66b8895d2" />
+      <TestMethod codeBase="C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\BankBackend.Tests\bin\Release\net8.0\BankBackend.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="BankBackend.Tests.MusteriServiceTests" name="AramaYapAsync_IsimIle_DogruSonucDonmeli" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="dcbda811-ecbd-d3cb-6aa2-205a0a7f82b1" executionId="ebb5c783-e993-482e-a403-6c866131d259" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd2da941-d247-0a30-274e-c3b12f367a69" executionId="cbc7b5f5-89df-4961-a0dd-472125c5f4cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5153976d-b24b-9fa7-b25a-53d8bdfff7e1" executionId="0d443070-f5fb-4993-82a0-e1b66b8895d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c302be0c-6c28-4b61-9cc7-b70f4164c13f" executionId="612337ad-2f94-47d0-8bb8-114f6b1907cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.28)&#xD;
+[xUnit.net 00:00:00.33]   Discovering: BankBackend.Tests&#xD;
+[xUnit.net 00:00:00.38]   Discovered:  BankBackend.Tests&#xD;
+[xUnit.net 00:00:00.39]   Starting:    BankBackend.Tests&#xD;
+[xUnit.net 00:00:01.33]   Finished:    BankBackend.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

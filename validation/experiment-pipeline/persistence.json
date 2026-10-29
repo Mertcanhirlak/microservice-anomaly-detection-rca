@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-10-27T18:36:26.213252+00:00",
+  "prefixes": [
+    {
+      "path": "metrics\\bank-account.jsonl",
+      "bytes": 12632094,
+      "sha256": "babe011471a200608b69dc04b5b95b996d958f94cf8f332dc84919f79d059cfa",
+      "prefix_preserved": true
+    },
+    {
+      "path": "metrics\\bank-customer.jsonl",
+      "bytes": 8495551,
+      "sha256": "8599a082648c6caa655e36678ebc4c191fe5422c1988138cb3c7daf9a3b61a25",
+      "prefix_preserved": true
+    },
+    {
+      "path": "metrics\\bank-gateway.jsonl",
+      "bytes": 14858434,
+      "sha256": "e299a848fd4402a3ff6117612fcd0d75748e53b678dc21a20b436232758d7569",
+      "prefix_preserved": true
+    },
+    {
+      "path": "metrics\\bank-risk.jsonl",
+      "bytes": 6726606,
+      "sha256": "135f2eed72533272dc1697224180c30206be443b9446df2e8849a4ec75d02714",
+      "prefix_preserved": true
+    },
+    {
+      "path": "metrics\\bank-transfer.jsonl",
+      "bytes": 9503585,
+      "sha256": "789616de18524ce9152bdb295760e3856220148492c6119b0d4c2925fba9667c",
+      "prefix_preserved": true
+    },
+    {
+      "path": "traces\\bank-account.jsonl",
+      "bytes": 818698,
+      "sha256": "81b8e8ee186d699bb1cbe35a13611c802f97268220a18d48404a31adb6323ead",
+      "prefix_preserved": true
+    },
+    {
+      "path": "traces\\bank-customer.jsonl",
+      "bytes": 588905,
+      "sha256": "055e25b3e7337220292f569bf333871a83db06ea100e116743d07f4bfbdb157b",
+      "prefix_preserved": true
+    },
+    {
+      "path": "traces\\bank-gateway.jsonl",
+      "bytes": 801448,
+      "sha256": "c0313d825287060a7827f04ec5f4d812edf72d90b08c17630c9b404a269285e4",
+      "prefix_preserved": true
+    },
+    {
+      "path": "traces\\bank-risk.jsonl",
+      "bytes": 286777,
+      "sha256": "8432b98996fa993728dd3d2df70f624a4ebb34f31c63f0c4a06b067c88616f3b",
+      "prefix_preserved": true
+    },
+    {
+      "path": "traces\\bank-transfer.jsonl",
+      "bytes": 561011,
+      "sha256": "63e045a65dc7e209a19d6aedc51a8d4afb3316693c3b4f87b21a17fd1e9d7bf2",
+      "prefix_preserved": true
+    }
+  ],
+  "offline_validation_after_restart": [
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T181153Z-pilot-healthy-b7c5f117",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 11,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T181536Z-pilot-account-delay-63b644cb",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182643Z-pilot-transfer-error-32cfa7ae",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 13,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T182922Z-probe-variable-traffic-5a140d91",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    }
+  ],
+  "restart_confirmed": {
+    "otel-collector": true,
+    "jaeger": true
+  },
+  "passed": true
+}

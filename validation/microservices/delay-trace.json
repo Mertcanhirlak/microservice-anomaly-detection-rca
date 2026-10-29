@@ -1,0 +1,567 @@
+{
+  "data": [
+    {
+      "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+      "spans": [
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "d1aba7bc5e9bfd56",
+          "flags": 1,
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "a36199953ffa877f"
+            }
+          ],
+          "startTime": 1793120422518916,
+          "duration": 1548402,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "System.Net.Http"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "bank-transfer"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 8080
+            },
+            {
+              "key": "url.full",
+              "type": "string",
+              "value": "http://bank-transfer:8080/api/Transfer/execute"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "a36199953ffa877f",
+          "flags": 1,
+          "operationName": "proxy.forwarder",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "432b076d21e2d6c5"
+            }
+          ],
+          "startTime": 1793120422518791,
+          "duration": 1548706,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Yarp.ReverseProxy"
+            },
+            {
+              "key": "proxy.cluster_id",
+              "type": "string",
+              "value": "transfer"
+            },
+            {
+              "key": "proxy.destination_id",
+              "type": "string",
+              "value": "one"
+            },
+            {
+              "key": "proxy.route_id",
+              "type": "string",
+              "value": "transfer"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "OK"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "432b076d21e2d6c5",
+          "flags": 1,
+          "operationName": "POST /api/Transfer/{**rest}",
+          "references": [],
+          "startTime": 1793120422518719,
+          "duration": 1548822,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/Transfer/{**rest}"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18081
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/Transfer/execute"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "Python-urllib/3.12"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "922a8c2e032d268a",
+          "flags": 1,
+          "operationName": "POST internal/transfers/execute",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "3e13ebe287482e8d"
+            }
+          ],
+          "startTime": 1793120422520976,
+          "duration": 1545537,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "internal/transfers/execute"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "bank-account"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 8080
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/internal/transfers/execute"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -377.25\u00b5s"
+          ]
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "459edbceb5c640a5",
+          "flags": 1,
+          "operationName": "accounts.atomic-transfer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "922a8c2e032d268a"
+            }
+          ],
+          "startTime": 1793120424041604,
+          "duration": 23631,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Bank.Operations"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "3e13ebe287482e8d",
+          "flags": 1,
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "03fbd9df566fb93a"
+            }
+          ],
+          "startTime": 1793120422520258,
+          "duration": 1546220,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "System.Net.Http"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "bank-account"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 8080
+            },
+            {
+              "key": "url.full",
+              "type": "string",
+              "value": "http://bank-account:8080/internal/transfers/execute"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "03fbd9df566fb93a",
+          "flags": 1,
+          "operationName": "transfer.execute",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "29fcf2eb62056e41"
+            }
+          ],
+          "startTime": 1793120422520085,
+          "duration": 1546657,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Bank.Operations"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+          "spanID": "29fcf2eb62056e41",
+          "flags": 1,
+          "operationName": "POST /api/Transfer/execute",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4f37ffa1bc263b22e32335edefeada8b",
+              "spanID": "d1aba7bc5e9bfd56"
+            }
+          ],
+          "startTime": 1793120422519453,
+          "duration": 1547797,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "Microsoft.AspNetCore"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/Transfer/execute"
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "bank-transfer"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 8080
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/Transfer/execute"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "Python-urllib/3.12"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "bank-gateway",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "local-pilot"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "2c5750af-a7f0-4d76-ac56-38ff79f64fd1"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.2.0"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.20.1"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "bank-account",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "local-pilot"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "5da8fafd-4c57-40b6-9b8c-ba712d0b4ed5"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.2.0"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.20.1"
+            }
+          ]
+        },
+        "p3": {
+          "serviceName": "bank-transfer",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "local-pilot"
+            },
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "0b4f56fe-9b50-40b6-b7e7-979da280314c"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.2.0"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "dotnet"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.20.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

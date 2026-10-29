@@ -1,0 +1,146 @@
+{
+  "recorded_at_utc": "2026-10-29T12:32:37.931413+00:00",
+  "passed": true,
+  "purpose": "Verify saved outputs after the conversation was interrupted by a usage limit",
+  "study": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261029T085741Z-healthy-holdout",
+  "raw_runs": [
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T090126Z-repeat-01-test-1rps-fc4e5e26",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T090643Z-repeat-02-test-4rps-250e8106",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T091205Z-repeat-03-test-4rps-fec2df63",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T091726Z-repeat-04-test-10rps-ed85876b",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T092252Z-repeat-05-test-10rps-de5d6ab9",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T092818Z-repeat-06-test-1rps-9a8457c8",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    }
+  ],
+  "context": {
+    "passed": true,
+    "observed_lifecycle_groups": 3,
+    "verified_reused_pairs": 3,
+    "training_lifecycle_groups": 0,
+    "validation_lifecycle_groups": 0,
+    "test_lifecycle_groups": 3,
+    "host_snapshots": 12,
+    "available_host_cpu_snapshots": 12,
+    "snapshot_cpu_load_percent_range": [
+      6,
+      30
+    ],
+    "interpretation": "Point snapshots and process identities; shared host/day/DB effects remain"
+  },
+  "prepared": {
+    "passed": true,
+    "sessions": 6,
+    "rows": {
+      "metrics": 101479,
+      "spans": 108144
+    },
+    "schema": "telemetry-common/1.1"
+  },
+  "features": {
+    "passed": true,
+    "rows": {
+      "features": 5940,
+      "windows": 540,
+      "bank-matrix": 540
+    },
+    "future_observation_violations": 0,
+    "training_graph_sessions": 0
+  },
+  "model": {
+    "passed": true,
+    "services": 5,
+    "models": 10,
+    "training_sessions": 6,
+    "validation_sessions": 6
+  },
+  "evaluation": {
+    "passed": true,
+    "prediction_rows": 1080,
+    "scored_rows": 1080,
+    "abstained_rows": 0
+  },
+  "admission": {
+    "passed": true,
+    "test_sessions": 6,
+    "test_lifecycle_groups": 3,
+    "fitted_session_overlap": 0,
+    "application_process_overlap": 0,
+    "feature_policy_and_code_identical": true,
+    "application_images_identical": true,
+    "all_test_capture_after_freezing": true
+  },
+  "recomputed_system_totals": {
+    "isolation_forest": {
+      "false_positive": 0,
+      "total_windows": 108
+    },
+    "robust_deviation": {
+      "false_positive": 16,
+      "total_windows": 108
+    }
+  },
+  "measured_requests": 5400,
+  "generator_drops": 0,
+  "frozen_model_unchanged": true,
+  "experiment_lock_present": false,
+  "unfinished_output_files": [],
+  "fault_controls_disabled": true,
+  "original_evidence_unchanged": true,
+  "collection_repeated": false,
+  "model_refitted": false,
+  "unit_tests_rerun": false,
+  "database_state": "Historical cleanup evidence preserved; live database not queried by this offline audit",
+  "input_sha256": {
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261029T085741Z-healthy-holdout\\study.json": "d3747315343035e30f0d2b8833c9a72896e4f0463f509b30826a970eabd760f6",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\validation\\healthy-holdout\\acceptance-20261029-v1.json": "05ee399c9857c7f8b2695c973413b7a25b60089958b711546849b1080ce04bbb",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\validation\\healthy-holdout\\diagnostic-20261029-v1.json": "4794ad94730aeed3722ca317542079cff76df02d3a0bf60f074a84ecb67b0d72",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\plan1.0.md": "0cc3248b2a396973dd9f65f74aa8d0bca6c54fd6a66918c0b9379f8822dbef90",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\kor_test_asama8_2026-10-29.md": "58f364e3348df6dd48ff73bed11d546e14c19c11a7f88d587163cb586d4c7338",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\models\\runs\\20261029-bank-repeats-v1\\manifest.json": "dfb5912e0dd8b546201542d304b0b58412e0e980417e5f3071eb50c4ccc54d04",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\models\\runs\\20261029-healthy-holdout-v1\\manifest.json": "edb593480a76a017a6ca8eec7d8c3de418970f77ab36752f7b968e661b30b81b",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\datasets\\prepared\\20261029-holdout-v1\\manifest.json": "1e2c44f742a85d4f86edb63c57b98d121fba067f476b99564f2cbc93fc3436b7",
+    "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\datasets\\features\\20261029-holdout-v1\\manifest.json": "bff0952dec72c96ad62fcac591ed4c78380698a0ab6ff861c27bfc462837681d"
+  },
+  "audit_source_sha256": "5e1790fbd87d0f7081b69c2efd195f7e5a2f9ca77218cfaff2222fe3ea940f30"
+}

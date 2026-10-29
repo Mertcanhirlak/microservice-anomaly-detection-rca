@@ -1,0 +1,783 @@
+{
+  "access": {
+    "url": "https://api.github.com/repos/microsoft/OpenRCA",
+    "http_status": 200,
+    "bytes": 6402,
+    "sha256": "8d9c76e0e7ad4584f5d6fd26f36ac363dceced7f7cc95701224e3740d260cbdc",
+    "verified_at_utc": "2026-10-27T09:41:46.139302+00:00"
+  },
+  "tree_access": {
+    "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/main?recursive=1",
+    "http_status": 200,
+    "bytes": 18029,
+    "sha256": "3c284bedc458eeb9d83cb8d9965b627987b7215c6f52e70ae22774e7ebd95b93",
+    "verified_at_utc": "2026-10-27T09:41:47.131184+00:00"
+  },
+  "readme_access": {
+    "url": "https://api.github.com/repos/microsoft/OpenRCA/readme",
+    "http_status": 200,
+    "bytes": 17126,
+    "sha256": "3f236f628653522e216321854857ec5a97741fa287d05f200ac6061e45230379",
+    "verified_at_utc": "2026-10-27T09:41:48.375017+00:00"
+  },
+  "repository": {
+    "id": 880717690,
+    "node_id": "R_kgDONH6veg",
+    "name": "OpenRCA",
+    "full_name": "microsoft/OpenRCA",
+    "private": false,
+    "owner": {
+      "login": "microsoft",
+      "id": 6154722,
+      "node_id": "MDEyOk9yZ2FuaXphdGlvbjYxNTQ3MjI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6154722?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/microsoft",
+      "html_url": "https://github.com/microsoft",
+      "followers_url": "https://api.github.com/users/microsoft/followers",
+      "following_url": "https://api.github.com/users/microsoft/following{/other_user}",
+      "gists_url": "https://api.github.com/users/microsoft/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/microsoft/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/microsoft/subscriptions",
+      "organizations_url": "https://api.github.com/users/microsoft/orgs",
+      "repos_url": "https://api.github.com/users/microsoft/repos",
+      "events_url": "https://api.github.com/users/microsoft/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/microsoft/received_events",
+      "type": "Organization",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/microsoft/OpenRCA",
+    "description": "[ICLR'25] OpenRCA: Can Large Language Models Locate the Root Cause of Software Failures?",
+    "fork": false,
+    "url": "https://api.github.com/repos/microsoft/OpenRCA",
+    "forks_url": "https://api.github.com/repos/microsoft/OpenRCA/forks",
+    "keys_url": "https://api.github.com/repos/microsoft/OpenRCA/keys{/key_id}",
+    "collaborators_url": "https://api.github.com/repos/microsoft/OpenRCA/collaborators{/collaborator}",
+    "teams_url": "https://api.github.com/repos/microsoft/OpenRCA/teams",
+    "hooks_url": "https://api.github.com/repos/microsoft/OpenRCA/hooks",
+    "issue_events_url": "https://api.github.com/repos/microsoft/OpenRCA/issues/events{/number}",
+    "events_url": "https://api.github.com/repos/microsoft/OpenRCA/events",
+    "assignees_url": "https://api.github.com/repos/microsoft/OpenRCA/assignees{/user}",
+    "branches_url": "https://api.github.com/repos/microsoft/OpenRCA/branches{/branch}",
+    "tags_url": "https://api.github.com/repos/microsoft/OpenRCA/tags",
+    "blobs_url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs{/sha}",
+    "git_tags_url": "https://api.github.com/repos/microsoft/OpenRCA/git/tags{/sha}",
+    "git_refs_url": "https://api.github.com/repos/microsoft/OpenRCA/git/refs{/sha}",
+    "trees_url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees{/sha}",
+    "statuses_url": "https://api.github.com/repos/microsoft/OpenRCA/statuses/{sha}",
+    "languages_url": "https://api.github.com/repos/microsoft/OpenRCA/languages",
+    "stargazers_url": "https://api.github.com/repos/microsoft/OpenRCA/stargazers",
+    "contributors_url": "https://api.github.com/repos/microsoft/OpenRCA/contributors",
+    "subscribers_url": "https://api.github.com/repos/microsoft/OpenRCA/subscribers",
+    "subscription_url": "https://api.github.com/repos/microsoft/OpenRCA/subscription",
+    "commits_url": "https://api.github.com/repos/microsoft/OpenRCA/commits{/sha}",
+    "git_commits_url": "https://api.github.com/repos/microsoft/OpenRCA/git/commits{/sha}",
+    "comments_url": "https://api.github.com/repos/microsoft/OpenRCA/comments{/number}",
+    "issue_comment_url": "https://api.github.com/repos/microsoft/OpenRCA/issues/comments{/number}",
+    "contents_url": "https://api.github.com/repos/microsoft/OpenRCA/contents/{+path}",
+    "compare_url": "https://api.github.com/repos/microsoft/OpenRCA/compare/{base}...{head}",
+    "merges_url": "https://api.github.com/repos/microsoft/OpenRCA/merges",
+    "archive_url": "https://api.github.com/repos/microsoft/OpenRCA/{archive_format}{/ref}",
+    "downloads_url": "https://api.github.com/repos/microsoft/OpenRCA/downloads",
+    "issues_url": "https://api.github.com/repos/microsoft/OpenRCA/issues{/number}",
+    "pulls_url": "https://api.github.com/repos/microsoft/OpenRCA/pulls{/number}",
+    "milestones_url": "https://api.github.com/repos/microsoft/OpenRCA/milestones{/number}",
+    "notifications_url": "https://api.github.com/repos/microsoft/OpenRCA/notifications{?since,all,participating}",
+    "labels_url": "https://api.github.com/repos/microsoft/OpenRCA/labels{/name}",
+    "releases_url": "https://api.github.com/repos/microsoft/OpenRCA/releases{/id}",
+    "deployments_url": "https://api.github.com/repos/microsoft/OpenRCA/deployments",
+    "created_at": "2024-10-30T08:21:05Z",
+    "updated_at": "2026-10-27T08:21:15Z",
+    "pushed_at": "2026-10-22T10:33:14Z",
+    "git_url": "git://github.com/microsoft/OpenRCA.git",
+    "ssh_url": "git@github.com:microsoft/OpenRCA.git",
+    "clone_url": "https://github.com/microsoft/OpenRCA.git",
+    "svn_url": "https://github.com/microsoft/OpenRCA",
+    "homepage": "https://aka.ms/openrca",
+    "size": 3112,
+    "stargazers_count": 445,
+    "watchers_count": 445,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": true,
+    "has_discussions": false,
+    "forks_count": 53,
+    "mirror_url": null,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 13,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+      "benchmark",
+      "large-language-models",
+      "llm",
+      "llm-agent",
+      "rca",
+      "root-cause-analysis",
+      "software-engineering"
+    ],
+    "visibility": "public",
+    "forks": 53,
+    "open_issues": 13,
+    "watchers": 445,
+    "default_branch": "main",
+    "temp_clone_token": null,
+    "custom_properties": {
+      "activeRepoStatus": "false",
+      "global-rulesets-opt-out": "false"
+    },
+    "organization": {
+      "login": "microsoft",
+      "id": 6154722,
+      "node_id": "MDEyOk9yZ2FuaXphdGlvbjYxNTQ3MjI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6154722?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/microsoft",
+      "html_url": "https://github.com/microsoft",
+      "followers_url": "https://api.github.com/users/microsoft/followers",
+      "following_url": "https://api.github.com/users/microsoft/following{/other_user}",
+      "gists_url": "https://api.github.com/users/microsoft/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/microsoft/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/microsoft/subscriptions",
+      "organizations_url": "https://api.github.com/users/microsoft/orgs",
+      "repos_url": "https://api.github.com/users/microsoft/repos",
+      "events_url": "https://api.github.com/users/microsoft/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/microsoft/received_events",
+      "type": "Organization",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "network_count": 53,
+    "subscribers_count": 5
+  },
+  "tree": {
+    "sha": "2a481ae63cb045c3eadbeca9eddaa10ec1151979",
+    "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/2a481ae63cb045c3eadbeca9eddaa10ec1151979",
+    "tree": [
+      {
+        "path": ".asset",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9974c10df08b0f0361fdb3ddea39903a0b8704dd",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/9974c10df08b0f0361fdb3ddea39903a0b8704dd"
+      },
+      {
+        "path": ".asset/openrca.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8c6ac0f8e67c1eb8a41ce2aea74618f6b1d78704",
+        "size": 404898,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/8c6ac0f8e67c1eb8a41ce2aea74618f6b1d78704"
+      },
+      {
+        "path": ".asset/rcaagent.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2fefa48e04160ac557fd84f9223ba0ddff7688b",
+        "size": 120714,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/a2fefa48e04160ac557fd84f9223ba0ddff7688b"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "85d63a9388e1611a25ea400a597fca47c544709a",
+        "size": 3217,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/85d63a9388e1611a25ea400a597fca47c544709a"
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9ba8cf65f3e3104dd061c178066ec8247811f33",
+        "size": 444,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/f9ba8cf65f3e3104dd061c178066ec8247811f33"
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+        "size": 1141,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59afb7ffb659da0a3b70f2ff3d6e943d6c6ac92c",
+        "size": 11876,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/59afb7ffb659da0a3b70f2ff3d6e943d6c6ac92c"
+      },
+      {
+        "path": "SECURITY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3c89efc852e22f71eabf5dfbc6ac62493425eb6",
+        "size": 2656,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/b3c89efc852e22f71eabf5dfbc6ac62493425eb6"
+      },
+      {
+        "path": "SUPPORT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "291d4d43733f4c15a81ff598ec1c99fd6c18f64c",
+        "size": 1244,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/291d4d43733f4c15a81ff598ec1c99fd6c18f64c"
+      },
+      {
+        "path": "dataset",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e8dd6e2bdfac680122cb07c925420b36169ef5b4",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/e8dd6e2bdfac680122cb07c925420b36169ef5b4"
+      },
+      {
+        "path": "dataset/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f13aaa5c7cba349593907551ca03a4fb90204eb",
+        "size": 149,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/6f13aaa5c7cba349593907551ca03a4fb90204eb"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b1d91ce3d43cf576428dc69db2d115f359ef646d",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/b1d91ce3d43cf576428dc69db2d115f359ef646d"
+      },
+      {
+        "path": "docs/.gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a547bf36d8d11a4f89c59c144f24795749086dd1",
+        "size": 253,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/a547bf36d8d11a4f89c59c144f24795749086dd1"
+      },
+      {
+        "path": "docs/eslint.config.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "092408a9f09eae19150818b4f0db5d1b70744828",
+        "size": 734,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/092408a9f09eae19150818b4f0db5d1b70744828"
+      },
+      {
+        "path": "docs/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dbc5bdef3a1253dbccb559d7f357acd8a6e20556",
+        "size": 359,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/dbc5bdef3a1253dbccb559d7f357acd8a6e20556"
+      },
+      {
+        "path": "docs/package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea188905eef9c7bbdc84aabda34798a2f0a5627c",
+        "size": 164013,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/ea188905eef9c7bbdc84aabda34798a2f0a5627c"
+      },
+      {
+        "path": "docs/package.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63a0980e9ee23f30936818fd1ae64b8c489accbe",
+        "size": 1081,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/63a0980e9ee23f30936818fd1ae64b8c489accbe"
+      },
+      {
+        "path": "docs/public",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f0711a6361503ce2acbf9b04357fa1876d3ed574",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/f0711a6361503ce2acbf9b04357fa1876d3ed574"
+      },
+      {
+        "path": "docs/public/cuhksz.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c43e5ccfe292769960b37fda1769a1bc45fa49e2",
+        "size": 33313,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/c43e5ccfe292769960b37fda1769a1bc45fa49e2"
+      },
+      {
+        "path": "docs/public/microsoft.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b49eda72de6501f11af72ce7fa9029ce8f5e0b5d",
+        "size": 38015,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/b49eda72de6501f11af72ce7fa9029ce8f5e0b5d"
+      },
+      {
+        "path": "docs/public/ms_logo.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13307b72f1c74cf3c03a6ce928122968d468a478",
+        "size": 232,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/13307b72f1c74cf3c03a6ce928122968d468a478"
+      },
+      {
+        "path": "docs/public/overview.pdf",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "085cd1db707541de1900cf27fc297c645b5a62f7",
+        "size": 138304,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/085cd1db707541de1900cf27fc297c645b5a62f7"
+      },
+      {
+        "path": "docs/public/overview.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c440bb9b319ea6080cdc8278c999176a293596aa",
+        "size": 496955,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/c440bb9b319ea6080cdc8278c999176a293596aa"
+      },
+      {
+        "path": "docs/public/overview.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1be5eaf34a945bedef68aa06e6fd517cdcfa224",
+        "size": 185361,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/d1be5eaf34a945bedef68aa06e6fd517cdcfa224"
+      },
+      {
+        "path": "docs/public/thu.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b67938d4b326797e269f20824491ad7e1e043901",
+        "size": 92476,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/b67938d4b326797e269f20824491ad7e1e043901"
+      },
+      {
+        "path": "docs/public/vite.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7b8dfb1b2a60bd50538bec9f876511b9cac21e3",
+        "size": 1497,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/e7b8dfb1b2a60bd50538bec9f876511b9cac21e3"
+      },
+      {
+        "path": "docs/src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "21ec6988f0debcab578d2b1152d625b84ec4cfc3",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/21ec6988f0debcab578d2b1152d625b84ec4cfc3"
+      },
+      {
+        "path": "docs/src/App.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd05b1fa22ec1530df1d09661593c8b8d2b5726a",
+        "size": 709,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/bd05b1fa22ec1530df1d09661593c8b8d2b5726a"
+      },
+      {
+        "path": "docs/src/components",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ba80f7ba69bb2028908c735c6a50186ce5c42703",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/ba80f7ba69bb2028908c735c6a50186ce5c42703"
+      },
+      {
+        "path": "docs/src/components/Layout.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fab7cfbf0842a660860958382a6cecf197deec0c",
+        "size": 1207,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/fab7cfbf0842a660860958382a6cecf197deec0c"
+      },
+      {
+        "path": "docs/src/data",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b946d408a354bc4303759b0b32c4a1a9c9d8f57b",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/b946d408a354bc4303759b0b32c4a1a9c9d8f57b"
+      },
+      {
+        "path": "docs/src/data/modelData.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3128f82f9bb6679f7b0c466bab3814499c2b1b22",
+        "size": 3503,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/3128f82f9bb6679f7b0c466bab3814499c2b1b22"
+      },
+      {
+        "path": "docs/src/index.css",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d3d6cdf24bd54927a671ba90defbf096a052752",
+        "size": 610,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/3d3d6cdf24bd54927a671ba90defbf096a052752"
+      },
+      {
+        "path": "docs/src/main.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53e88c857eaade9ea1c42433b068addcababe031",
+        "size": 236,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/53e88c857eaade9ea1c42433b068addcababe031"
+      },
+      {
+        "path": "docs/src/pages",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2895392b19f10a02f5854dce102de56d1f95caf5",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/2895392b19f10a02f5854dce102de56d1f95caf5"
+      },
+      {
+        "path": "docs/src/pages/Home.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b899112ff5a643f12a299687967f8dd6b8b15f63",
+        "size": 31135,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/b899112ff5a643f12a299687967f8dd6b8b15f63"
+      },
+      {
+        "path": "docs/tsconfig.app.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "358ca9ba93f089b0133f05933f133a446402eb17",
+        "size": 665,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/358ca9ba93f089b0133f05933f133a446402eb17"
+      },
+      {
+        "path": "docs/tsconfig.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+        "size": 119,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/1ffef600d959ec9e396d5a260bd3f5b927b2cef8"
+      },
+      {
+        "path": "docs/tsconfig.node.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db0becc8b033a4a78144f4a3bb852082fe91cd62",
+        "size": 593,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/db0becc8b033a4a78144f4a3bb852082fe91cd62"
+      },
+      {
+        "path": "docs/vite.config.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "938625421f2d589b176212359aadba43d28bbdc3",
+        "size": 182,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/938625421f2d589b176212359aadba43d28bbdc3"
+      },
+      {
+        "path": "main",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "81db30a775d2a30392c1c9ca1a587f290a84d4a8",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/81db30a775d2a30392c1c9ca1a587f290a84d4a8"
+      },
+      {
+        "path": "main/evaluate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6165a3c633213523cdfbf70a9010e048e64a5dd",
+        "size": 10536,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/d6165a3c633213523cdfbf70a9010e048e64a5dd"
+      },
+      {
+        "path": "main/generate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73776c63ae42c8ab2c233e9668d1f6c403d961a5",
+        "size": 9113,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/73776c63ae42c8ab2c233e9668d1f6c403d961a5"
+      },
+      {
+        "path": "main/prompt.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dd340eac7fdeffa3cde7b4e4d08d882c81436be",
+        "size": 2681,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/0dd340eac7fdeffa3cde7b4e4d08d882c81436be"
+      },
+      {
+        "path": "main/task_specification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cdd779eb1ff36b349b0068ebf5306f497dff41e1",
+        "size": 3042,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/cdd779eb1ff36b349b0068ebf5306f497dff41e1"
+      },
+      {
+        "path": "rca",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1959b84c93c24faada2cc44c53d7491ac227b4ea",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/1959b84c93c24faada2cc44c53d7491ac227b4ea"
+      },
+      {
+        "path": "rca/api_router.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "308e6fce1574d9b1a507304e3107956fed3a4be8",
+        "size": 1996,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/308e6fce1574d9b1a507304e3107956fed3a4be8"
+      },
+      {
+        "path": "rca/archive",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "46c6a4b6c1e45cba164615929945c2ad4ac09171",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/46c6a4b6c1e45cba164615929945c2ad4ac09171"
+      },
+      {
+        "path": "rca/archive/agent-Bank.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5d4d144a77477dbdae63388d6dffb9545517418",
+        "size": 86802,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/d5d4d144a77477dbdae63388d6dffb9545517418"
+      },
+      {
+        "path": "rca/archive/agent-Market-cloudbed-1.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b81775fd5ea8e8fca86daf2e2a2fbf4cfc0b8510",
+        "size": 50493,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/b81775fd5ea8e8fca86daf2e2a2fbf4cfc0b8510"
+      },
+      {
+        "path": "rca/archive/agent-Market-cloudbed-2.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "080db1b08e2c6d600663da1d5850f4498195ef2c",
+        "size": 55243,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/080db1b08e2c6d600663da1d5850f4498195ef2c"
+      },
+      {
+        "path": "rca/archive/agent-Telecom.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4b322d699c5eb8a174c651d196540f95016e6ce",
+        "size": 30272,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/d4b322d699c5eb8a174c651d196540f95016e6ce"
+      },
+      {
+        "path": "rca/baseline",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ca3b22e2bfa6adc5bc80f33fe4bc34eeca11da15",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/ca3b22e2bfa6adc5bc80f33fe4bc34eeca11da15"
+      },
+      {
+        "path": "rca/baseline/cot_lm.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ddf28e316017bf91637996a969efc30073a64038",
+        "size": 4678,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/ddf28e316017bf91637996a969efc30073a64038"
+      },
+      {
+        "path": "rca/baseline/direct_lm.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e3d75400788879f606e906955a140546c66b0fdd",
+        "size": 4523,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/e3d75400788879f606e906955a140546c66b0fdd"
+      },
+      {
+        "path": "rca/baseline/oracle_kpis.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4be02ff23c536bd2ae7936bf2573dad2f5418e1",
+        "size": 3253,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/f4be02ff23c536bd2ae7936bf2573dad2f5418e1"
+      },
+      {
+        "path": "rca/baseline/rca_agent",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ce3d2d09bef374e9746de82d172366fa2ba7e6a5",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/ce3d2d09bef374e9746de82d172366fa2ba7e6a5"
+      },
+      {
+        "path": "rca/baseline/rca_agent/controller.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "837b435f4fc98ed0ef148ed8a4063c2612dfa5e2",
+        "size": 9400,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/837b435f4fc98ed0ef148ed8a4063c2612dfa5e2"
+      },
+      {
+        "path": "rca/baseline/rca_agent/executor.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "27be8e62488a84a1b086664d97f0eade1b4c09b7",
+        "size": 8577,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/27be8e62488a84a1b086664d97f0eade1b4c09b7"
+      },
+      {
+        "path": "rca/baseline/rca_agent/prompt",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e944c4c9c83a3028ded8e7453f42a72b25a067a9",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/e944c4c9c83a3028ded8e7453f42a72b25a067a9"
+      },
+      {
+        "path": "rca/baseline/rca_agent/prompt/agent_prompt.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f7d3e00a880c323be851b43c92c2f1115701dee",
+        "size": 7780,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/1f7d3e00a880c323be851b43c92c2f1115701dee"
+      },
+      {
+        "path": "rca/baseline/rca_agent/prompt/basic_prompt_Bank.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a81394c0524e92f022049e2a178c543ee3193260",
+        "size": 2668,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/a81394c0524e92f022049e2a178c543ee3193260"
+      },
+      {
+        "path": "rca/baseline/rca_agent/prompt/basic_prompt_Market.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7d6e6f52252e007df95aa8c711b6dd3e27a1da6",
+        "size": 6655,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/c7d6e6f52252e007df95aa8c711b6dd3e27a1da6"
+      },
+      {
+        "path": "rca/baseline/rca_agent/prompt/basic_prompt_Telecom.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71c02c134352b26853206861a4f7dd72202aa0e1",
+        "size": 3915,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/71c02c134352b26853206861a4f7dd72202aa0e1"
+      },
+      {
+        "path": "rca/baseline/rca_agent/rca_agent.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e0420e64a5196be5a5663746bdd9028a52d8146",
+        "size": 561,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/1e0420e64a5196be5a5663746bdd9028a52d8146"
+      },
+      {
+        "path": "rca/baseline/rca_agent/sandbox.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b2a9e6680c41578e204d0851be97beec10db1eb",
+        "size": 11205,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/3b2a9e6680c41578e204d0851be97beec10db1eb"
+      },
+      {
+        "path": "rca/baseline/rca_agent/sandbox",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b00c450cbddde8d12998a5e5c5550e68d09a9f6b",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/b00c450cbddde8d12998a5e5c5550e68d09a9f6b"
+      },
+      {
+        "path": "rca/baseline/rca_agent/sandbox/Dockerfile",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e446f8594ee27282e8601cab6cb666eea1b223f",
+        "size": 325,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/5e446f8594ee27282e8601cab6cb666eea1b223f"
+      },
+      {
+        "path": "rca/baseline/rca_agent/sandbox/requirements.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1775066b9dacd67dbf92719c6bdb54f9abe41d8e",
+        "size": 57,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/1775066b9dacd67dbf92719c6bdb54f9abe41d8e"
+      },
+      {
+        "path": "rca/baseline/rca_agent/sandbox/worker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f24064fdebee1ad9786fc72174dfe4922102c7e",
+        "size": 1983,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/3f24064fdebee1ad9786fc72174dfe4922102c7e"
+      },
+      {
+        "path": "rca/run_agent_standard.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7aac11bead89d3395905f07592dc56c715212233",
+        "size": 7912,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/7aac11bead89d3395905f07592dc56c715212233"
+      },
+      {
+        "path": "rca/run_sampling_balanced.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a7a05e4a4dd77e3c249971674be7e0c7a960025",
+        "size": 21049,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/6a7a05e4a4dd77e3c249971674be7e0c7a960025"
+      },
+      {
+        "path": "rca/run_sampling_oracle.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be84f8b9ff15054940c2603ef2b4e6a40dde90d0",
+        "size": 19691,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/be84f8b9ff15054940c2603ef2b4e6a40dde90d0"
+      },
+      {
+        "path": "rca/test.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69b683239985eb1445f3cc78f7ef7db0c8a0aed1",
+        "size": 420,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/69b683239985eb1445f3cc78f7ef7db0c8a0aed1"
+      },
+      {
+        "path": "requirements.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54043b336e211623c4427bc5dd39fd00f80f083e",
+        "size": 168,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/54043b336e211623c4427bc5dd39fd00f80f083e"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "122a69d16039fdd1edd78b4e96e8ebdf76f4f0c9",
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/trees/122a69d16039fdd1edd78b4e96e8ebdf76f4f0c9"
+      },
+      {
+        "path": "tests/test_executor_security.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65de87ac3b52a26b94381d5a409342c8d89b2959",
+        "size": 24288,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/65de87ac3b52a26b94381d5a409342c8d89b2959"
+      },
+      {
+        "path": "tests/test_sandbox_worker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f34a9f95dfc7c9f651045985d323bf7fe1326d33",
+        "size": 1897,
+        "url": "https://api.github.com/repos/microsoft/OpenRCA/git/blobs/f34a9f95dfc7c9f651045985d323bf7fe1326d33"
+      }
+    ],
+    "truncated": false
+  }
+}

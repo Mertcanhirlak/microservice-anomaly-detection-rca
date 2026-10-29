@@ -1,0 +1,3591 @@
+{
+  "recorded_at_utc": "2026-10-29T08:09:51.938566+00:00",
+  "study": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261029T065158Z-healthy-repeats",
+  "study_sha256": "14c0b41b7b6430f6113557fbd3a733ab499de9f717d62a1b16ea69133b7e72b2",
+  "prepared": {
+    "passed": true,
+    "sessions": 12,
+    "rows": {
+      "metrics": 206583,
+      "spans": 216810
+    },
+    "schema": "telemetry-common/1.1"
+  },
+  "features": {
+    "passed": true,
+    "rows": {
+      "features": 11880,
+      "windows": 1080,
+      "bank-matrix": 1080
+    },
+    "future_observation_violations": 0,
+    "training_graph_sessions": 6
+  },
+  "models": {
+    "passed": true,
+    "services": 5,
+    "models": 10,
+    "training_sessions": 6,
+    "validation_sessions": 6
+  },
+  "runs": [
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T065408Z-repeat-01-train_candidate-1rps-7d4cf1a3",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T065945Z-repeat-02-train_candidate-4rps-1ff9fdd6",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T070528Z-repeat-03-validation-4rps-6f1f1495",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T071106Z-repeat-04-validation-10rps-85578214",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T071658Z-repeat-05-train_candidate-10rps-2e3d9063",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T072243Z-repeat-06-train_candidate-1rps-d63d5b53",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T072806Z-repeat-07-validation-1rps-d5257a73",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T073341Z-repeat-08-validation-4rps-d70273c7",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T073923Z-repeat-09-train_candidate-4rps-19a99a62",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T074445Z-repeat-10-train_candidate-10rps-1c6ebdd9",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T075055Z-repeat-11-validation-10rps-4ef43201",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261029T075703Z-repeat-12-validation-1rps-510435aa",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    }
+  ],
+  "context_audit": {
+    "passed": true,
+    "observed_lifecycle_groups": 6,
+    "verified_reused_pairs": 6,
+    "training_lifecycle_groups": 3,
+    "validation_lifecycle_groups": 3,
+    "host_snapshots": 24,
+    "available_host_cpu_snapshots": 24,
+    "snapshot_cpu_load_percent_range": [
+      13,
+      57
+    ],
+    "interpretation": "Point snapshots and process identities; shared host/day/DB effects remain"
+  },
+  "sessions": 12,
+  "lifecycle_groups": 6,
+  "training_lifecycle_groups": 3,
+  "validation_lifecycle_groups": 3,
+  "measured_requests": 10800,
+  "generator_drops": 0,
+  "loader": [
+    {
+      "service": "bank-account",
+      "train_rows": 102,
+      "train_sessions": 6,
+      "validation_rows": 108,
+      "validation_sessions": 6
+    },
+    {
+      "service": "bank-customer",
+      "train_rows": 102,
+      "train_sessions": 6,
+      "validation_rows": 108,
+      "validation_sessions": 6
+    },
+    {
+      "service": "bank-gateway",
+      "train_rows": 102,
+      "train_sessions": 6,
+      "validation_rows": 108,
+      "validation_sessions": 6
+    },
+    {
+      "service": "bank-risk",
+      "train_rows": 102,
+      "train_sessions": 6,
+      "validation_rows": 108,
+      "validation_sessions": 6
+    },
+    {
+      "service": "bank-transfer",
+      "train_rows": 102,
+      "train_sessions": 6,
+      "validation_rows": 108,
+      "validation_sessions": 6
+    }
+  ],
+  "window_coverage": {
+    "eligible": 1080
+  },
+  "per_session_features": [
+    {
+      "service": "bank-account",
+      "session_id": "bank:19a99a62-a6a7-4675-9030-686036fb8e3a",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08697027008287463,
+          "median": 0.14005606970647583,
+          "max": 0.1780229560601841
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 279474176.0,
+          "median": 368839680.0,
+          "max": 461656064.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.8992525912633065,
+          "median": 4.00057774440307,
+          "max": 4.102805908961138
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0276447,
+          "median": 0.0604605,
+          "max": 0.0694595
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.12918242212785339,
+          "median": 0.13961193527140353,
+          "max": 0.14618054979960152
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.04663311666666667,
+          "median": 0.054689833333333326,
+          "max": 0.059236399999999995
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:1c6ebdd9-d52f-458d-a7f3-44686c6c62ad",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.22605515519731711,
+          "median": 0.25903341720124373,
+          "max": 0.28298383030393626
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 306493440.0,
+          "median": 307475456.0,
+          "max": 373497856.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.897325940477401,
+          "median": 10.000216409152284,
+          "max": 10.108570956228077
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.036619,
+          "median": 0.0443702,
+          "max": 0.0494553
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.25371078679877107,
+          "median": 0.2597892422560938,
+          "max": 0.2636964669936145
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.04130838333333333,
+          "median": 0.04374064166666666,
+          "max": 0.046319483333333335
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:1ff9fdd6-788d-43be-a3de-fc2e67972116",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.07505666252624094,
+          "median": 0.11501002950340215,
+          "max": 0.18099108256936203
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 360204288.0,
+          "median": 441241600.0,
+          "max": 502446080.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.900247782741638,
+          "median": 4.000014420053216,
+          "max": 4.003021881218131
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.02346,
+          "median": 0.0439361,
+          "max": 0.0672513
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08834797665632475,
+          "median": 0.1154372778185546,
+          "max": 0.1308649889936241
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.03212513333333333,
+          "median": 0.04675808333333333,
+          "max": 0.057098133333333335
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:2e3d9063-7859-4652-8d81-f937aba45aa0",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.19809018055469793,
+          "median": 0.21250163814332662,
+          "max": 0.28719353972642137
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 374497280.0,
+          "median": 437266432.0,
+          "max": 487983104.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.897135669965754,
+          "median": 10.00043921958976,
+          "max": 10.10681077764684
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0271764,
+          "median": 0.03683405,
+          "max": 0.0439657
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.20803185346102407,
+          "median": 0.22245535052190374,
+          "max": 0.23104456712862542
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.03502455,
+          "median": 0.0361043,
+          "max": 0.0374851
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:4ef43201-8bf6-4e0f-ba54-9850722457c6",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.2539520487741511,
+          "median": 0.34382799484332,
+          "max": 0.3923534084090913
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 377643008.0,
+          "median": 443194368.0,
+          "max": 509011968.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.887818504237334,
+          "median": 10.000585284258317,
+          "max": 10.114578242767083
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0577246,
+          "median": 0.06079985,
+          "max": 0.0661452
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.3255618554982361,
+          "median": 0.3463896184074092,
+          "max": 0.37739315521899447
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.059223566666666665,
+          "median": 0.0614586,
+          "max": 0.06479296666666666
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:510435aa-7a09-4be8-a3c2-7d7f7ab106b2",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03306764549035007,
+          "median": 0.05050085461399777,
+          "max": 0.06400734548296767
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 346609664.0,
+          "median": 379996160.0,
+          "max": 380088320.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9986218419408113,
+          "median": 1.0000338261469086,
+          "max": 1.002049783015639
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0314839,
+          "median": 0.0677907,
+          "max": 0.0744627
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.04117004875923667,
+          "median": 0.04776131951876267,
+          "max": 0.058343596415856826
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.052319283333333334,
+          "median": 0.06274306666666667,
+          "max": 0.07046998333333333
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:6f1f1495-2031-49bd-8e14-ab56bb58e4cf",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.056993923877775424,
+          "median": 0.1115262086725762,
+          "max": 0.1409827479411348
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 285034496.0,
+          "median": 371598336.0,
+          "max": 465004544.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.998948836308888,
+          "median": 4.0002797037074,
+          "max": 4.005405535093941
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.025769,
+          "median": 0.03896425,
+          "max": 0.0569449
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.095014989118753,
+          "median": 0.11419048276727936,
+          "max": 0.13985921360181752
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0364057,
+          "median": 0.041813675,
+          "max": 0.0459897
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:7d4cf1a3-ab59-4f9a-8c6b-19cdec9e4244",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.025002518753739253,
+          "median": 0.03499558717579643,
+          "max": 0.0729983991451068
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 235837440.0,
+          "median": 243128320.0,
+          "max": 259387392.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.8998340616007003,
+          "median": 1.0002232867450451,
+          "max": 1.1002217386892155
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0212244,
+          "median": 0.027638000000000003,
+          "max": 0.0435475
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.029338218031011734,
+          "median": 0.03842379756922318,
+          "max": 0.08533300652514213
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.026672150000000002,
+          "median": 0.030336058333333332,
+          "max": 0.03210018333333333
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:85578214-ce0b-4140-8ae5-88c115aabd18",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.17000842051706852,
+          "median": 0.1995155559370691,
+          "max": 0.22002286917702255
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 311494656.0,
+          "median": 311910400.0,
+          "max": 380358656.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.9000932588785,
+          "median": 10.000767316263715,
+          "max": 10.100901404441332
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0267601,
+          "median": 0.03662445,
+          "max": 0.0396603
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.18618978248671358,
+          "median": 0.19886039425925936,
+          "max": 0.2078841613709642
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.03074811666666667,
+          "median": 0.03436805833333333,
+          "max": 0.038089149999999995
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:d5257a73-0256-4fae-8fc5-8984a28f2b8d",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.019998087182961234,
+          "median": 0.032008855864298844,
+          "max": 0.07204994430088982
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 233035776.0,
+          "median": 237184000.0,
+          "max": 259723264.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9997731414764677,
+          "median": 1.0000323060468692,
+          "max": 1.000746707155544
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0228487,
+          "median": 0.0269866,
+          "max": 0.0428337
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.027838897108722453,
+          "median": 0.04125937347904467,
+          "max": 0.0885039730141467
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.025036716666666667,
+          "median": 0.029018166666666664,
+          "max": 0.0306425
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:d63d5b53-4af2-40cf-81a7-6b677910779b",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.0189995578802879,
+          "median": 0.034513680937597026,
+          "max": 0.04500217225485502
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 310745088.0,
+          "median": 311234560.0,
+          "max": 311523328.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9990873437024013,
+          "median": 1.0000438769442432,
+          "max": 1.0009283810920304
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0214195,
+          "median": 0.030430650000000004,
+          "max": 0.0665369
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.024671992556881964,
+          "median": 0.033004200529696104,
+          "max": 0.036671382149143415
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.024160650000000002,
+          "median": 0.031885250000000004,
+          "max": 0.041626949999999996
+        }
+      }
+    },
+    {
+      "service": "bank-account",
+      "session_id": "bank:d70273c7-8268-4707-b298-40a66d25d05c",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.09299975541064325,
+          "median": 0.12551791925718295,
+          "max": 0.17102092954135736
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 358307840.0,
+          "median": 440033280.0,
+          "max": 504199168.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.998763062621839,
+          "median": 4.000347015179274,
+          "max": 4.002748647468731
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0304789,
+          "median": 0.0487511,
+          "max": 0.0665585
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.11368599512693156,
+          "median": 0.12202481034172137,
+          "max": 0.1333550749646704
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.041743333333333334,
+          "median": 0.04921815833333333,
+          "max": 0.052895733333333333
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:19a99a62-a6a7-4675-9030-686036fb8e3a",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.04697743016345216,
+          "median": 0.08350211890482201,
+          "max": 0.09397615730912888
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 154224640.0,
+          "median": 178194432.0,
+          "max": 178442240.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 7.996159364695543,
+          "median": 8.000202885707004,
+          "max": 8.006510574138467
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0070764,
+          "median": 0.015060649999999998,
+          "max": 0.018145
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.07334388186496427,
+          "median": 0.0828448630947985,
+          "max": 0.08867969073543441
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.012304616666666665,
+          "median": 0.013954433333333332,
+          "max": 0.014973
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:1c6ebdd9-d52f-458d-a7f3-44686c6c62ad",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.13499389152640787,
+          "median": 0.16593574434901398,
+          "max": 0.1801310417302376
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 208013312.0,
+          "median": 248835072.0,
+          "max": 289280000.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 19.883512591359242,
+          "median": 19.998844469901176,
+          "max": 20.11839746975019
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0097665,
+          "median": 0.01179125,
+          "max": 0.0127986
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.157189852887018,
+          "median": 0.1611780501820565,
+          "max": 0.16886745001554213
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.010861266666666666,
+          "median": 0.011573733333333332,
+          "max": 0.012254866666666668
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:1ff9fdd6-788d-43be-a3de-fc2e67972116",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.040020126922231586,
+          "median": 0.06748237966016941,
+          "max": 0.09205831433921799
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 177000448.0,
+          "median": 177435648.0,
+          "max": 180269056.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 7.7979231011612375,
+          "median": 7.999683556963579,
+          "max": 8.203341877414022
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0060308,
+          "median": 0.01223315,
+          "max": 0.01768
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.05084530450503133,
+          "median": 0.07017704828667025,
+          "max": 0.0848528299486951
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.008321766666666668,
+          "median": 0.012588775,
+          "max": 0.015235499999999999
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:2e3d9063-7859-4652-8d81-f937aba45aa0",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.11899826500529635,
+          "median": 0.13448289091061333,
+          "max": 0.15509506396850894
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 173834240.0,
+          "median": 193503232.0,
+          "max": 229128192.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 19.89970986223021,
+          "median": 20.000380921263105,
+          "max": 20.099154428573193
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0070215,
+          "median": 0.00967175,
+          "max": 0.011426
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.12968141312126372,
+          "median": 0.13568747890733207,
+          "max": 0.14402302025681915
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.008902716666666666,
+          "median": 0.009385016666666666,
+          "max": 0.009904999999999999
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:4ef43201-8bf6-4e0f-ba54-9850722457c6",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.1739623023690768,
+          "median": 0.2020167246548494,
+          "max": 0.2270042231983823
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 174223360.0,
+          "median": 196630528.0,
+          "max": 236099584.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 19.89568959884841,
+          "median": 20.00275166202716,
+          "max": 20.115529591154964
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0150887,
+          "median": 0.0158727,
+          "max": 0.0167183
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.1946931661683128,
+          "median": 0.20552854091900807,
+          "max": 0.21720947457257536
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.015118233333333333,
+          "median": 0.015725925,
+          "max": 0.016460316666666665
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:510435aa-7a09-4be8-a3c2-7d7f7ab106b2",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.019010094435495666,
+          "median": 0.02800249370659527,
+          "max": 0.0330174246156665
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 247265280.0,
+          "median": 252205056.0,
+          "max": 257169408.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.9993458340365615,
+          "median": 2.0001504070555707,
+          "max": 2.0014192464160185
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0080293,
+          "median": 0.0177592,
+          "max": 0.0188428
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.023503512538960936,
+          "median": 0.027754270124465227,
+          "max": 0.030839217926525636
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.013603866666666665,
+          "median": 0.01611536666666667,
+          "max": 0.01813065
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:6f1f1495-2031-49bd-8e14-ab56bb58e4cf",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03499532042575246,
+          "median": 0.06855305200052035,
+          "max": 0.08305511371235742
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 153989120.0,
+          "median": 175011840.0,
+          "max": 175294464.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 7.998365294101193,
+          "median": 8.000700261531994,
+          "max": 8.010916475881682
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0062218,
+          "median": 0.0101019,
+          "max": 0.0166862
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06001049425805946,
+          "median": 0.06892811520485326,
+          "max": 0.0861797841332751
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.009010366666666667,
+          "median": 0.010794691666666667,
+          "max": 0.01192865
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:7d4cf1a3-ab59-4f9a-8c6b-19cdec9e4244",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.012002052629337026,
+          "median": 0.017500198477194015,
+          "max": 0.047024682315253696
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 139974656.0,
+          "median": 145603584.0,
+          "max": 151109632.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.9991006246199898,
+          "median": 2.0003084077436233,
+          "max": 2.0017049521930304
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0053647,
+          "median": 0.00842125,
+          "max": 0.0099953
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.015502815942475245,
+          "median": 0.022422447642362116,
+          "max": 0.028666006664601725
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.007107583333333334,
+          "median": 0.008447383333333332,
+          "max": 0.009284033333333334
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:85578214-ce0b-4140-8ae5-88c115aabd18",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.11000734299014474,
+          "median": 0.12502474578106207,
+          "max": 0.1429938198071079
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 208158720.0,
+          "median": 244561920.0,
+          "max": 284758016.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 19.99502443811882,
+          "median": 20.00095685288297,
+          "max": 20.013742636518792
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0069813,
+          "median": 0.0098308,
+          "max": 0.0103315
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.11667914287087232,
+          "median": 0.12276657393754137,
+          "max": 0.13318554531676977
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.008057766666666666,
+          "median": 0.008952766666666667,
+          "max": 0.010083799999999999
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:d5257a73-0256-4fae-8fc5-8984a28f2b8d",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.010999823342837235,
+          "median": 0.016000844066552007,
+          "max": 0.03300310196155338
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 140109824.0,
+          "median": 145253376.0,
+          "max": 150636544.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.8001664073826986,
+          "median": 1.9999636906678069,
+          "max": 2.2005272243176743
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0055536,
+          "median": 0.00676245,
+          "max": 0.012462
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.014336245200334592,
+          "median": 0.021171096296963763,
+          "max": 0.035663624475936184
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.006249266666666666,
+          "median": 0.0072328083333333335,
+          "max": 0.007836233333333333
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:d63d5b53-4af2-40cf-81a7-6b677910779b",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.009000321141101596,
+          "median": 0.01850378422964432,
+          "max": 0.03000697272025072
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 239622144.0,
+          "median": 244663296.0,
+          "max": 249651200.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.899716467317253,
+          "median": 2.000075272851196,
+          "max": 2.001731838334572
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0054804,
+          "median": 0.00801425,
+          "max": 0.0183514
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.013002831874795178,
+          "median": 0.017169802051697047,
+          "max": 0.021168698868466104
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.006224316666666667,
+          "median": 0.008523633333333332,
+          "max": 0.011170983333333334
+        }
+      }
+    },
+    {
+      "service": "bank-customer",
+      "session_id": "bank:d70273c7-8268-4707-b298-40a66d25d05c",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.05000929072603108,
+          "median": 0.07206116281077797,
+          "max": 0.0900338725435282
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 177641472.0,
+          "median": 177952768.0,
+          "max": 184227840.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 7.994656851040176,
+          "median": 8.001321341612254,
+          "max": 8.008543754733864
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0075202,
+          "median": 0.01434495,
+          "max": 0.0172679
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06551063048509603,
+          "median": 0.07426611666248151,
+          "max": 0.077518033426839
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0111952,
+          "median": 0.013083,
+          "max": 0.014486166666666666
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:19a99a62-a6a7-4675-9030-686036fb8e3a",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.046997513361568106,
+          "median": 0.0554978712801546,
+          "max": 0.06497565881869338
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 133648384.0,
+          "median": 146200576.0,
+          "max": 159295488.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.8984386363417585,
+          "median": 3.9998582862416354,
+          "max": 4.104692278978715
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0533014,
+          "median": 0.08948095,
+          "max": 0.1219137
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.054006053027591205,
+          "median": 0.055592227478300935,
+          "max": 0.0591756070869743
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.07865748333333333,
+          "median": 0.08794330833333333,
+          "max": 0.09239836666666668
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:1c6ebdd9-d52f-458d-a7f3-44686c6c62ad",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08598807001516603,
+          "median": 0.10803363571824062,
+          "max": 0.1141048018373436
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 166895616.0,
+          "median": 189253632.0,
+          "max": 215638016.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.899216773968842,
+          "median": 10.000118856820691,
+          "max": 10.009192342155112
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0718919,
+          "median": 0.07799135,
+          "max": 0.0830405
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.10184566419904599,
+          "median": 0.10468329131318066,
+          "max": 0.10952117071710026
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.07476985,
+          "median": 0.07738939166666667,
+          "max": 0.08015618333333334
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:1ff9fdd6-788d-43be-a3de-fc2e67972116",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.027994153421058127,
+          "median": 0.048008960827678644,
+          "max": 0.05900194765429205
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 150110208.0,
+          "median": 161004544.0,
+          "max": 161796096.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.8998796887116036,
+          "median": 4.000600933272322,
+          "max": 4.10211977039135
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0466095,
+          "median": 0.08738325,
+          "max": 0.1003945
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.037508129348983836,
+          "median": 0.04634330084604797,
+          "max": 0.05300803199525675
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.06642983333333334,
+          "median": 0.0862426,
+          "max": 0.09581115
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:2e3d9063-7859-4652-8d81-f937aba45aa0",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.07501444528360621,
+          "median": 0.08752380510146732,
+          "max": 0.12306341334626325
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 151879680.0,
+          "median": 164393984.0,
+          "max": 183089152.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.898849258773668,
+          "median": 10.001239732520466,
+          "max": 10.10194603888493
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0541426,
+          "median": 0.06167975,
+          "max": 0.07654
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08417626163722626,
+          "median": 0.09084832028878427,
+          "max": 0.09517987817177109
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.060233,
+          "median": 0.06268833333333335,
+          "max": 0.06550953333333333
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:4ef43201-8bf6-4e0f-ba54-9850722457c6",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.11499561291736707,
+          "median": 0.13100229812040773,
+          "max": 0.16998594046286425
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 153683968.0,
+          "median": 164133888.0,
+          "max": 180826112.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.897107867139065,
+          "median": 10.001630728385948,
+          "max": 10.106931738063235
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0797156,
+          "median": 0.11630180000000001,
+          "max": 0.1310883
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.1248598378550982,
+          "median": 0.1337714416266625,
+          "max": 0.14468806800231368
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.10100986666666667,
+          "median": 0.107454725,
+          "max": 0.11450791666666667
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:510435aa-7a09-4be8-a3c2-7d7f7ab106b2",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.013010951708381752,
+          "median": 0.019007106199758025,
+          "max": 0.02401669256199849
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 187686912.0,
+          "median": 191163392.0,
+          "max": 194351104.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9998152741299517,
+          "median": 1.00002786110167,
+          "max": 1.000842479173694
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0487446,
+          "median": 0.09766665,
+          "max": 0.1486132
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.01666869561090795,
+          "median": 0.01858603284328495,
+          "max": 0.020671071818625313
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.07591958333333333,
+          "median": 0.08909872499999999,
+          "max": 0.13598971666666668
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:6f1f1495-2031-49bd-8e14-ab56bb58e4cf",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.024994984006609555,
+          "median": 0.04999204609274928,
+          "max": 0.07111075286426359
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 133386240.0,
+          "median": 145472512.0,
+          "max": 158961664.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.9991552584347607,
+          "median": 4.000195410065672,
+          "max": 4.0062382337409055
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0469357,
+          "median": 0.06933145,
+          "max": 0.097397
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03984251896989612,
+          "median": 0.047341890637916606,
+          "max": 0.05700896074813447
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.06379175,
+          "median": 0.07635599166666666,
+          "max": 0.08325258333333334
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:7d4cf1a3-ab59-4f9a-8c6b-19cdec9e4244",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.010001452512400914,
+          "median": 0.014004663153046753,
+          "max": 0.03300535742961798
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 124981248.0,
+          "median": 130498560.0,
+          "max": 133756928.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9998656480528711,
+          "median": 1.0001537536932736,
+          "max": 1.000649040980961
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0314483,
+          "median": 0.0591159,
+          "max": 0.0756556
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.012335448571681805,
+          "median": 0.018919983052706837,
+          "max": 0.03400839276894906
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.05106908333333333,
+          "median": 0.06202813333333333,
+          "max": 0.06931375
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:85578214-ce0b-4140-8ae5-88c115aabd18",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.0689975885342812,
+          "median": 0.08051200975943892,
+          "max": 0.09499755666284256
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 167235584.0,
+          "median": 189954048.0,
+          "max": 213465088.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.898623200499042,
+          "median": 10.000293858865938,
+          "max": 10.105780607565332
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0475528,
+          "median": 0.0559495,
+          "max": 0.0677555
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.0750075886133622,
+          "median": 0.07850986464337076,
+          "max": 0.086346680934708
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.05214431666666666,
+          "median": 0.055694425000000006,
+          "max": 0.06020931666666667
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:d5257a73-0256-4fae-8fc5-8984a28f2b8d",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.00899900884916534,
+          "median": 0.013001164443226331,
+          "max": 0.02499873556395518
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 124819456.0,
+          "median": 128837632.0,
+          "max": 133238784.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.8996756399415319,
+          "median": 1.0000405256848448,
+          "max": 1.10093006571952
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0376551,
+          "median": 0.05100285,
+          "max": 0.0898323
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.011168801388032485,
+          "median": 0.015752758367373262,
+          "max": 0.03617023552902279
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.04760108333333333,
+          "median": 0.05234464166666667,
+          "max": 0.058193749999999995
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:d63d5b53-4af2-40cf-81a7-6b677910779b",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.008999259371775547,
+          "median": 0.013996266317433857,
+          "max": 0.02000347100228789
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 188921856.0,
+          "median": 191979520.0,
+          "max": 195792896.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.9996860585901604,
+          "median": 1.0000621743441729,
+          "max": 1.0007275789863022
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0342638,
+          "median": 0.061731,
+          "max": 0.1231283
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.01100239754342218,
+          "median": 0.01333568085919069,
+          "max": 0.014669085819164608
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.04388531666666667,
+          "median": 0.06084245,
+          "max": 0.07769678333333334
+        }
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "session_id": "bank:d70273c7-8268-4707-b298-40a66d25d05c",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03599086659778342,
+          "median": 0.05051747518971582,
+          "max": 0.05803268226567139
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 148789248.0,
+          "median": 161945600.0,
+          "max": 163688448.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.9973932998291817,
+          "median": 4.000540758586649,
+          "max": 4.003252282186571
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0564221,
+          "median": 0.0825235,
+          "max": 0.0942041
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.04617376329144276,
+          "median": 0.049677538671343405,
+          "max": 0.0508469620850272
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0763051,
+          "median": 0.08030130833333332,
+          "max": 0.08402805
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:19a99a62-a6a7-4675-9030-686036fb8e3a",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03398714640110255,
+          "median": 0.04751397646526259,
+          "max": 0.06500482530818248
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 140206080.0,
+          "median": 150352896.0,
+          "max": 160204800.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.8993452219503304,
+          "median": 4.750031232869446,
+          "max": 5.899333965195329
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0098911,
+          "median": 0.01439205,
+          "max": 0.0161933
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.042173279338795146,
+          "median": 0.04717293042834429,
+          "max": 0.05900692513317048
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.011681716666666666,
+          "median": 0.013541533333333333,
+          "max": 0.014440799999999998
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:1c6ebdd9-d52f-458d-a7f3-44686c6c62ad",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06598391170023625,
+          "median": 0.08304008244752416,
+          "max": 0.09908886884291064
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 171075584.0,
+          "median": 187892736.0,
+          "max": 203526144.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.997564293411198,
+          "median": 11.801235058446249,
+          "max": 13.412028309348672
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0087837,
+          "median": 0.011120399999999999,
+          "max": 0.012605
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.07868849994782763,
+          "median": 0.08159689220977959,
+          "max": 0.08518330405562298
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.010429483333333335,
+          "median": 0.010785116666666667,
+          "max": 0.01158195
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:1ff9fdd6-788d-43be-a3de-fc2e67972116",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.025996869976854766,
+          "median": 0.038019363975229994,
+          "max": 0.07400703400759762
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 153575424.0,
+          "median": 164156416.0,
+          "max": 171352064.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.901859860521116,
+          "median": 4.802060036037508,
+          "max": 6.3004421020222985
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0074153,
+          "median": 0.0122838,
+          "max": 0.0152723
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03100698044299877,
+          "median": 0.04375719918639005,
+          "max": 0.04751144676561136
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.009377333333333333,
+          "median": 0.012445008333333332,
+          "max": 0.014790183333333333
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:2e3d9063-7859-4652-8d81-f937aba45aa0",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06298914634019402,
+          "median": 0.07151336289697961,
+          "max": 0.10812211717501277
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 154488832.0,
+          "median": 170141696.0,
+          "max": 180353024.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 10.898722996626486,
+          "median": 12.051578687760184,
+          "max": 14.001537648864598
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0080153,
+          "median": 0.0087434,
+          "max": 0.0115984
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06717768476892899,
+          "median": 0.07842982000447485,
+          "max": 0.0866753295782397
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.00853305,
+          "median": 0.008745483333333331,
+          "max": 0.009254400000000001
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:4ef43201-8bf6-4e0f-ba54-9850722457c6",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08597873230077802,
+          "median": 0.11599317755647344,
+          "max": 0.16314729590463445
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 157014016.0,
+          "median": 171858944.0,
+          "max": 180410368.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 10.202502061605587,
+          "median": 12.04801428494851,
+          "max": 14.00161816701156
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0129414,
+          "median": 0.01397395,
+          "max": 0.0149817
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.10785541119609049,
+          "median": 0.1265225136660029,
+          "max": 0.13419159473094824
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.01361115,
+          "median": 0.01401955,
+          "max": 0.014327716666666665
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:510435aa-7a09-4be8-a3c2-7d7f7ab106b2",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.010007164236112536,
+          "median": 0.01699959053570462,
+          "max": 0.026026042178324986
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 185597952.0,
+          "median": 186759168.0,
+          "max": 189417472.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.7000172484250011,
+          "median": 1.1994711072044386,
+          "max": 1.8000527955484933
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0082586,
+          "median": 0.0157693,
+          "max": 0.0183762
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.013502554395149566,
+          "median": 0.01616931189563596,
+          "max": 0.02183760686501073
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.013953350000000002,
+          "median": 0.015883991666666666,
+          "max": 0.016997833333333334
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:6f1f1495-2031-49bd-8e14-ab56bb58e4cf",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.017001327293621808,
+          "median": 0.042000612044890244,
+          "max": 0.05502893421360958
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 141273088.0,
+          "median": 153826304.0,
+          "max": 164358144.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.7002887335298773,
+          "median": 4.650587858425209,
+          "max": 5.909839646618033
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0070213,
+          "median": 0.00927435,
+          "max": 0.0162867
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.030004965195272935,
+          "median": 0.03950734563197937,
+          "max": 0.06001230811086005
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.009683333333333334,
+          "median": 0.011044841666666666,
+          "max": 0.012168499999999999
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:7d4cf1a3-ab59-4f9a-8c6b-19cdec9e4244",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.0070021609237925385,
+          "median": 0.013999865576959057,
+          "max": 0.037026593610328666
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 132851712.0,
+          "median": 136510464.0,
+          "max": 139665408.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.7000005390004149,
+          "median": 1.0002346303177332,
+          "max": 1.8004265390513665
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0061295,
+          "median": 0.010328400000000001,
+          "max": 0.0145645
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.011168932482529037,
+          "median": 0.019172231049578138,
+          "max": 0.03817736214859053
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0087124,
+          "median": 0.010464241666666665,
+          "max": 0.012005516666666667
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:85578214-ce0b-4140-8ae5-88c115aabd18",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.049999402007152,
+          "median": 0.06452877946272634,
+          "max": 0.0750090108324713
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 177590272.0,
+          "median": 187568128.0,
+          "max": 204871680.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 9.59988508937548,
+          "median": 12.100075948105033,
+          "max": 13.597719254549434
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.007793,
+          "median": 0.0086082,
+          "max": 0.0098098
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.059675145317740624,
+          "median": 0.0633411002319842,
+          "max": 0.06840110523917896
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0082587,
+          "median": 0.008515966666666666,
+          "max": 0.008869683333333335
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:d5257a73-0256-4fae-8fc5-8984a28f2b8d",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.007999381327848111,
+          "median": 0.011997986298426824,
+          "max": 0.045995492441740796
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 133369856.0,
+          "median": 137240576.0,
+          "max": 140931072.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.6999361868178479,
+          "median": 1.2999420617569324,
+          "max": 1.8008229761000776
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0074327,
+          "median": 0.00981765,
+          "max": 0.0162196
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.010667805706628793,
+          "median": 0.018336182648958768,
+          "max": 0.04150853695121098
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.008770583333333333,
+          "median": 0.009792783333333333,
+          "max": 0.010307683333333333
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:d63d5b53-4af2-40cf-81a7-6b677910779b",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.004999735414001962,
+          "median": 0.012002391980267955,
+          "max": 0.018999670545712867
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 185364480.0,
+          "median": 188176384.0,
+          "max": 190507008.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.6999629579602646,
+          "median": 1.1502664846107518,
+          "max": 1.900215959543802
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0052789,
+          "median": 0.01086125,
+          "max": 0.0182465
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.008501669527994388,
+          "median": 0.013501828465829684,
+          "max": 0.016168191567097607
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.008289783333333333,
+          "median": 0.011435708333333334,
+          "max": 0.0143574
+        }
+      }
+    },
+    {
+      "service": "bank-risk",
+      "session_id": "bank:d70273c7-8268-4707-b298-40a66d25d05c",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.030989984966558227,
+          "median": 0.04101066425276917,
+          "max": 0.062007839031010044
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 155238400.0,
+          "median": 166158336.0,
+          "max": 174532608.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 3.6004553495880622,
+          "median": 4.501363053677105,
+          "max": 6.001240036228685
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0084314,
+          "median": 0.0137335,
+          "max": 0.0152509
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.04084654665983622,
+          "median": 0.04367341528598623,
+          "max": 0.046008945959861304
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.011531016666666666,
+          "median": 0.013187483333333333,
+          "max": 0.014336183333333334
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:19a99a62-a6a7-4675-9030-686036fb8e3a",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03701278976950495,
+          "median": 0.04900505282396049,
+          "max": 0.06197790301823665
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 138799104.0,
+          "median": 151575552.0,
+          "max": 166359040.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 2.0000462610700183,
+          "median": 2.399773629947804,
+          "max": 2.9014884926115947
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0483377,
+          "median": 0.1016936,
+          "max": 0.1267308
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.04351318851284299,
+          "median": 0.049172124960220026,
+          "max": 0.067172146146053
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.08913461666666667,
+          "median": 0.09597140833333333,
+          "max": 0.10705569999999999
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:1c6ebdd9-d52f-458d-a7f3-44686c6c62ad",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-5",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.07299775020933895,
+          "median": 0.08499859768365038,
+          "max": 0.09904622685499796
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 179507200.0,
+          "median": 200696832.0,
+          "max": 229826560.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 5.201761940804589,
+          "median": 5.900993982158711,
+          "max": 6.699688196511334
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0680629,
+          "median": 0.08026465,
+          "max": 0.0939826
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.08084230062388925,
+          "median": 0.08442742470799375,
+          "max": 0.08801619358636963
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.07645344999999999,
+          "median": 0.080809775,
+          "max": 0.08565705
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:1ff9fdd6-788d-43be-a3de-fc2e67972116",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.022995989499431164,
+          "median": 0.0405063241173404,
+          "max": 0.05799910275388059
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 154796032.0,
+          "median": 166585344.0,
+          "max": 167573504.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.9008229232681706,
+          "median": 2.399335517289429,
+          "max": 3.099952136739009
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0439419,
+          "median": 0.08625155,
+          "max": 0.1291724
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.03084064342367501,
+          "median": 0.03925617847876556,
+          "max": 0.04717776072652185
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.06487995,
+          "median": 0.09489695,
+          "max": 0.10588945
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:2e3d9063-7859-4652-8d81-f937aba45aa0",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06500672884650276,
+          "median": 0.07450372303110553,
+          "max": 0.11104137291140956
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 157876224.0,
+          "median": 171209728.0,
+          "max": 193355776.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 5.404454405365446,
+          "median": 6.051127098884154,
+          "max": 6.802534352198254
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.053804,
+          "median": 0.0685895,
+          "max": 0.0805201
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.06867755913201529,
+          "median": 0.07667580958252063,
+          "max": 0.08167690847547053
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.06459253333333333,
+          "median": 0.06638506666666666,
+          "max": 0.06850648333333333
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:4ef43201-8bf6-4e0f-ba54-9850722457c6",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "fresh",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.09099361042867536,
+          "median": 0.10901429616505826,
+          "max": 0.14201841410757335
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 163590144.0,
+          "median": 172720128.0,
+          "max": 194265088.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 5.399685252346641,
+          "median": 5.89969155940116,
+          "max": 7.0009075976609605
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0908134,
+          "median": 0.11136694999999999,
+          "max": 0.1215498
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.10468368798689504,
+          "median": 0.11710545305501553,
+          "max": 0.1333610376552944
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.10796491666666667,
+          "median": 0.1110142,
+          "max": 0.11736528333333333
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:510435aa-7a09-4be8-a3c2-7d7f7ab106b2",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-6",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.010003065439404048,
+          "median": 0.017006264256872947,
+          "max": 0.055026101176133504
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 200282112.0,
+          "median": 203098112.0,
+          "max": 207257600.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.3999054583505914,
+          "median": 0.5999976426694085,
+          "max": 0.9000137792109597
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0574598,
+          "median": 0.12480925000000001,
+          "max": 0.1409154
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.013835501911675025,
+          "median": 0.01691960639038795,
+          "max": 0.0271726762127138
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.09179908333333332,
+          "median": 0.11550865833333333,
+          "max": 0.12818595
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:6f1f1495-2031-49bd-8e14-ab56bb58e4cf",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "fresh",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.01699941097040987,
+          "median": 0.03701212126856951,
+          "max": 0.06409312217907648
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 137832448.0,
+          "median": 151819264.0,
+          "max": 166676480.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 2.00006390204167,
+          "median": 2.300271952438428,
+          "max": 3.000033930383753
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.046127,
+          "median": 0.07316629999999999,
+          "max": 0.120555
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.030171576179066545,
+          "median": 0.03967800793480021,
+          "max": 0.05950937111551918
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.06400928333333333,
+          "median": 0.077111,
+          "max": 0.08605203333333333
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:7d4cf1a3-ab59-4f9a-8c6b-19cdec9e4244",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-1",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.007001671088838802,
+          "median": 0.014002269535247535,
+          "max": 0.08201498003610362
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 127019008.0,
+          "median": 131919872.0,
+          "max": 136519680.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.30004668126267087,
+          "median": 0.5001132507205683,
+          "max": 0.9001919299213786
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0371269,
+          "median": 0.06238515,
+          "max": 0.0781795
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.0115019941288251,
+          "median": 0.017588186126079805,
+          "max": 0.039847156274688426
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.05562876666666666,
+          "median": 0.05881044166666667,
+          "max": 0.06602706666666668
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:85578214-ce0b-4140-8ae5-88c115aabd18",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-2",
+      "condition": "reused",
+      "rps": 10,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.058017425533758896,
+          "median": 0.0645033731889749,
+          "max": 0.07505036029276366
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 175620096.0,
+          "median": 200560640.0,
+          "max": 224759808.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 4.902543537638197,
+          "median": 5.902838394973708,
+          "max": 6.49959871477535
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0478934,
+          "median": 0.063387,
+          "max": 0.0720627
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.060340590444171234,
+          "median": 0.06375831749252459,
+          "max": 0.06801269794402176
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.05590336666666667,
+          "median": 0.06128655833333333,
+          "max": 0.06961755
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:d5257a73-0256-4fae-8fc5-8984a28f2b8d",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "fresh",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.005004730571430621,
+          "median": 0.014005088001891715,
+          "max": 0.06299219589685041
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 126337024.0,
+          "median": 137681920.0,
+          "max": 143489024.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.300283804229053,
+          "median": 0.6499406975017578,
+          "max": 0.9005411982439087
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0418244,
+          "median": 0.051817249999999995,
+          "max": 0.0878567
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.009668108274662877,
+          "median": 0.01983612577046601,
+          "max": 0.0405004198448671
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0479117,
+          "median": 0.05680389166666666,
+          "max": 0.06190941666666666
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:d63d5b53-4af2-40cf-81a7-6b677910779b",
+      "role": "train_candidate",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-3",
+      "condition": "reused",
+      "rps": 1,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 17,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.004000011440032633,
+          "median": 0.011501105038200258,
+          "max": 0.01999869088569455
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 199700480.0,
+          "median": 201821184.0,
+          "max": 203917312.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 0.3000008580024539,
+          "median": 0.6000690178792889,
+          "max": 0.9000026820079924
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0386009,
+          "median": 0.0602327,
+          "max": 0.1245672
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.00850147250734045,
+          "median": 0.01208501864673683,
+          "max": 0.01566942216282421
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.044033949999999995,
+          "median": 0.06510134166666667,
+          "max": 0.07957436666666666
+        }
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "session_id": "bank:d70273c7-8268-4707-b298-40a66d25d05c",
+      "role": "validation",
+      "lifecycle_group": "20261029T065158Z-healthy-repeats:block-4",
+      "condition": "reused",
+      "rps": 4,
+      "windows": 18,
+      "scoring_eligible": 18,
+      "fitting_eligible": 0,
+      "features": {
+        "cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.027998852807413346,
+          "median": 0.04001367822044023,
+          "max": 0.05902343171215539
+        },
+        "memory_bytes": {
+          "observed_windows": 18,
+          "min": 161546240.0,
+          "median": 171137024.0,
+          "max": 171593728.0
+        },
+        "request_rate": {
+          "observed_windows": 18,
+          "min": 1.8007697390249462,
+          "median": 2.3003990386550397,
+          "max": 2.8998284171525572
+        },
+        "trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.0518036,
+          "median": 0.0871914,
+          "max": 0.1216364
+        },
+        "trace_error_fraction": {
+          "observed_windows": 18,
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "history_cpu_cores": {
+          "observed_windows": 18,
+          "min": 0.037172310582317,
+          "median": 0.04092351398959723,
+          "max": 0.04667526911256903
+        },
+        "history_trace_latency_p50_seconds": {
+          "observed_windows": 18,
+          "min": 0.07335308333333333,
+          "median": 0.08986205,
+          "max": 0.09817026666666667
+        }
+      }
+    }
+  ],
+  "database_after_cleanup": {
+    "account": {
+      "accounts": 3,
+      "movements": 1,
+      "receipts": 0,
+      "outbox": 0
+    },
+    "customer": {
+      "customers": 3,
+      "active_customers": 3
+    },
+    "risk": {
+      "alerts": 0,
+      "processed_events": 0
+    }
+  },
+  "stack": {
+    "account-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-29T06:46:17.4589967Z",
+      "status": "running"
+    },
+    "bank-account": {
+      "image_id": "sha256:764ad4903b746c447871a0ac922de5e08db0a534824dbe17b448b94f66484e9e",
+      "image_tag": "mikroservis-ml/bank-account:local",
+      "started_at": "2026-10-29T07:50:40.611836806Z",
+      "status": "running"
+    },
+    "bank-customer": {
+      "image_id": "sha256:d71360f28c78da66a7dddc1445d191f8c0e8abfb4807cd7c1e62d86e0e3a645f",
+      "image_tag": "mikroservis-ml/bank-customer:local",
+      "started_at": "2026-10-29T07:50:40.149543656Z",
+      "status": "running"
+    },
+    "bank-gateway": {
+      "image_id": "sha256:a7f675c1e9f8d6878642976a2f9de0a573017c1b3bc56553eb098e6724a7a103",
+      "image_tag": "mikroservis-ml/bank-gateway:local",
+      "started_at": "2026-10-29T07:50:40.571050201Z",
+      "status": "running"
+    },
+    "bank-risk": {
+      "image_id": "sha256:88140386a4402752aedb492dd867a81e171b6eb3386d6385d323ce92ca6ce8a6",
+      "image_tag": "mikroservis-ml/bank-risk:local",
+      "started_at": "2026-10-29T07:50:40.591140206Z",
+      "status": "running"
+    },
+    "bank-transfer": {
+      "image_id": "sha256:1416b9b5452e6d1f115fc741b5e74e285a3be9908df0d47a813b0ea6433a8bf2",
+      "image_tag": "mikroservis-ml/bank-transfer:local",
+      "started_at": "2026-10-29T07:50:40.627413414Z",
+      "status": "running"
+    },
+    "customer-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-29T06:46:18.475553Z",
+      "status": "running"
+    },
+    "jaeger": {
+      "image_id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "image_tag": "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0",
+      "started_at": "2026-10-29T06:51:57.512591588Z",
+      "status": "running"
+    },
+    "otel-collector": {
+      "image_id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "image_tag": "otel/opentelemetry-collector-contrib:0.164.0",
+      "started_at": "2026-10-29T06:51:57.841335257Z",
+      "status": "running"
+    },
+    "prometheus": {
+      "image_id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "image_tag": "prom/prometheus:v3.5.0",
+      "started_at": "2026-10-29T06:51:59.579349873Z",
+      "status": "running"
+    },
+    "redis": {
+      "image_id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "image_tag": "redis:7.4.11-alpine",
+      "started_at": "2026-10-29T06:46:18.1847124Z",
+      "status": "running"
+    },
+    "risk-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-29T06:46:17.9133294Z",
+      "status": "running"
+    }
+  },
+  "models_frozen_without_test": true,
+  "test_sessions_in_artifact": 0,
+  "frozen_model_manifest_sha256": "dfb5912e0dd8b546201542d304b0b58412e0e980417e5f3071eb50c4ccc54d04",
+  "research_sufficiency_claimed": false,
+  "interpretation": "Calibration/training summaries only; no new generalization/FPR claim until fresh held-out testing",
+  "passed": true,
+  "processing_sources": {
+    "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\validation\\healthy-repeats\\acceptance-20261029-v1.sources.zip",
+    "sha256": "6fe2c00fc91f398446af48241fb2f8c125fac59c6f1407e505a502dbe4174d1a"
+  }
+}

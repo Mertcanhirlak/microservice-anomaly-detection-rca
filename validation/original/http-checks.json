@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/health",
+    "status": 200
+  },
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/swagger/v1/swagger.json",
+    "status": 200
+  },
+  {
+    "path": "admin login",
+    "status": 200
+  },
+  {
+    "path": "/api/Musterilers",
+    "status": 404
+  },
+  {
+    "path": "/api/musteriler",
+    "status": 200
+  },
+  {
+    "path": "/api/musteriler/Istatistik",
+    "status": 200
+  },
+  {
+    "path": "/api/Hesaplars",
+    "status": 200
+  },
+  {
+    "path": "/api/IslemHareketleri/GunlukIslemHacmi",
+    "status": 200
+  },
+  {
+    "path": "/api/RiskMasasi",
+    "status": 200
+  }
+]

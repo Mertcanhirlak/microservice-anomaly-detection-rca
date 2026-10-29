@@ -1,0 +1,39 @@
+{
+  "schema": "bank-anomaly-prototype/1.0",
+  "feature_schema": "telemetry-features/1.1",
+  "seed": 20261028,
+  "minimum_train_rows": 30,
+  "minimum_validation_rows": 8,
+  "methods": [
+    "robust_deviation",
+    "isolation_forest"
+  ],
+  "robust_scale": "max(1.4826 * training MAD, training IQR / 1.349, fixed physical floor)",
+  "scale_floors": {
+    "cpu_cores": 0.001,
+    "memory_bytes": 1048576,
+    "request_rate": 0.1,
+    "trace_latency_p50_seconds": 0.001,
+    "trace_error_fraction": 0.01,
+    "history_cpu_cores": 0.001,
+    "history_trace_latency_p50_seconds": 0.001
+  },
+  "baseline_score": "maximum absolute robust-scaled deviation across all seven features; constants retained with fixed floor",
+  "if_constant_selection": "drop exact training-constant columns; no validation/test feature selection",
+  "isolation_forest": {
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "contamination": "auto",
+    "max_features": 1.0,
+    "bootstrap": false,
+    "n_jobs": 1
+  },
+  "if_score": "negative score_samples; built-in predict/contamination threshold not used",
+  "alarm_rule": "score strictly greater than maximum healthy validation score, independently per method/service",
+  "calibration": "empirical upper-tail rank with ties, (1 + count(validation >= score))/(n + 1); descriptive only, no probability or FPR guarantee",
+  "test_policy": "freeze every service model and threshold before loading test X or evaluation labels; no method selection from test results",
+  "evaluation_target": "system any-service alarm vs injection-window overlap; root service is not a per-service normal/anomalous label",
+  "partial_coverage": "any observed alarm => true; no alarm => false only when all five services scored, otherwise abstain",
+  "post_fault": "post-injection windows are recovery_unknown, excluded from binary metrics",
+  "research_sufficiency": false
+}

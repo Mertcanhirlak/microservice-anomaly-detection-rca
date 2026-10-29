@@ -1,0 +1,1482 @@
+{
+  "recorded_at_utc": "2026-10-28T15:56:17.223042+00:00",
+  "passed": true,
+  "violations": [],
+  "model": {
+    "passed": true,
+    "services": 5,
+    "models": 10,
+    "training_sessions": 3,
+    "validation_sessions": 1
+  },
+  "evaluation": {
+    "passed": true,
+    "prediction_rows": 360,
+    "scored_rows": 226,
+    "abstained_rows": 134
+  },
+  "features": {
+    "passed": true,
+    "rows": {
+      "features": 513777,
+      "windows": 23691,
+      "bank-matrix": 675
+    },
+    "future_observation_violations": 0,
+    "training_graph_sessions": 5
+  },
+  "frozen_manifest_sha256": "0ebe8efdec750bb870b8b330a940e27ac5c302789959895a0ca727c243b3357d",
+  "training_loader": [
+    {
+      "service": "bank-account",
+      "train_rows": 39,
+      "validation_rows": 8,
+      "numeric_columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ]
+    },
+    {
+      "service": "bank-customer",
+      "train_rows": 39,
+      "validation_rows": 8,
+      "numeric_columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ]
+    },
+    {
+      "service": "bank-gateway",
+      "train_rows": 39,
+      "validation_rows": 8,
+      "numeric_columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ]
+    },
+    {
+      "service": "bank-risk",
+      "train_rows": 39,
+      "validation_rows": 8,
+      "numeric_columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ]
+    },
+    {
+      "service": "bank-transfer",
+      "train_rows": 39,
+      "validation_rows": 8,
+      "numeric_columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ]
+    }
+  ],
+  "test_sessions": 3,
+  "sources_match_frozen_bundle": true,
+  "model_policy_changed_after_test": false,
+  "research_sufficiency_claimed": false,
+  "summary": {
+    "target": "System alarm against injection overlap, not observed-impact ground truth or root-cause accuracy",
+    "delay_semantics": "Event-time window end minus injection onset, includes warm-up unavailability; no ingestion or online runtime delay",
+    "sessions": [
+      {
+        "method": "isolation_forest",
+        "session_id": "bank:031f4670-d872-4358-8259-b9d00cf4c343",
+        "healthy_control": false,
+        "root_service": "bank-transfer",
+        "fault_type": "error",
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 4,
+          "abstained_windows": 8,
+          "positive_windows": 3,
+          "negative_windows": 4,
+          "true_positive": 2,
+          "false_positive": 0,
+          "true_negative": 0,
+          "false_negative": 0,
+          "abstained_positive": 1,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 5,
+          "false_alarm_fraction_among_decided_negative": null,
+          "positive_alarm_fraction_including_abstentions": 0.6666666666666666
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184500616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184510616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184520616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184530616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184540616231500,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184550616231500,
+            "phase": "injection_overlap",
+            "alarm": null,
+            "scored_services": 4,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184560616231500,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184570616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184580616231500,
+            "phase": "recovery_unknown",
+            "alarm": null,
+            "scored_services": 4,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184590616231500,
+            "phase": "recovery_unknown",
+            "alarm": null,
+            "scored_services": 4,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184600616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184610616231500,
+            "phase": "recovery_unknown",
+            "alarm": null,
+            "scored_services": 4,
+            "alarmed_services": []
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 33,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": 10.0,
+        "first_score_opportunity_seconds_from_injection": 10.0,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 2,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 1,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.6666666666666666
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 1,
+            "abstained_windows": 11,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 1,
+            "abstained_positive": 2,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          }
+        }
+      },
+      {
+        "method": "isolation_forest",
+        "session_id": "bank:31a77135-eaa9-4712-9be7-afcda665b9ad",
+        "healthy_control": false,
+        "root_service": "bank-account",
+        "fault_type": "delay",
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 8,
+          "abstained_windows": 4,
+          "positive_windows": 3,
+          "negative_windows": 4,
+          "true_positive": 3,
+          "false_positive": 0,
+          "true_negative": 0,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 5,
+          "false_alarm_fraction_among_decided_negative": null,
+          "positive_alarm_fraction_including_abstentions": 1.0
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184331502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184341502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184351502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184361502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184371502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184381502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184391502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184401502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184411502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184421502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184431502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184441502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 40,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": 10.0,
+        "first_score_opportunity_seconds_from_injection": 10.0,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          }
+        }
+      },
+      {
+        "method": "isolation_forest",
+        "session_id": "bank:c9b0637d-3edc-459d-abcc-5c3a93fe6c77",
+        "healthy_control": true,
+        "root_service": null,
+        "fault_type": null,
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 8,
+          "abstained_windows": 4,
+          "positive_windows": 0,
+          "negative_windows": 12,
+          "true_positive": 0,
+          "false_positive": 8,
+          "true_negative": 0,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 1.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184156680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184166680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184176680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184186680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184196680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184206680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184216680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184226680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184236680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184246680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184256680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184266680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account"
+            ]
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 40,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": null,
+        "first_score_opportunity_seconds_from_injection": null,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 8,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 1.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 1,
+            "true_negative": 7,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.125,
+            "positive_alarm_fraction_including_abstentions": null
+          }
+        }
+      },
+      {
+        "method": "robust_deviation",
+        "session_id": "bank:031f4670-d872-4358-8259-b9d00cf4c343",
+        "healthy_control": false,
+        "root_service": "bank-transfer",
+        "fault_type": "error",
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 8,
+          "abstained_windows": 4,
+          "positive_windows": 3,
+          "negative_windows": 4,
+          "true_positive": 3,
+          "false_positive": 0,
+          "true_negative": 0,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 5,
+          "false_alarm_fraction_among_decided_negative": null,
+          "positive_alarm_fraction_including_abstentions": 1.0
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184500616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184510616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184520616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184530616231500,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184540616231500,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-risk",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184550616231500,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184560616231500,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184570616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184580616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184590616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184600616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer"
+            ]
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184610616231500,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 4,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 33,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": 10.0,
+        "first_score_opportunity_seconds_from_injection": 10.0,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 1,
+            "abstained_windows": 11,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 1,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 2,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.3333333333333333
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          }
+        }
+      },
+      {
+        "method": "robust_deviation",
+        "session_id": "bank:31a77135-eaa9-4712-9be7-afcda665b9ad",
+        "healthy_control": false,
+        "root_service": "bank-account",
+        "fault_type": "delay",
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 8,
+          "abstained_windows": 4,
+          "positive_windows": 3,
+          "negative_windows": 4,
+          "true_positive": 3,
+          "false_positive": 0,
+          "true_negative": 0,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 5,
+          "false_alarm_fraction_among_decided_negative": null,
+          "positive_alarm_fraction_including_abstentions": 1.0
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184331502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184341502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184351502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184361502018900,
+            "phase": "pre_injection",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184371502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184381502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184391502018900,
+            "phase": "injection_overlap",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184401502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184411502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184421502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184431502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184441502018900,
+            "phase": "recovery_unknown",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-account",
+              "bank-customer",
+              "bank-gateway",
+              "bank-transfer"
+            ]
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 40,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": 10.0,
+        "first_score_opportunity_seconds_from_injection": 10.0,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 3,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 0.0
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 3,
+            "negative_windows": 4,
+            "true_positive": 3,
+            "false_positive": 0,
+            "true_negative": 0,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 5,
+            "false_alarm_fraction_among_decided_negative": null,
+            "positive_alarm_fraction_including_abstentions": 1.0
+          }
+        }
+      },
+      {
+        "method": "robust_deviation",
+        "session_id": "bank:c9b0637d-3edc-459d-abcc-5c3a93fe6c77",
+        "healthy_control": true,
+        "root_service": null,
+        "fault_type": null,
+        "system": {
+          "total_windows": 12,
+          "decided_windows": 8,
+          "abstained_windows": 4,
+          "positive_windows": 0,
+          "negative_windows": 12,
+          "true_positive": 0,
+          "false_positive": 2,
+          "true_negative": 6,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 4,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.25,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "system_windows": [
+          {
+            "window_index": 0,
+            "asof_unix_ns": 1793184156680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 1,
+            "asof_unix_ns": 1793184166680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 2,
+            "asof_unix_ns": 1793184176680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 3,
+            "asof_unix_ns": 1793184186680435400,
+            "phase": "healthy_control",
+            "alarm": null,
+            "scored_services": 0,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 4,
+            "asof_unix_ns": 1793184196680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-customer"
+            ]
+          },
+          {
+            "window_index": 5,
+            "asof_unix_ns": 1793184206680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 6,
+            "asof_unix_ns": 1793184216680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 7,
+            "asof_unix_ns": 1793184226680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 8,
+            "asof_unix_ns": 1793184236680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 9,
+            "asof_unix_ns": 1793184246680435400,
+            "phase": "healthy_control",
+            "alarm": true,
+            "scored_services": 5,
+            "alarmed_services": [
+              "bank-transfer"
+            ]
+          },
+          {
+            "window_index": 10,
+            "asof_unix_ns": 1793184256680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          },
+          {
+            "window_index": 11,
+            "asof_unix_ns": 1793184266680435400,
+            "phase": "healthy_control",
+            "alarm": false,
+            "scored_services": 5,
+            "alarmed_services": []
+          }
+        ],
+        "service_window_coverage": {
+          "scored": 40,
+          "total": 60
+        },
+        "first_alarm_delay_seconds_from_injection": null,
+        "first_score_opportunity_seconds_from_injection": null,
+        "per_service": {
+          "bank-account": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-customer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 1,
+            "true_negative": 7,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.125,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-gateway": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-risk": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 0,
+            "true_negative": 8,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.0,
+            "positive_alarm_fraction_including_abstentions": null
+          },
+          "bank-transfer": {
+            "total_windows": 12,
+            "decided_windows": 8,
+            "abstained_windows": 4,
+            "positive_windows": 0,
+            "negative_windows": 12,
+            "true_positive": 0,
+            "false_positive": 1,
+            "true_negative": 7,
+            "false_negative": 0,
+            "abstained_positive": 0,
+            "abstained_negative": 4,
+            "excluded_recovery_or_unknown": 0,
+            "false_alarm_fraction_among_decided_negative": 0.125,
+            "positive_alarm_fraction_including_abstentions": null
+          }
+        }
+      }
+    ],
+    "ranking_evaluated": false,
+    "scientific_sufficiency_claimed": false
+  }
+}

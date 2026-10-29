@@ -1,0 +1,48 @@
+{
+  "recorded_at_utc": "2026-10-29T06:49:20.828310+00:00",
+  "study_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261028T160815Z-healthy-repeats",
+  "completed_sessions": [
+    {
+      "ordinal": 1,
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "ordinal": 2,
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    }
+  ],
+  "partial_run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T162153Z-repeat-03-validation-4rps-a5f22726",
+  "partial_verification": {
+    "integrity_passed": true,
+    "quality_passed": false,
+    "status": "recovered_partial",
+    "artifacts": 10,
+    "errors": [
+      "request_plan_not_fully_observed",
+      "prometheus_snapshot_missing",
+      "session_did_not_finish_normally"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "accounts_removed": 2,
+    "events_removed": 623
+  },
+  "lock_present": false,
+  "account_database_counts": {
+    "accounts": 3,
+    "movements": 1,
+    "receipts": 0,
+    "outbox": 0
+  },
+  "new_collection_started": false,
+  "model_fitted_from_incomplete_batch": false
+}

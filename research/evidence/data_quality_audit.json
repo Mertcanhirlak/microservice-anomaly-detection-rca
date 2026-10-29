@@ -1,0 +1,344 @@
+{
+  "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "index_cases": 735,
+  "index_sha256_matches_lfs": true,
+  "local_sample_files_sha256_verified": 16,
+  "datasets": [
+    {
+      "dataset": "RE1-OB",
+      "cases": 125,
+      "logs_available": 0,
+      "traces_available": 0,
+      "faults": {
+        "cpu": 25,
+        "delay": 25,
+        "disk": 25,
+        "loss": 25,
+        "mem": 25
+      },
+      "zero_normal_cases": [
+        "re1ob_currencyservice_loss_1"
+      ],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        0,
+        2100
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "dataset": "RE1-SS",
+      "cases": 125,
+      "logs_available": 0,
+      "traces_available": 0,
+      "faults": {
+        "cpu": 25,
+        "delay": 25,
+        "disk": 25,
+        "loss": 25,
+        "mem": 25
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        360,
+        360
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "dataset": "RE1-TT",
+      "cases": 125,
+      "logs_available": 0,
+      "traces_available": 0,
+      "faults": {
+        "cpu": 25,
+        "delay": 25,
+        "disk": 25,
+        "loss": 25,
+        "mem": 25
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        360,
+        480
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "dataset": "RE2-OB",
+      "cases": 90,
+      "logs_available": 90,
+      "traces_available": 90,
+      "faults": {
+        "cpu": 15,
+        "delay": 15,
+        "disk": 15,
+        "loss": 15,
+        "mem": 15,
+        "socket": 15
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        720,
+        720
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "RE2-SS",
+      "cases": 90,
+      "logs_available": 90,
+      "traces_available": 0,
+      "faults": {
+        "cpu": 15,
+        "delay": 15,
+        "disk": 15,
+        "loss": 15,
+        "mem": 15,
+        "socket": 15
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [
+        {
+          "cases": [
+            "re2ss_orders_disk_1",
+            "re2ss_orders_disk_2"
+          ],
+          "overlap_seconds_inclusive": 312
+        }
+      ],
+      "normal_rows_minmax": [
+        720,
+        720
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "RE2-TT",
+      "cases": 90,
+      "logs_available": 89,
+      "traces_available": 90,
+      "faults": {
+        "cpu": 15,
+        "delay": 15,
+        "disk": 15,
+        "loss": 15,
+        "mem": 15,
+        "socket": 15
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        720,
+        720
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "RE3-OB",
+      "cases": 30,
+      "logs_available": 30,
+      "traces_available": 30,
+      "faults": {
+        "f3": 6,
+        "f4": 6,
+        "f5": 6,
+        "f1": 9,
+        "f2": 3
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        720,
+        720
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "RE3-SS",
+      "cases": 30,
+      "logs_available": 30,
+      "traces_available": 0,
+      "faults": {
+        "f1": 10,
+        "f3": 10,
+        "f4": 7,
+        "f2": 3
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        720,
+        720
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": "RE3-TT",
+      "cases": 30,
+      "logs_available": 30,
+      "traces_available": 30,
+      "faults": {
+        "f1": 7,
+        "f2": 7,
+        "f3": 10,
+        "f4": 6
+      },
+      "zero_normal_cases": [],
+      "overlapping_metric_time_ranges": [],
+      "normal_rows_minmax": [
+        900,
+        900
+      ],
+      "repetition_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "downloaded_case_count": 6,
+  "downloaded_telemetry_bytes": 54569492,
+  "downloaded_trace_rows": 2150395,
+  "sample_findings": [
+    {
+      "case": "re1ob_adservice_cpu_1",
+      "root_cause_service": "adservice",
+      "metric_rows": 4201,
+      "metric_columns": 49,
+      "missing_fraction": 0.0
+    },
+    {
+      "case": "re2ob_checkoutservice_cpu_1",
+      "root_cause_service": "checkoutservice",
+      "metric_rows": 1441,
+      "metric_columns": 72,
+      "missing_fraction": 3.855347366797748e-05,
+      "trace_rows": 391997,
+      "trace_status_missing_rows": 18374,
+      "root_service_name_observed_in_trace": true,
+      "trace_service_names_without_exact_metric_name": [
+        "frontendservice"
+      ],
+      "trace_start_microseconds_range": [
+        1705353846065431,
+        1705355285970988
+      ],
+      "startTimeMillis_matches_floor_startTime_div_1000": [
+        391997,
+        391997
+      ]
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_1",
+      "root_cause_service": "checkoutservice",
+      "metric_rows": 1441,
+      "metric_columns": 75,
+      "missing_fraction": 1.850566736062919e-05,
+      "trace_rows": 405229,
+      "trace_status_missing_rows": 19119,
+      "root_service_name_observed_in_trace": true,
+      "trace_service_names_without_exact_metric_name": [
+        "frontendservice"
+      ],
+      "trace_start_microseconds_range": [
+        1705665791000027,
+        1705667231000000
+      ],
+      "startTimeMillis_matches_floor_startTime_div_1000": [
+        405229,
+        405229
+      ]
+    },
+    {
+      "case": "re2tt_ts-order-service_socket_1",
+      "root_cause_service": "ts-order-service",
+      "metric_rows": 1441,
+      "metric_columns": 372,
+      "missing_fraction": 0.004383903054181311,
+      "trace_rows": 1204370,
+      "trace_status_missing_rows": 1204370,
+      "root_service_name_observed_in_trace": true,
+      "trace_service_names_without_exact_metric_name": [],
+      "trace_start_microseconds_range": [
+        1705986052312000,
+        1705987491952299
+      ],
+      "startTimeMillis_matches_floor_startTime_div_1000": [
+        1204370,
+        1204370
+      ]
+    },
+    {
+      "case": "re2ss_carts_cpu_1",
+      "root_cause_service": "carts",
+      "metric_rows": 1441,
+      "metric_columns": 75,
+      "missing_fraction": 4.626416840157298e-05
+    },
+    {
+      "case": "re3ob_cartservice_f1_1",
+      "root_cause_service": "cartservice",
+      "metric_rows": 1441,
+      "metric_columns": 69,
+      "missing_fraction": 0.006939625260235947,
+      "trace_rows": 148799,
+      "trace_status_missing_rows": 7225,
+      "root_service_name_observed_in_trace": false,
+      "trace_service_names_without_exact_metric_name": [],
+      "trace_start_microseconds_range": [
+        1731907872113548,
+        1731909311993436
+      ],
+      "startTimeMillis_matches_floor_startTime_div_1000": [
+        148799,
+        148799
+      ]
+    }
+  ]
+}

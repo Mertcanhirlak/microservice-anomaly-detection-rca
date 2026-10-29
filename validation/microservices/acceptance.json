@@ -1,0 +1,478 @@
+{
+  "started_at_utc": "2026-10-27T17:00:20.856022+00:00",
+  "checks": [
+    {
+      "name": "gateway health",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing login page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing customer page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "admin and customer login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "legacy statistics via gateway",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fixture account creation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fixture account creation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "transfer requires JWT",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "transfer requires operation key",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gateway blocks /internal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gateway blocks /internal/transfers/execute",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gateway blocks /INTERNAL/transfers/execute",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "gateway blocks /%69nternal/transfers/execute",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "elapsed_seconds": 0.06299999999987449,
+        "body": {
+          "message": "Transfer başarıyla gerçekleşti.",
+          "newBalance": 9876.55
+        }
+      }
+    },
+    {
+      "name": "normal trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "eight concurrent retries replay original result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one movement after concurrent retries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HTTP transfer conserves both balances",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "payload-conflict",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "elapsed_seconds": 0.015000000000100044,
+        "body": {
+          "error": "Aynı işlem anahtarı farklı içerikle kullanılamaz."
+        }
+      }
+    },
+    {
+      "name": "payload-conflict trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ownership",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "elapsed_seconds": 0.03099999999994907,
+        "body": {
+          "error": "Gönderen hesap size ait değil."
+        }
+      }
+    },
+    {
+      "name": "ownership trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "insufficient",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "elapsed_seconds": 0.015999999999849024,
+        "body": {
+          "error": "Yetersiz bakiye."
+        }
+      }
+    },
+    {
+      "name": "insufficient trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "precision",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "elapsed_seconds": 0.016000000000076398,
+        "body": {
+          "error": "Invalid sender, receiver, amount or description."
+        }
+      }
+    },
+    {
+      "name": "precision trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "delay",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "elapsed_seconds": 1.5620000000001255,
+        "body": {
+          "message": "Transfer başarıyla gerçekleşti.",
+          "newBalance": 9753.1
+        }
+      }
+    },
+    {
+      "name": "delay trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account delay reaches caller",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dependency-error",
+      "passed": true,
+      "detail": {
+        "status": 503,
+        "elapsed_seconds": 0.03099999999994907,
+        "body": {
+          "error": "Account service unavailable."
+        }
+      }
+    },
+    {
+      "name": "dependency-error trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "injected error does not save receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "elapsed_seconds": 0.06299999999987449,
+        "body": {
+          "message": "Transfer başarıyla gerçekleşti.",
+          "newBalance": 9629.65
+        }
+      }
+    },
+    {
+      "name": "recovery trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout",
+      "passed": true,
+      "detail": {
+        "status": 504,
+        "elapsed_seconds": 5.0150000000001,
+        "body": {
+          "error": "Account response timed out. Retry the SAME request with the SAME Idempotency-Key."
+        }
+      }
+    },
+    {
+      "name": "timeout trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout-recovery",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "elapsed_seconds": 0.09400000000005093,
+        "body": {
+          "message": "Transfer başarıyla gerçekleşti.",
+          "newBalance": 9506.2
+        }
+      }
+    },
+    {
+      "name": "timeout-recovery trace header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four logical successful transfers in ledger",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "delay three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "delay account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "delay cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "delay account delay in trace",
+      "passed": true,
+      "detail": {
+        "account_duration_microseconds": 1545537
+      }
+    },
+    {
+      "name": "dependency-error three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dependency-error account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dependency-error cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "recovery three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "timeout three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "timeout-recovery three services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout-recovery account server span",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "timeout-recovery cross-service ancestry",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "three-service metric http-duration",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "three-service metric process-cpu",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    },
+    {
+      "name": "three-service metric process-memory",
+      "passed": true,
+      "detail": [
+        "bank-account",
+        "bank-gateway",
+        "bank-transfer"
+      ]
+    }
+  ],
+  "fault_events": [
+    {
+      "recorded_at_utc": "2026-10-27T17:00:20.859019+00:00",
+      "target": "bank-account",
+      "delayMs": 0,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:19.857057+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:22.494998+00:00",
+      "target": "bank-account",
+      "delayMs": 1500,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:47.492711+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:24.067020+00:00",
+      "target": "bank-account",
+      "delayMs": 0,
+      "fail": true,
+      "expiresAtUtc": "2026-10-27T17:00:49.064780+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:24.887984+00:00",
+      "target": "bank-account",
+      "delayMs": 0,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:23.885986+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:24.953721+00:00",
+      "target": "bank-account",
+      "delayMs": 6500,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:49.950849+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:29.972923+00:00",
+      "target": "bank-account",
+      "delayMs": 0,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:28.967787+00:00"
+    },
+    {
+      "recorded_at_utc": "2026-10-27T17:00:35.196191+00:00",
+      "target": "bank-account",
+      "delayMs": 0,
+      "fail": false,
+      "expiresAtUtc": "2026-10-27T17:00:34.193975+00:00"
+    }
+  ],
+  "passed": true,
+  "cleanup": "passed",
+  "trace_ids": {
+    "normal": "811282eff233d1b95a3ccf48b725d476",
+    "payload-conflict": "fbaff39445d8ce24f74aca502a188d7b",
+    "ownership": "52ed4c070f113442ff14413cc9b29d49",
+    "insufficient": "53bccb5729721678fba21aed12cd5e70",
+    "precision": "cd282270db914f6cc7727f34f9c1d37e",
+    "delay": "4f37ffa1bc263b22e32335edefeada8b",
+    "dependency-error": "c5f5487ec5deffbaf43a4615dc53765e",
+    "recovery": "f16e036c97c555a8700203d73e76f9fb",
+    "timeout": "dee8aa2795d697c4fe1f8d2e47b6bd56",
+    "timeout-recovery": "20151a02ea969064ca0c4b11c192fbee"
+  },
+  "finished_at_utc": "2026-10-27T17:00:36.925517+00:00"
+}

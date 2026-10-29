@@ -1,0 +1,161 @@
+{
+  "http-duration": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793177819.18,
+            "12"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793177819.18,
+            "10"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-customer"
+          },
+          "value": [
+            1793177819.18,
+            "4"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793177819.18,
+            "6"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-risk"
+          },
+          "value": [
+            1793177819.18,
+            "3"
+          ]
+        }
+      ]
+    }
+  },
+  "process-cpu": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-risk"
+          },
+          "value": [
+            1793177819.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793177819.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793177819.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793177819.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-customer"
+          },
+          "value": [
+            1793177819.186,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "process-memory": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-risk"
+          },
+          "value": [
+            1793177819.191,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793177819.191,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793177819.191,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793177819.191,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-customer"
+          },
+          "value": [
+            1793177819.191,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+}

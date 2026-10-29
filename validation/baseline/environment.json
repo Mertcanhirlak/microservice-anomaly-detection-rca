@@ -1,0 +1,88 @@
+{
+  "recorded_at_utc": "2026-10-27T12:36:32.756261+00:00",
+  "source_commit": "1a2f10afc2b421c68d552fb05a2bd403d29e52c9",
+  "hardware": {
+    "ram_gb": 15.9,
+    "cpu": "Intel Core i5-8300H",
+    "cores": 4,
+    "threads": 8,
+    "free_disk_gb_at_start": 258.4
+  },
+  "services": [
+    {
+      "Service": "bank-api",
+      "State": "running",
+      "Health": "",
+      "Image": "mikroservis-ml/bank-baseline:local",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8080,
+          "PublishedPort": 18080,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "bank-db",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "postgres:15-alpine",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 5432,
+          "PublishedPort": 15433,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "Service": "redis",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "redis:7.4.11-alpine",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 6379,
+          "PublishedPort": 16379,
+          "Protocol": "tcp"
+        }
+      ]
+    }
+  ],
+  "database": {
+    "customers": 3,
+    "accounts": 3,
+    "movements": 1,
+    "test_schemas": 0
+  },
+  "container_runtimes": "Microsoft.AspNetCore.App 8.0.33 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]\nMicrosoft.NETCore.App 8.0.33 [/usr/share/dotnet/shared/Microsoft.NETCore.App]",
+  "images": {
+    "postgres:15-alpine": {
+      "id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "digests": [
+        "postgres@sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984"
+      ]
+    },
+    "redis:7.4.11-alpine": {
+      "id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "digests": [
+        "redis@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499"
+      ]
+    },
+    "mikroservis-ml/bank-baseline:local": {
+      "id": "sha256:51be00b6c4784304dc38292870fa7f1953f84cd8eafbc18cdf5ff600490f37f2",
+      "digests": [
+        "mikroservis-ml/bank-baseline@sha256:51be00b6c4784304dc38292870fa7f1953f84cd8eafbc18cdf5ff600490f37f2"
+      ]
+    }
+  },
+  "source_file_sha256": {
+    "BankBackend\\Program.cs": "c96fe036ac945ac7e703da2f44b460ede251120ada06aa6dab08adc2def26efb",
+    "BankBackend\\Services\\TransferService.cs": "e837659680e44071cfe97f1b7819132451452e731a350bd52934989517267a03",
+    "BankBackend\\Services\\CacheService.cs": "a4998b6376cb1ff8cc2753e098d0afef896a116b7c8401f369a288c723f3dc42",
+    "compose.baseline.yml": "ec167d1da7f6ec384591de39bb6803a4eaa0706428e66392d7a40604adad1534"
+  }
+}

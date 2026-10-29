@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-10-27T18:33:06.539110+00:00",
+  "run_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261027T183224Z-probe-cancellation-b204d51f",
+  "actual_child_process_terminated": true,
+  "tail_corruption_injected_for_recovery_test": true,
+  "living_owner_recovery_refused": true,
+  "partial_tail_preserved": true,
+  "status": "recovered_partial",
+  "cleanup": {
+    "passed": true,
+    "accounts_removed": 2,
+    "events_removed": 6
+  },
+  "offline_validation": {
+    "integrity_passed": true,
+    "quality_passed": false,
+    "status": "recovered_partial",
+    "artifacts": 11,
+    "errors": [
+      "request_plan_not_fully_observed",
+      "unplanned_gateway_traffic_during_measurement",
+      "fault_application_not_confirmed",
+      "prometheus_snapshot_missing",
+      "session_did_not_finish_normally"
+    ]
+  },
+  "fault_cleared": true,
+  "lock_removed": true,
+  "passed": true
+}

@@ -1,0 +1,286 @@
+{
+  "recorded_at_utc": "2026-10-28T11:08:09.020283+00:00",
+  "study_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261028T103911Z-validation",
+  "study_status": "completed",
+  "prepared": {
+    "passed": true,
+    "sessions": 21,
+    "rows": {
+      "metrics": 1275652,
+      "spans": 2246967
+    },
+    "schema": "telemetry-common/1.1"
+  },
+  "features": {
+    "passed": true,
+    "rows": {
+      "features": 513777,
+      "windows": 23691,
+      "bank-matrix": 675
+    },
+    "future_observation_violations": 0,
+    "training_graph_sessions": 5
+  },
+  "feature_manifest_sha256": "ac92773519c104fcbe309e588799fecdaf633dd1a84dd97529f6057ae0478c37",
+  "sessions": [
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T103911Z-validation-healthy-4cc51376",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T104204Z-test-healthy-c9b0637d",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T104459Z-test-account-delay-31a77135",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 13,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T104748Z-test-transfer-error-031f4670",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 13,
+      "errors": []
+    }
+  ],
+  "training_loader": [
+    {
+      "service": "bank-account",
+      "rows": 39,
+      "columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ],
+      "train_ids_only": true,
+      "numeric_allowlist_only": true
+    },
+    {
+      "service": "bank-customer",
+      "rows": 39,
+      "columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ],
+      "train_ids_only": true,
+      "numeric_allowlist_only": true
+    },
+    {
+      "service": "bank-gateway",
+      "rows": 39,
+      "columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ],
+      "train_ids_only": true,
+      "numeric_allowlist_only": true
+    },
+    {
+      "service": "bank-risk",
+      "rows": 39,
+      "columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ],
+      "train_ids_only": true,
+      "numeric_allowlist_only": true
+    },
+    {
+      "service": "bank-transfer",
+      "rows": 39,
+      "columns": [
+        "cpu_cores",
+        "memory_bytes",
+        "request_rate",
+        "trace_latency_p50_seconds",
+        "trace_error_fraction",
+        "history_cpu_cores",
+        "history_trace_latency_p50_seconds"
+      ],
+      "train_ids_only": true,
+      "numeric_allowlist_only": true
+    }
+  ],
+  "held_out_loader": [
+    {
+      "partition": "validation",
+      "rows": 8,
+      "no_train_ids": true
+    },
+    {
+      "partition": "test",
+      "rows": 24,
+      "no_train_ids": true
+    }
+  ],
+  "fitting_window_violations": [],
+  "previous_history_violations": 0,
+  "readiness": {
+    "bank_services": {
+      "bank-account": {
+        "development_only_eligible": 3,
+        "training_eligible": 39,
+        "train_eligible": 42,
+        "validation_eligible": 8,
+        "test_eligible": 24
+      },
+      "bank-customer": {
+        "development_only_eligible": 3,
+        "training_eligible": 39,
+        "train_eligible": 42,
+        "validation_eligible": 8,
+        "test_eligible": 24
+      },
+      "bank-gateway": {
+        "development_only_eligible": 3,
+        "training_eligible": 39,
+        "train_eligible": 42,
+        "validation_eligible": 8,
+        "test_eligible": 24
+      },
+      "bank-risk": {
+        "development_only_eligible": 2,
+        "training_eligible": 39,
+        "train_eligible": 42,
+        "validation_eligible": 8,
+        "test_eligible": 17
+      },
+      "bank-transfer": {
+        "development_only_eligible": 3,
+        "training_eligible": 39,
+        "train_eligible": 42,
+        "validation_eligible": 8,
+        "test_eligible": 24
+      }
+    },
+    "prototype_count_minimum": 30,
+    "prototype_count_check_passed": true,
+    "sufficient_for_final_research": false,
+    "warning": "Overlapping history and windows are correlated; sessions are independent sampling units"
+  },
+  "database_after_cleanup": {
+    "account": {
+      "accounts": 3,
+      "movements": 1,
+      "receipts": 0,
+      "outbox": 0
+    },
+    "customer": {
+      "customers": 3,
+      "active_customers": 3
+    },
+    "risk": {
+      "alerts": 0,
+      "processed_events": 0
+    }
+  },
+  "stack": {
+    "account-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T10:38:01.139607703Z",
+      "status": "running"
+    },
+    "bank-account": {
+      "image_id": "sha256:764ad4903b746c447871a0ac922de5e08db0a534824dbe17b448b94f66484e9e",
+      "image_tag": "mikroservis-ml/bank-account:local",
+      "started_at": "2026-10-28T10:38:10.301933472Z",
+      "status": "running"
+    },
+    "bank-customer": {
+      "image_id": "sha256:d71360f28c78da66a7dddc1445d191f8c0e8abfb4807cd7c1e62d86e0e3a645f",
+      "image_tag": "mikroservis-ml/bank-customer:local",
+      "started_at": "2026-10-28T10:38:10.610911304Z",
+      "status": "running"
+    },
+    "bank-gateway": {
+      "image_id": "sha256:a7f675c1e9f8d6878642976a2f9de0a573017c1b3bc56553eb098e6724a7a103",
+      "image_tag": "mikroservis-ml/bank-gateway:local",
+      "started_at": "2026-10-28T10:38:11.463731001Z",
+      "status": "running"
+    },
+    "bank-risk": {
+      "image_id": "sha256:88140386a4402752aedb492dd867a81e171b6eb3386d6385d323ce92ca6ce8a6",
+      "image_tag": "mikroservis-ml/bank-risk:local",
+      "started_at": "2026-10-28T10:38:10.931494036Z",
+      "status": "running"
+    },
+    "bank-transfer": {
+      "image_id": "sha256:1416b9b5452e6d1f115fc741b5e74e285a3be9908df0d47a813b0ea6433a8bf2",
+      "image_tag": "mikroservis-ml/bank-transfer:local",
+      "started_at": "2026-10-28T10:38:11.20452099Z",
+      "status": "running"
+    },
+    "customer-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T10:38:00.13177523Z",
+      "status": "running"
+    },
+    "jaeger": {
+      "image_id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "image_tag": "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0",
+      "started_at": "2026-10-28T10:38:09.329249981Z",
+      "status": "running"
+    },
+    "otel-collector": {
+      "image_id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "image_tag": "otel/opentelemetry-collector-contrib:0.164.0",
+      "started_at": "2026-10-28T10:38:09.604188932Z",
+      "status": "running"
+    },
+    "prometheus": {
+      "image_id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "image_tag": "prom/prometheus:v3.5.0",
+      "started_at": "2026-10-28T10:38:09.95117476Z",
+      "status": "running"
+    },
+    "redis": {
+      "image_id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "image_tag": "redis:7.4.11-alpine",
+      "started_at": "2026-10-28T10:38:00.520190673Z",
+      "status": "running"
+    },
+    "risk-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T10:38:01.455976425Z",
+      "status": "running"
+    }
+  },
+  "model_fitted": false,
+  "research_sufficiency_claimed": false,
+  "passed": true
+}

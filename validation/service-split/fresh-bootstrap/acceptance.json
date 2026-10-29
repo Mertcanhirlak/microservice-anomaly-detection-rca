@@ -1,0 +1,26 @@
+﻿{
+    "temporaryProject":  "mikroservis-ml-bootstrap-6c13c762",
+    "cleanup":  true,
+    "recordedAtUtc":  "2026-10-27T17:35:22.8911180Z",
+    "checks":  [
+                   {
+                       "expected":  "3|117500.50|0|1",
+                       "database":  "bank_accounts",
+                       "actual":  "3|117500.50|0|1",
+                       "passed":  true
+                   },
+                   {
+                       "expected":  "3|3|1",
+                       "database":  "bank_customers",
+                       "actual":  "3|3|1",
+                       "passed":  true
+                   },
+                   {
+                       "expected":  "0|0|1",
+                       "database":  "bank_risk",
+                       "actual":  "0|0|1",
+                       "passed":  true
+                   }
+               ],
+    "passed":  true
+}

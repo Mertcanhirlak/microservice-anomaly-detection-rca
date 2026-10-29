@@ -1,0 +1,387 @@
+{
+  "recorded_at_utc": "2026-10-27T17:44:20.143236+00:00",
+  "source_commit": "1a2f10afc2b421c68d552fb05a2bd403d29e52c9",
+  "source_has_local_changes": true,
+  "source_sha256": {
+    ".dockerignore": "b75147dc0e27757658c43e69c5da55a54a32482af6adb41905ec608c3932b312",
+    "BankBackend.Tests/TransferServicePostgresTests.cs": "18d95637b5f2da14139253b36902f98f3805c397e822d9f2f25f2ce8221154f8",
+    "BankBackend/.dockerignore": "8ccb339af81189a1abc3957c40878bc634602c358067d5328edb8611908be91f",
+    "BankBackend/Controllers/AccountHistoryController.cs": "9fe0258855028f063dfff228d21bba1a64ec0e9aa479010dc4eca304663c3212",
+    "BankBackend/Controllers/InternalTransfersController.cs": "ca95644ac8d1b30fd95ced93b6c16f70314fcb9795e116d416e87453c630be0c",
+    "BankBackend/Data/AccountDbContext.cs": "9e3b8378366c85ee12ef9bffb4d81963b21c215ea05ffaeca65bec071f025e64",
+    "BankBackend/Infrastructure/AccountFaultMiddleware.cs": "0867187e043e72d07107693d4033017b0e3df4e155c8d5a25f5f64078af84a29",
+    "BankBackend/Infrastructure/AccountServiceBoundary.cs": "c315e2f8376ca2845ab3c76ad99c471c86d0b49c91e1e0127005b96901d82f91",
+    "BankBackend/Infrastructure/ServiceCalls.cs": "63c0081224bca061b85564494b1ae28dca39b6c4aade837befe5d13240590434",
+    "BankBackend/Infrastructure/ServiceTelemetry.cs": "36d8167c46fee3b545f52d73e6f1550926107ae966071bd57e07e45478eedeb0",
+    "BankBackend/Services/RiskOutboxPublisher.cs": "3b0d484c0fd39122d52cfb6c1eee1f4c3cc8adab11ea46641715dc5d0777aa2b",
+    "BankBackend/Services/SeparatedAccountService.cs": "701cdb209105f7f76612272f57b7f52b3023656fdbd87a6d16d38d44c4f428b4",
+    "compose.baseline.yml": "ec167d1da7f6ec384591de39bb6803a4eaa0706428e66392d7a40604adad1534",
+    "compose.microservices.yml": "525fe58d8184d86db523bc9761f8e892ef632b87ab17e7482e8518abb344733e",
+    "global.json": "3de4b0a5a8f882b40d28973835a74c3d000d84b5afd7b3e92b5302b5b994059e",
+    "infrastructure/sql/04-transfer-requests.sql": "086de21042dc9e3d8b87fd97c58aaac2e6a235249e15d8b9b4447a6d089a1068",
+    "infrastructure/sql/05-account-split.sql": "4e4fd732b9948c5e1865a317b352e8e5fc62dff12a612630a8101ba1409bb522",
+    "infrastructure/sql/06-risk-outbox.sql": "42f50081d9d6ae3952175eb516fb984c554119e12626273b22bfe5439e3e6232",
+    "infrastructure/sql/account/01-schema.sql": "1b0e024e10846fba64340f1faa2a0f167523e407c54c3e9c79da76b6cf403d45",
+    "infrastructure/sql/customer/01-schema.sql": "b2fc20fe8399e63f30a20e8c20036f015a42d34921fdea955245fb9e9f72b2aa",
+    "infrastructure/sql/customer/02-demo-seed.sql": "22ed55efd9f125852ff43f8b2057ec89f93865bab5e539f314c553e2d7a2fdba",
+    "infrastructure/sql/risk/01-schema.sql": "4f8c9c3c7f70e6497aab255b33f80a470a4f641c4fac6eee48cfdf9218c5426c",
+    "infrastructure/telemetry/collector.yml": "0a69bead45d78853b77ec38d7597f5ac77bb2adbf66f9453da8a1985e226262a",
+    "infrastructure/telemetry/prometheus.yml": "2c68a72e6044f4706b2bc2eabb01e61341da97d03601e9db43e390050a9f2998",
+    "scripts/Migrate-ServiceData.ps1": "9282c61e9da2fe8f214e50608e9121662d5cacaa56d54b7719ace328e21ca5dc",
+    "scripts/Set-AccountFault.ps1": "c3ce649e41913641275b7b7ea880f3ef92ea54d7bbc3ee44e99bac6887866650",
+    "scripts/Start-Baseline.ps1": "02e82a5c68efa9f70d8b0a9c3d3f9f3a8d5a6e8a38865787e8a7132484968ad2",
+    "scripts/Start-Microservices.ps1": "87f868c8c4b74ca01eb3c4a038b83b8782e57e9e9d19ed18f85c35b33d83032e",
+    "scripts/Test-Baseline.ps1": "1078cd308a6c69185ea946eac1328b967953e152f45d6518c4d72e181d773d6d",
+    "scripts/Test-FreshBootstrap.ps1": "77cee997f5b814fe3c6e57102fd8462052df112d5df7a2d21a0d187744a5f070",
+    "scripts/Test-Microservices.ps1": "6379956cea11e02f268dd06453fff8860f6388a9667253c827abc18e5a6d6344",
+    "scripts/record_microservices_environment.py": "3f5e29c30e7ff5f809e4b7084a5ed921bdc9b653ef121823ef5c01a5c7deecfd",
+    "scripts/verify_microservices.py": "8543d45abfeb6d31102dfd8069d417b5b377cb3865c11c4658e31aa6d1fe0f5c",
+    "scripts/verify_service_split.py": "ffd5d48af82f7b2fcf14bb26a6fc858946b50ab8407d359119a2e1eeb47c7859",
+    "services/Bank.Customer/Bank.Customer.csproj": "d716f6bd253728b4c3d2e83434e63e16235d60de8ffe2b75601c7d8aad26c0d0",
+    "services/Bank.Customer/CustomerStore.cs": "ef53963ee018f22465be237f722bb91db0edc1270f1fe69fdf5dea5d8637a312",
+    "services/Bank.Customer/Program.cs": "c0581fb678024fc3c331d4f9d6bd5e986137530cf79e4dfa7cb33387e3ba72ae",
+    "services/Bank.Gateway/Bank.Gateway.csproj": "3b86aee68c8e2ec458c75a6eadc3c444ac7dc247a261a4a52746ec8f32f056b0",
+    "services/Bank.Gateway/Program.cs": "662f0837a824b7c0e9a846a31d3f6a507354f1b92f752f1af22884704bcdd35e",
+    "services/Bank.Gateway/appsettings.json": "1973bd07c1696e7d0d05265b98532c744ba1b70127eafc88263a36c6a95b3154",
+    "services/Bank.Risk/Bank.Risk.csproj": "c6f7db0c469a3544d74655d6758031130fabf14f58e36fa696a457ad727b2438",
+    "services/Bank.Risk/Program.cs": "9dcb5301aa2566c7c2040cad6e5c6df86a07ede30abb90eb8af4df1fa9ca882b",
+    "services/Bank.Risk/RiskStore.cs": "5fa50157d1adb4d83bba636d70ab9f3f02d97a70447e3acdb91dad2c96cd880c",
+    "services/Bank.Transfer/Bank.Transfer.csproj": "7efe9895e181cf5a9f066b25fd87614d70d5ecc37d52fde818a213fb00d38a47",
+    "services/Bank.Transfer/Program.cs": "ad7cd7dcc5676a5c595e62e4d1f998014d95aa6743b50c6ceeb8a1b3bb7c5328",
+    "services/Dockerfile": "1a1a9f7e4821620277d703075c213bd24a1dd53f4c2fbb3006f40e9bb21b89ec",
+    ".github/workflows/dotnet-build.yml": "e9ac2deab02932c2f235673730beb7499d6ed99ede476bad56b1ecdfa4580c03",
+    "BankBackend.Tests/BankBackend.Tests.csproj": "b3e94ee974f117cb4874d5454f58cb4e6140a27ede87b68a7c03313f92cf7d2f",
+    "BankBackend.Tests/MusteriServiceTests.cs": "1cc66c837eaa29d43a3ea25ef6018493375e2c69aa4dc769bde5408a24b4368d",
+    "BankBackend.sln": "5ae556c8a2c5acb44c6570cfced8e447815edd05a1ad6f05f4d72d7dcf56b547",
+    "BankBackend/BankBackend.csproj": "a38e0b87482b708c0031c7f6651bd81a6f9f2d376f483bdd0ac12557c0ff385f",
+    "BankBackend/Controllers/AiController.cs": "e83133ebf147fa9119bb76517a6ff2e60de010d97a2b4f73b524570a7505f76e",
+    "BankBackend/Controllers/AuthController.cs": "f0b63ff6175e3336a849c7d90f0a5d38bebf5c0dd60a8ac4588f37209a3cfd3f",
+    "BankBackend/Controllers/HesaplarsController.cs": "877ae9f4eb59f37adaf22443bf302bc26e22a5bc33bcb059e86124cc8444bf9f",
+    "BankBackend/Controllers/IslemHareketleriController.cs": "d919208819c97f765ce9402547196ea702a77837a0e5fde1f683014680d0f588",
+    "BankBackend/Controllers/MusterilersController.cs": "c06a219bdffd68a14a0e899049276cb90f4878c300887b8269affc85ca2e7718",
+    "BankBackend/Controllers/RiskMasasiController.cs": "1e79195c637b7513c5075cc26a6b87115609bd9f1b9331a028ce1bed452d3f58",
+    "BankBackend/Controllers/TransferController.cs": "1cb9b9a6152220eaec91b3796a80d4a09777b26f83ecf86b6b5f855b46f75d6d",
+    "BankBackend/DTOs/AiChatRequestDto.cs": "51e88b885a005dacff00b40fa3931e7e63e0c8a0bdb56eec17ba01b93e6b9dbb",
+    "BankBackend/DTOs/AiDto.cs": "78024032c611910ca85826dfbe5d5c94395aee0c014028b2303d38939483413b",
+    "BankBackend/DTOs/TransferDto.cs": "1945780aa91cdcc03f9d15c57f21535e8775906fcd67d03f9fdaf10189dbd16f",
+    "BankBackend/Data/BankDbContext.cs": "1f634937ee10b4bff3264eda170865a609d38907f711c3b4c4813397eb5201cc",
+    "BankBackend/Dockerfile": "1c72792e4fa8035ab55ed7fd0db0a8aa41613bdc8bb85821682d8c740b7ca034",
+    "BankBackend/Interfaces/IAiAdvisoryService.cs": "d8d15e827b20d7c0761d65c8e06e99e6abe7fa7bd8e98a75fac4dee1bacfdad0",
+    "BankBackend/Interfaces/ICacheService.cs": "85123b177f6b607b90e65ca5bcaa8439e46d54d88bdcedd1da2f159e5f208b01",
+    "BankBackend/Interfaces/IHesapService.cs": "5d99df23903e0625339481f3baa2c8937432146e84fcb3bd375e675d4e0a9f3b",
+    "BankBackend/Interfaces/IMusteriService.cs": "e5c7325e4fbde7c6f0aa15554a91214c9bbdba68735b0c13844f2e97467031e5",
+    "BankBackend/Interfaces/ITokenService.cs": "88df589984630d46bc0c2410e439e7ac8e85306446bde27bfd3cb46911502adf",
+    "BankBackend/Interfaces/ITransferService.cs": "f297f507be28180fc6a6b8616bbd2a8bc450ac1d45c6342f255168dee59325d7",
+    "BankBackend/Middleware/ExceptionHandlingMiddleware.cs": "95c40fd711406f4aaba44cb614b519d6602f8e40e8a4354da75cac7ade6897ca",
+    "BankBackend/Migrations/20260117092647_InitialCreate.Designer.cs": "050a5a885e376b7666d1d0ad0aa425f54b8069140862fbbb54482e59a0536ac7",
+    "BankBackend/Migrations/20260117092647_InitialCreate.cs": "ba77d9f103d24542b28bcd5ec036c6f880db92897c5341fc4cd96408b9b1c64e",
+    "BankBackend/Migrations/BankDbContextModelSnapshot.cs": "caa33b2d668a2466bf4e9bad30195137216c7dc2106fe054596b3ce8aae94c49",
+    "BankBackend/Models/GenelIstatistik.cs": "cd342f498643d36d3517418853e61e5d696fe27677f3ab53424e9fd83393d0b8",
+    "BankBackend/Models/Hesaplar.cs": "f43f36b483a0776d9671c0f666009f0e7d085d0765a6c8a3b32b1dd02725803e",
+    "BankBackend/Models/IslemHareketleri.cs": "bdf931e002b46895aeabdf520171c2e58c1f343a70e484f29bd82702e4ca4b5a",
+    "BankBackend/Models/Musteriler.cs": "b46f0d0fa5ffb1d3a607d106700b1f7d679ae910cc4a09e6916d1af3eb62147d",
+    "BankBackend/Models/RiskMasasi.cs": "4154a798167d4d25ae310017a871df91c104724fed4baaecebd0d5fd7b11aab2",
+    "BankBackend/Program.cs": "a0a391ba596ef22464d3581b4c1c174ed40636489a405484e7dc35c3a0e1e3c4",
+    "BankBackend/Properties/launchSettings.json": "84d9d1f4c806221336e85f8a17f8e4febe534b44d7a1bac8e4374419c07333dd",
+    "BankBackend/Services/AiAdvisoryService.cs": "659fb8da630aa9b4d9d29401271cf98a0a70342fb0e32522b8aa86beeef1e6ba",
+    "BankBackend/Services/CacheService.cs": "a4998b6376cb1ff8cc2753e098d0afef896a116b7c8401f369a288c723f3dc42",
+    "BankBackend/Services/HesapService.cs": "9a9bbeda18407a127f963a116697ea5c0b1595ba4e31fbf91cf522cf3342f3bf",
+    "BankBackend/Services/MusteriService.cs": "539b7a4baf40ec5a76df45a9db31508186505fa57e8d67a6c9ed018ff92bc8b4",
+    "BankBackend/Services/TokenService.cs": "84c2d7fad2162d4c8b4ea496e19e960bb5843489d5f6bb9dd4235daa33690681",
+    "BankBackend/Services/TransferService.cs": "5a9b6295aa83239e968082143fe97ef02d343453dd190a219364d2682cb96f63",
+    "BankBackend/Validators/MusteriValidator.cs": "88de088a93ecd85d5f9eb076a5867f4f172feac60ec2a71e98501997425ca701",
+    "BankBackend/Validators/TransferValidator.cs": "c1642a513808d6f1000dcb10033a858193edd4d7d81df0b2ba9d6c814c86be43",
+    "BankBackend/appsettings.json": "67b35695a412c71f1383c2dfb71285249f3d7c655e574f3a3626a6e344dc7965",
+    "BankBackend/db_setup.sql": "42492ab1d6917ddfe9e4847989226e309a1b2a6c7ce15e4acc575fbac1f3a605",
+    "BankBackend/wwwroot/admin_dashboard.html": "a4cb66a4884757315d3696a5fbe5879dabe986cfab8c99009802eb7ad1a71861",
+    "BankBackend/wwwroot/dashboard.html": "3a3bd41cc35794e034ccdfcfd2532191b3db92665e15115ccae96ec006ca70d3",
+    "BankBackend/wwwroot/index.html": "af922a05093a189eb5300e9d7aa70b1f4895363574b4442218619f0d2a7bac76",
+    "docker-compose.dev.yml": "0dd950fd97b23950bfdeee83dacf6d235f0433fb36c05c520d831193ae8bd7fb",
+    "docker-compose.yml": "a5f40022070675e15156e2ea207c522932105ddc63e873dd0fcc0936b787bdaf",
+    "init_db.sql": "27575b9315386acbba17b91785f8d8d2ec9b0e69c229be1e08e2434b3d9198c1",
+    "migration.sql": "5cf219a8ced70031cef776b3aeca00a5faf01e38b938605522359c04679ce031",
+    "seed_data.sql": "f099fab7e8b776294747fab96248038997feb665b5fdcf0fa17cee57273180b5"
+  },
+  "containers": [
+    {
+      "name": "/mikroservis-ml-services-account-db-1",
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "status": "running",
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "15434"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-bank-account-1",
+      "image_id": "sha256:daab50cac08919de2b4e95096fba6073705e6331fc1b96ced267e2ff4654c310",
+      "image_tag": "mikroservis-ml/bank-account:local",
+      "status": "running",
+      "ports": {
+        "8080/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-bank-customer-1",
+      "image_id": "sha256:cc94fbf8fd99f94cfbbada7a7bc973586c1d63f6a42e13ff07d4356e6ce43cb5",
+      "image_tag": "mikroservis-ml/bank-customer:local",
+      "status": "running",
+      "ports": {
+        "8080/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-bank-gateway-1",
+      "image_id": "sha256:2833fa4d96bf934fe85f8f8e3831cffaac52e66a6d0eea95b72d77cdfb4ef019",
+      "image_tag": "mikroservis-ml/bank-gateway:local",
+      "status": "running",
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-bank-risk-1",
+      "image_id": "sha256:caf2604dde026260dd24a58ff559ae08d24d87b895742f78e27910a25d19303b",
+      "image_tag": "mikroservis-ml/bank-risk:local",
+      "status": "running",
+      "ports": {
+        "8080/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-bank-transfer-1",
+      "image_id": "sha256:97d39855b01ff9a176875f6c4f4e76aa29e9bae83d1cd3ea51e5f249b1c7110d",
+      "image_tag": "mikroservis-ml/bank-transfer:local",
+      "status": "running",
+      "ports": {
+        "8080/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-customer-db-1",
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "status": "running",
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-jaeger-1",
+      "image_id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "image_tag": "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0",
+      "status": "running",
+      "ports": {
+        "16686/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "16686"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-otel-collector-1",
+      "image_id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "image_tag": "otel/opentelemetry-collector-contrib:0.164.0",
+      "status": "running",
+      "ports": {
+        "4317/tcp": null,
+        "4318/tcp": null,
+        "55679/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-prometheus-1",
+      "image_id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "image_tag": "prom/prometheus:v3.5.0",
+      "status": "running",
+      "ports": {
+        "9090/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "19090"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-redis-1",
+      "image_id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "image_tag": "redis:7.4.11-alpine",
+      "status": "running",
+      "ports": {
+        "6379/tcp": null
+      }
+    },
+    {
+      "name": "/mikroservis-ml-services-risk-db-1",
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "status": "running",
+      "ports": {
+        "5432/tcp": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "digests": [
+        "cr.jaegertracing.io/jaegertracing/jaeger@sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17"
+      ],
+      "tags": [
+        "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0"
+      ]
+    },
+    {
+      "id": "sha256:daab50cac08919de2b4e95096fba6073705e6331fc1b96ced267e2ff4654c310",
+      "digests": [
+        "mikroservis-ml/bank-account@sha256:daab50cac08919de2b4e95096fba6073705e6331fc1b96ced267e2ff4654c310"
+      ],
+      "tags": [
+        "mikroservis-ml/bank-account:local"
+      ]
+    },
+    {
+      "id": "sha256:cc94fbf8fd99f94cfbbada7a7bc973586c1d63f6a42e13ff07d4356e6ce43cb5",
+      "digests": [
+        "mikroservis-ml/bank-customer@sha256:cc94fbf8fd99f94cfbbada7a7bc973586c1d63f6a42e13ff07d4356e6ce43cb5"
+      ],
+      "tags": [
+        "mikroservis-ml/bank-customer:local"
+      ]
+    },
+    {
+      "id": "sha256:2833fa4d96bf934fe85f8f8e3831cffaac52e66a6d0eea95b72d77cdfb4ef019",
+      "digests": [
+        "mikroservis-ml/bank-gateway@sha256:2833fa4d96bf934fe85f8f8e3831cffaac52e66a6d0eea95b72d77cdfb4ef019"
+      ],
+      "tags": [
+        "mikroservis-ml/bank-gateway:local"
+      ]
+    },
+    {
+      "id": "sha256:caf2604dde026260dd24a58ff559ae08d24d87b895742f78e27910a25d19303b",
+      "digests": [
+        "mikroservis-ml/bank-risk@sha256:caf2604dde026260dd24a58ff559ae08d24d87b895742f78e27910a25d19303b"
+      ],
+      "tags": [
+        "mikroservis-ml/bank-risk:local"
+      ]
+    },
+    {
+      "id": "sha256:97d39855b01ff9a176875f6c4f4e76aa29e9bae83d1cd3ea51e5f249b1c7110d",
+      "digests": [
+        "mikroservis-ml/bank-transfer@sha256:97d39855b01ff9a176875f6c4f4e76aa29e9bae83d1cd3ea51e5f249b1c7110d"
+      ],
+      "tags": [
+        "mikroservis-ml/bank-transfer:local"
+      ]
+    },
+    {
+      "id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "digests": [
+        "otel/opentelemetry-collector-contrib@sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b"
+      ],
+      "tags": [
+        "otel/opentelemetry-collector-contrib:0.164.0"
+      ]
+    },
+    {
+      "id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "digests": [
+        "postgres@sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984"
+      ],
+      "tags": [
+        "postgres:15-alpine"
+      ]
+    },
+    {
+      "id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "digests": [
+        "prom/prometheus@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996"
+      ],
+      "tags": [
+        "prom/prometheus:v3.5.0"
+      ]
+    },
+    {
+      "id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "digests": [
+        "redis@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499"
+      ],
+      "tags": [
+        "redis:7.4.11-alpine"
+      ]
+    }
+  ],
+  "image_note": "containers.image_id records the running container reference; images records configured tag resolutions at capture time (BuildKit attestations can change manifest IDs).",
+  "database_after_cleanup": {
+    "account": {
+      "accounts": 3,
+      "movements": 1,
+      "receipts": 0,
+      "outbox": 0,
+      "pending_outbox": 0,
+      "test_schemas": 0
+    },
+    "customer": {
+      "customers": 3,
+      "active_customers": 3
+    },
+    "risk": {
+      "alerts": 0,
+      "processed_events": 0
+    }
+  },
+  "runtime_database_targets": {
+    "/mikroservis-ml-services-bank-account-1": {
+      "ConnectionStrings__BankConnection": {
+        "Host": "account-db",
+        "Database": "bank_accounts",
+        "Username": "account_app"
+      }
+    },
+    "/mikroservis-ml-services-bank-customer-1": {
+      "ConnectionStrings__RedisConnection": {},
+      "ConnectionStrings__CustomerConnection": {
+        "Host": "customer-db",
+        "Database": "bank_customers",
+        "Username": "customer_app"
+      }
+    },
+    "/mikroservis-ml-services-bank-risk-1": {
+      "ConnectionStrings__RiskConnection": {
+        "Host": "risk-db",
+        "Database": "bank_risk",
+        "Username": "risk_app"
+      }
+    }
+  },
+  "migration_backup_sha256": {
+    "validation\\service-split\\backups\\account-before-v2-20261027-172229.dump": "9a34f6a7da455b30297a6029c4b35c99b03f8f768d0d723ee3181d0cb5c7a8d8",
+    "validation\\service-split\\backups\\account-before-v2-20261027-172339.dump": "d7c78c9111cc25d130880d1e39a89dd10d62e1ae864f1a9ed996a430cb33bfd2"
+  },
+  "verified_trace_services": [
+    "bank-account",
+    "bank-customer",
+    "bank-gateway",
+    "bank-risk",
+    "bank-transfer"
+  ],
+  "sampling": "always-on",
+  "metric_export_seconds": 5,
+  "prometheus_scrape_seconds": 5,
+  "trace_storage": "Jaeger in-memory; selected raw traces exported as JSON"
+}

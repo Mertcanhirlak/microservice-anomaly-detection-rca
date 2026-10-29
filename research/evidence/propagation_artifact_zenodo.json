@@ -1,0 +1,160 @@
+{
+  "access": {
+    "url": "https://zenodo.org/api/records/19522409",
+    "http_status": 200,
+    "bytes": 5161,
+    "sha256": "e65a50e133b8695eeabb3afb6f8dfc0d5b614f1c4846e614bd2a8c80066429e2",
+    "verified_at_utc": "2026-10-27T09:49:42.277195+00:00"
+  },
+  "data": {
+    "created": "2026-04-12T02:31:30.156486+00:00",
+    "modified": "2026-04-12T02:31:30.366206+00:00",
+    "id": 19522409,
+    "conceptrecid": "19494725",
+    "doi": "10.5281/zenodo.19522409",
+    "conceptdoi": "10.5281/zenodo.19494725",
+    "doi_url": "https://doi.org/10.5281/zenodo.19522409",
+    "metadata": {
+      "title": "Artifact for Rethinking the Evaluation of Microservice RCA with a Fault Propagation - Aware Benchmark",
+      "doi": "10.5281/zenodo.19522409",
+      "publication_date": "2026-04-12",
+      "description": "<p>&nbsp; Research artifact for the FSE 2026 paper \"Rethinking the Evaluation of Microservice RCA with a Fault Propagation-Aware Benchmark\".</p>\n<p>&nbsp; This archive contains the accepted paper PDF, artifact documentation, a bundled reduced benchmark, Docker-based reviewer scripts, and the inputs needed to reproduce&nbsp;the reviewer-facing validation workflow.</p>\n<p>&nbsp; The artifact supports:<br>&nbsp; - Evaluated - Functional<br>&nbsp; - Evaluated - Reusable<br>&nbsp; - Available</p>\n<p>&nbsp; The default reviewer entry point is:<br>&nbsp; bash scripts/run_review.sh</p>\n<p>&nbsp; This command executes the bundled reduced experiment workflow, regenerates the reviewer-facing outputs, and rebuilds the sampled paper assets under:<br>&nbsp; - artifacts/reviewer_output/<br>&nbsp; - artifacts/reproduction_report/<br>&nbsp; - artifacts/paper_assets/</p>\n<p>&nbsp; A larger raw-data replay path is also documented, but it is an optional extended validation path rather than the default review path.</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Aoyang, Fang",
+          "affiliation": null
+        },
+        {
+          "name": "Songhan, Zhang",
+          "affiliation": null
+        },
+        {
+          "name": "Yifan, Yang",
+          "affiliation": null
+        },
+        {
+          "name": "Haotong, Wu",
+          "affiliation": null
+        },
+        {
+          "name": "Junjielong, Xu",
+          "affiliation": null
+        },
+        {
+          "name": "Xuyang, Wang",
+          "affiliation": null
+        },
+        {
+          "name": "Rui, Wang",
+          "affiliation": null
+        },
+        {
+          "name": "Manyi, Wang",
+          "affiliation": null
+        },
+        {
+          "name": "Qisheng, Lu",
+          "affiliation": null
+        },
+        {
+          "name": "Pinjia, He",
+          "affiliation": null
+        }
+      ],
+      "keywords": [
+        "root cause analysis",
+        "microservices",
+        "benchmark",
+        "software engineering",
+        "artifact evaluation"
+      ],
+      "language": "eng",
+      "resource_type": {
+        "title": "Software",
+        "type": "software"
+      },
+      "license": {
+        "id": "apache2.0"
+      },
+      "relations": {
+        "version": [
+          {
+            "index": 4,
+            "is_last": true,
+            "parent": {
+              "pid_type": "recid",
+              "pid_value": "19494725"
+            }
+          }
+        ]
+      }
+    },
+    "title": "Artifact for Rethinking the Evaluation of Microservice RCA with a Fault Propagation - Aware Benchmark",
+    "links": {
+      "self": "https://zenodo.org/api/records/19522409",
+      "self_html": "https://zenodo.org/records/19522409",
+      "preview_html": "https://zenodo.org/records/19522409?preview=1",
+      "doi": "https://doi.org/10.5281/zenodo.19522409",
+      "self_doi": "https://doi.org/10.5281/zenodo.19522409",
+      "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.19522409",
+      "reserve_doi": "https://zenodo.org/api/records/19522409/draft/pids/doi",
+      "parent": "https://zenodo.org/api/records/19494725",
+      "parent_html": "https://zenodo.org/records/19494725",
+      "parent_doi": "https://doi.org/10.5281/zenodo.19494725",
+      "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.19494725",
+      "self_iiif_manifest": "https://zenodo.org/api/iiif/record:19522409/manifest",
+      "self_iiif_sequence": "https://zenodo.org/api/iiif/record:19522409/sequence/default",
+      "files": "https://zenodo.org/api/records/19522409/files",
+      "media_files": "https://zenodo.org/api/records/19522409/media-files",
+      "latest": "https://zenodo.org/api/records/19522409/versions/latest",
+      "latest_html": "https://zenodo.org/records/19522409/latest",
+      "versions": "https://zenodo.org/api/records/19522409/versions",
+      "draft": "https://zenodo.org/api/records/19522409/draft",
+      "access_links": "https://zenodo.org/api/records/19522409/access/links",
+      "access_grants": "https://zenodo.org/api/records/19522409/access/grants",
+      "access_users": "https://zenodo.org/api/records/19522409/access/users",
+      "access_request": "https://zenodo.org/api/records/19522409/access/request",
+      "access": "https://zenodo.org/api/records/19522409/access",
+      "communities": "https://zenodo.org/api/records/19522409/communities",
+      "communities-suggestions": "https://zenodo.org/api/records/19522409/communities-suggestions",
+      "request_deletion": "https://zenodo.org/api/records/19522409/request-deletion",
+      "file_modification": "https://zenodo.org/api/records/19522409/file-modification",
+      "quota_increase": "https://zenodo.org/api/records/19522409/quota-increase",
+      "requests": "https://zenodo.org/api/records/19522409/requests"
+    },
+    "updated": "2026-04-12T02:31:30.366206+00:00",
+    "recid": "19522409",
+    "revision": 4,
+    "files": [
+      {
+        "id": "a111582b-4aa3-4473-89bb-f8b7bed38e40",
+        "key": "FSE_26_RCA_dataset_study_reviewer.tar.gz",
+        "size": 91418171,
+        "checksum": "md5:16f0743b6feb20838f856d6e441e0c7b",
+        "links": {
+          "self": "https://zenodo.org/api/records/19522409/files/FSE_26_RCA_dataset_study_reviewer.tar.gz/content"
+        }
+      }
+    ],
+    "swh": {},
+    "owners": [
+      {
+        "id": "1605308"
+      }
+    ],
+    "status": "published",
+    "stats": {
+      "downloads": 141,
+      "unique_downloads": 117,
+      "views": 441,
+      "unique_views": 410,
+      "version_downloads": 65,
+      "version_unique_downloads": 49,
+      "version_unique_views": 152,
+      "version_views": 163
+    },
+    "state": "done",
+    "submitted": true
+  }
+}

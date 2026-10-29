@@ -1,0 +1,16 @@
+{
+  "accounts": [
+    {
+      "id": 6,
+      "number": "UIed94b97f85a52"
+    },
+    {
+      "id": 7,
+      "number": "UIed94b97f85a53"
+    }
+  ],
+  "description": "UI_PENDING_ed94b97f85a5",
+  "state_before_cleanup": "9.00|1|1",
+  "cleanup": "passed",
+  "passed": true
+}

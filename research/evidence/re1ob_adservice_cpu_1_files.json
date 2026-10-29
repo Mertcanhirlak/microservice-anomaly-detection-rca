@@ -1,0 +1,29 @@
+{
+  "access": {
+    "url": "https://huggingface.co/api/datasets/phamquiluan/RCAEval/tree/afeacb11bcc94dadfd1c8f483ee4377b2b8b614e/re1ob_adservice_cpu_1",
+    "http_status": 200,
+    "bytes": 439,
+    "sha256": "5bc5caf8e7dbdb756cc62d44d084c3bc92c51012e40d9c4d8038f2b75194e5ab",
+    "verified_at_utc": "2026-10-27T09:43:57.114811+00:00"
+  },
+  "files": [
+    {
+      "type": "file",
+      "oid": "6a57189142bd8e3a693bc7972bd8cb104ef1830e",
+      "size": 10,
+      "path": "re1ob_adservice_cpu_1/inject_time.txt"
+    },
+    {
+      "type": "file",
+      "oid": "b63e39684bb89cfd8bd34b18ac6f478ea4e564a3",
+      "size": 368024,
+      "lfs": {
+        "oid": "464dcc215afe145d37f8b107ea291df7ffc0691756d375c54ddc1c09d0a2ac74",
+        "size": 368024,
+        "pointerSize": 131
+      },
+      "xetHash": "d0b4d141c2b4e9c4df2e0d0a3898f91565a56498b6b0d384ea7a28ba09039eea",
+      "path": "re1ob_adservice_cpu_1/metrics.parquet"
+    }
+  ]
+}

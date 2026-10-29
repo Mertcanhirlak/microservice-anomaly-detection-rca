@@ -1,0 +1,107 @@
+{
+  "http-duration": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793120435.174,
+            "15"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793120435.174,
+            "7"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793120435.174,
+            "19"
+          ]
+        }
+      ]
+    }
+  },
+  "process-cpu": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793120435.18,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793120435.18,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793120435.18,
+            "2"
+          ]
+        }
+      ]
+    }
+  },
+  "process-memory": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "bank-transfer"
+          },
+          "value": [
+            1793120435.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-gateway"
+          },
+          "value": [
+            1793120435.186,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "bank-account"
+          },
+          "value": [
+            1793120435.186,
+            "2"
+          ]
+        }
+      ]
+    }
+  }
+}

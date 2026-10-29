@@ -1,0 +1,15 @@
+{
+  "feature": "history_trace_latency_p50_seconds",
+  "training_center_ms": 11.082066666666668,
+  "training_scale_ms": 2.0639768799999985,
+  "validation_threshold": 2.9855139808253495,
+  "alarmed_observed_ms_range": [
+    3.9502833333333327,
+    4.913266666666667
+  ],
+  "all_below_training_center": true,
+  "alarm_count": 16,
+  "note": "Read-only post-test diagnostic; no model or threshold changes",
+  "model_manifest_sha256": "dfb5912e0dd8b546201542d304b0b58412e0e980417e5f3071eb50c4ccc54d04",
+  "test_feature_manifest_sha256": "bff0952dec72c96ad62fcac591ed4c78380698a0ab6ff861c27bfc462837681d"
+}

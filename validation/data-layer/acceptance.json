@@ -1,0 +1,231 @@
+{
+  "recorded_at_utc": "2026-10-28T09:00:49.943308+00:00",
+  "study_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\studies\\20261028T083830Z-healthy",
+  "study_status": "completed",
+  "prepared_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\datasets\\prepared\\20261028-v1",
+  "prepared": {
+    "passed": true,
+    "sessions": 17,
+    "rows": {
+      "metrics": 1236592,
+      "spans": 2217817
+    },
+    "schema": "telemetry-common/1.0"
+  },
+  "prepared_manifest_sha256": "a1cb2f3b7d3f95bdbd50eb25406edcc2693e00e9305734dd0a56c74ee92ceb0e",
+  "reader_source_archive": {
+    "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\validation\\data-layer\\reader-a1cb2f3b7d3f.zip",
+    "sha256": "30c4c8a83f9d248fa7238234b3b75e703e824e55918bb62af78dc4eb8d98158f",
+    "core_sources_match_prepared_manifest": true
+  },
+  "rcaeval_source_counts": {
+    "expected_metrics": 1161232,
+    "actual_metrics": 1161232,
+    "expected_spans": 2150395,
+    "actual_spans": 2150395
+  },
+  "train_ticket_missing_status_preserved_rows": 1204370,
+  "train_ticket_status_check_passed": true,
+  "sessions": [
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T083830Z-capacity-1rps-bb688190",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T083957Z-capacity-4rps-d42fd311",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T084114Z-capacity-10rps-a5a2ec51",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T084234Z-capacity-20rps-bb591a13",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T084356Z-healthy-1rps-2ed1a66f",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T084748Z-healthy-4rps-1c61b307",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261028T085138Z-healthy-10rps-e5a202f1",
+      "integrity_passed": true,
+      "quality_passed": true,
+      "status": "completed",
+      "artifacts": 12,
+      "errors": []
+    }
+  ],
+  "new_histogram_scope_services": {
+    "20261028T083830Z-capacity-1rps-bb688190": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T083957Z-capacity-4rps-d42fd311": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T084114Z-capacity-10rps-a5a2ec51": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T084234Z-capacity-20rps-bb591a13": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T084356Z-healthy-1rps-2ed1a66f": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T084748Z-healthy-4rps-1c61b307": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "20261028T085138Z-healthy-10rps-e5a202f1": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ]
+  },
+  "database_after_cleanup": {
+    "account": {
+      "accounts": 3,
+      "movements": 1,
+      "receipts": 0,
+      "outbox": 0
+    },
+    "customer": {
+      "customers": 3,
+      "active_customers": 3
+    },
+    "risk": {
+      "alerts": 0,
+      "processed_events": 0
+    }
+  },
+  "stack": {
+    "account-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T08:30:36.373194898Z",
+      "status": "running"
+    },
+    "bank-account": {
+      "image_id": "sha256:764ad4903b746c447871a0ac922de5e08db0a534824dbe17b448b94f66484e9e",
+      "image_tag": "mikroservis-ml/bank-account:local",
+      "started_at": "2026-10-28T08:37:36.121360008Z",
+      "status": "running"
+    },
+    "bank-customer": {
+      "image_id": "sha256:d71360f28c78da66a7dddc1445d191f8c0e8abfb4807cd7c1e62d86e0e3a645f",
+      "image_tag": "mikroservis-ml/bank-customer:local",
+      "started_at": "2026-10-28T08:57:32.988843773Z",
+      "status": "running"
+    },
+    "bank-gateway": {
+      "image_id": "sha256:a7f675c1e9f8d6878642976a2f9de0a573017c1b3bc56553eb098e6724a7a103",
+      "image_tag": "mikroservis-ml/bank-gateway:local",
+      "started_at": "2026-10-28T08:37:37.11755779Z",
+      "status": "running"
+    },
+    "bank-risk": {
+      "image_id": "sha256:88140386a4402752aedb492dd867a81e171b6eb3386d6385d323ce92ca6ce8a6",
+      "image_tag": "mikroservis-ml/bank-risk:local",
+      "started_at": "2026-10-28T08:57:21.709045955Z",
+      "status": "running"
+    },
+    "bank-transfer": {
+      "image_id": "sha256:1416b9b5452e6d1f115fc741b5e74e285a3be9908df0d47a813b0ea6433a8bf2",
+      "image_tag": "mikroservis-ml/bank-transfer:local",
+      "started_at": "2026-10-28T08:37:36.752232206Z",
+      "status": "running"
+    },
+    "customer-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T08:30:34.741194699Z",
+      "status": "running"
+    },
+    "jaeger": {
+      "image_id": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17",
+      "image_tag": "cr.jaegertracing.io/jaegertracing/jaeger:2.22.0",
+      "started_at": "2026-10-28T08:30:45.924572506Z",
+      "status": "running"
+    },
+    "otel-collector": {
+      "image_id": "sha256:340c9ca6a36617084c6661bdc4f0fe92b7cda5a805d61673ec8db375fddc522b",
+      "image_tag": "otel/opentelemetry-collector-contrib:0.164.0",
+      "started_at": "2026-10-28T08:30:46.380069403Z",
+      "status": "running"
+    },
+    "prometheus": {
+      "image_id": "sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+      "image_tag": "prom/prometheus:v3.5.0",
+      "started_at": "2026-10-28T08:30:46.812029542Z",
+      "status": "running"
+    },
+    "redis": {
+      "image_id": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+      "image_tag": "redis:7.4.11-alpine",
+      "started_at": "2026-10-28T08:30:35.478323952Z",
+      "status": "running"
+    },
+    "risk-db": {
+      "image_id": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984",
+      "image_tag": "postgres:15-alpine",
+      "started_at": "2026-10-28T08:30:35.111705353Z",
+      "status": "running"
+    }
+  },
+  "model_fitted": false,
+  "final_training_sufficiency_claimed": false,
+  "passed": true
+}

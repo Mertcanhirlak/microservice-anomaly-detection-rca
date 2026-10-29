@@ -1,151 +1,79 @@
-# 🏦 BankBackend - Next-Gen Financial API Ecosystem
+# Microservice Anomaly Detection and RCA
 
-[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md) [![Turkish](https://img.shields.io/badge/Language-Turkish-red?style=for-the-badge)](README.tr.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+A solo graduation project investigating telemetry-based anomaly detection and
+future root-cause service ranking in a five-service banking application.
 
-![Net8](https://img.shields.io/badge/.NET-8.0-purple) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue) ![Redis](https://img.shields.io/badge/Redis-Caching-red) ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+The application reuses [Mertcanhirlak/BankBackend-API](https://github.com/Mertcanhirlak/BankBackend-API)
+and its existing interface. The research compares a robust statistical baseline
+with per-service Isolation Forest models using metrics and distributed traces.
+The original application's financial risk features are separate from this
+telemetry anomaly-detection research.
 
-**BankBackend** is a high-performance, secure, and scalable Backend project developed with **.NET 8** technology to meet modern banking needs. Designed adhering to **Clean Architecture** principles, this project features advanced capabilities such as **AI-Powered** financial advisory, **Redis** caching, and **Real-Time Risk Analysis**.
+## Current state
 
-> **🎯 Motivation:** This project was built to simulate a real-world banking environment, moving beyond simple CRUD operations to implement advanced concepts like **Concurrency Handling (Transactions)**, **AI Integration**, and **Containerization**.
+- Gateway, Customer, Account, Transfer and Risk run as separate services.
+- OpenTelemetry, Prometheus and Jaeger capture metrics and traces.
+- Reproducible experiment tooling records traffic, injected faults, provenance,
+  quality checks and checksums.
+- Causal 10-second features use only information available at scoring time;
+  training, validation and held-out tests are separated by application lifecycle.
+- Six healthy training and six validation sessions produced ten frozen detectors.
+- Six subsequent healthy held-out sessions completed with 5,400 successful
+  measured requests and no generator drops.
 
----
+| Healthy held-out result | Robust deviation | Isolation Forest |
+|---|---:|---:|
+| System windows with a false alarm | 16 / 108 (14.81%) | 0 / 108 |
+| Windows without a decision | 0 | 0 |
 
-## 📸 Screenshots
+These are observations on healthy data from one host/day and three process
+lifecycle groups. They do not establish general accuracy or fault-detection
+sensitivity. The next step is fresh delay/error fault testing with these same
+frozen models. Root-cause ranking, resource/dependency faults and missing-telemetry
+experiments remain planned work.
 
-### 🌟 Dashboard Preview
-![Main Dashboard](assets/en/main_dashboard.png)
-*(Save your best screenshot as `assets/en/main_dashboard.png`)*
+## Repository layout
 
-<details>
-<summary>📂 <b>Click to view more screenshots (Gallery)</b></summary>
+| Path | Contents |
+|---|---|
+| [plan1.0.md](plan1.0.md) | Main plan and project handover, in Turkish |
+| [BankBackend-API/](BankBackend-API/) | .NET application, services, Docker infrastructure, Python experiment/data/model code |
+| [research/](research/) | Dataset research, source/access evidence and download tools |
+| [validation/](validation/) | Compact validation evidence and source snapshots |
+| [Latest report](kor_test_asama8_2026-10-29.md) | Held-out results, interpretation and next steps |
 
-| Admin Panel | AI Advisor | Risk Management |
-| :---: | :---: | :---: |
-| ![Admin](assets/en/admin_view.png) | ![AI](assets/en/ai_view.png) | ![Risk](assets/en/risk_view.png) |
-| *Admin Controls* | *AI Suggestions* | *Risk Analysis* |
+The Git root is this project directory; application commands run from
+`BankBackend-API/`. The original BankBackend commit history is retained.
 
-| Transfer Screen | Login | Swagger UI |
-| :---: | :---: | :---: |
-| ![Transfer](assets/en/transfer_view.png) | ![Login](assets/en/login_view.png) | ![Swagger](assets/en/swagger_view.png) |
+## Run the application
 
-| Account Management | | |
-| :---: | :---: | :---: |
-| ![Management](assets/en/management_view.png) | | |
-| *Account Details* | | |
+Install .NET 8, Docker Desktop with Linux containers, PowerShell and
+[RTK](https://github.com/rtk-ai/rtk). From `BankBackend-API/`:
 
-</details>
-
----
-
-## 🚀 Installation & Running
-
-We offer two ways to run the project:
-
-### Option 1: Full Docker Mode (Recommended for Demo)
-Launch the entire system (API + DB + Redis) with a single command. No local .NET SDK required.
-
-```bash
-docker-compose up -d --build
-```
-*   **API:** `http://localhost:8080`
-*   **Swagger:** `http://localhost:8080/swagger`
-*   **Dashboard:** `http://localhost:8080` (Login required)
-
-### Option 2: Hybrid Developer Mode
-Develop your code in **Visual Studio** while running Database and Redis in **Docker**.
-
-1.  **Start Infrastructure:**
-    ```bash
-    docker-compose -f docker-compose.dev.yml up -d
-    ```
-    *This starts PostgreSQL (Port: 5433) and Redis (Port: 6379).*
-
-2.  **Run Project:**
-    Open `BankBackend.sln` in Visual Studio and press **F5**.
-    *The project is pre-configured to connect to the Docker database.*
-
----
-
-### 🔑 Login Credentials
-
-| Role | ID Number (TC) | Password | Permissions |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `99999999999` | `admin123` | View all customers, Risk Desk, Statistics |
-| **Customer** | `12345678901` | `123456` | Money transfer, Open account, AI Analysis |
-
----
-
-## 🔥 Project Features & Technical Depth
-
-This project demonstrates proficiency in the following advanced areas:
-
-### 1. 🧠 AI-Powered Financial Advisor
-*   **Technology:** Microsoft Semantic Kernel (LLM Integration).
-*   **Function:** Analyzes transaction history to provide personalized financial advice.
-*   **Innovation:** Includes a **"Mock Mode"** that simulates AI responses without API keys/costs for development, and seamlessly switches to **OpenAI** for production.
-
-### 2. ⚡ High-Performance Caching (Redis)
-*   **Technology:** Redis & StackExchange.Redis.
-*   **Pattern:** **Cache-Aside Pattern**.
-*   **Benefit:** Reduces database load by ~80% for frequently accessed data (e.g., User Profiles), delivering response times in **milliseconds**.
-
-### 3. 🛡️ Database Triggers & Risk Management
-*   **Technology:** PostgreSQL PL/pgSQL.
-*   **Function:** Automated security at the database level.
-*   **Scenario:** Any transfer > 50,000 TL triggers a **Stored Procedure**, logging a "HIGH_AMOUNT_TRANSFER" alert in the `risk_masasi` table for admin review.
-
-### 4. 🏗️ Clean Architecture & SOLID
-*   **Structure:** Separation of Concerns (`Controllers` -> `Services` -> `Repositories` -> `Database`).
-*   **Benefit:** Highly testable and maintainable codebase.
-
-### 5. 🔐 Security (JWT & Hashing)
-*   **Authentication:** Secure stateless authentication using **JWT (JSON Web Token)**.
-*   **Authorization:** Role-Based Access Control (RBAC) middleware.
-*   **Data Protection:** Passwords are hashed using strong cryptographic algorithms before storage.
-
-### 6. 🐳 DevOps & CI/CD
-*   **Docker:** Full containerization of the App, Database, and Redis.
-*   **GitHub Actions:** Automated build and test pipeline on every push to ensure code quality.
-
----
-
-## 🛠️ Tech Stack
-
-*   **Backend:** .NET 8, C#
-*   **Database:** PostgreSQL 15
-*   **ORM:** Entity Framework Core (Code-First)
-*   **Cache:** Redis
-*   **AI:** Microsoft Semantic Kernel
-*   **Testing:** xUnit, FluentValidation
-*   **Logging:** Serilog, Seq
-*   **Container:** Docker
-*   **Frontend:** HTML5, Bootstrap 5, Chart.js
-
----
-
-## 📂 Project Structure
-
-```bash
-BankBackend/
-├── Controllers/       # API Endpoints (REST)
-├── Services/          # Business Logic (The "Brain")
-├── Interfaces/        # Abstractions (Dependency Injection)
-├── Data/              # EF Core Context & Migrations
-├── DTOs/              # Data Transfer Objects (Security)
-├── Middleware/        # Global Exception Handling
-└── wwwroot/           # Dashboard UI Files
+```powershell
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Microservices.ps1
 ```
 
----
+The application opens at `http://localhost:18081`, Prometheus at
+`http://localhost:19090` and Jaeger at `http://localhost:16686`.
+Use [MICROSERVICES.md](BankBackend-API/MICROSERVICES.md) for setup and validation.
 
-## 🧪 Tests
+## Research and saved results
 
-The project includes **Unit Tests** to verify business logic and service layers.
+Use Python 3.12 and the pinned requirements in
+[requirements-ml.txt](BankBackend-API/requirements-ml.txt).
+See [EXPERIMENTS.md](BankBackend-API/EXPERIMENTS.md),
+[DATA.md](BankBackend-API/DATA.md), [FEATURES.md](BankBackend-API/FEATURES.md),
+[MODELS.md](BankBackend-API/MODELS.md) and
+[HEALTHY_HOLDOUT.md](BankBackend-API/HEALTHY_HOLDOUT.md).
 
-```bash
-dotnet test
-```
+The two current frozen model/evaluation directories are included as compact
+historical snapshots under `BankBackend-API/models/runs/`. Their manifests retain
+the original machine paths and dataset checksums. Large downloaded samples, raw
+experiment captures, generated datasets, database dumps and local Python
+environments are excluded from Git and remain on the original workstation.
+Full validation of those historical snapshots needs those original inputs;
+a fresh clone alone does not contain the complete historical experiment data.
+Dataset download tools and source citations are in [research/README.md](research/README.md).
 
----
-*Developed by Mertcanhirlak - 2026*
+The reused application is covered by its [MIT license](BankBackend-API/LICENSE).

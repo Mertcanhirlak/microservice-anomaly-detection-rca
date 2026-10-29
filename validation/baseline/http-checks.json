@@ -1,0 +1,107 @@
+﻿{
+    "checked_at_utc":  "2026-10-27T12:28:37.3317601Z",
+    "base_url":  "http://127.0.0.1:18080",
+    "passed":  true,
+    "checks":  [
+                   {
+                       "name":  "dotnet_unit_and_postgres_tests",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "GET /health",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "GET /",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "GET /dashboard.html",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "GET /admin_dashboard.html",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "admin_uses_canonical_customer_routes",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "GET /swagger/v1/swagger.json",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "anonymous_account_request_rejected",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "wrong_password_rejected",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "admin_login",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "customer_login",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "authenticated GET /api/musteriler",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "authenticated GET /api/musteriler/Istatistik",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "authenticated GET /api/Hesaplars",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "authenticated GET /api/IslemHareketleri/GunlukIslemHacmi",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "authenticated GET /api/RiskMasasi",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "create_temporary_account_1000",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "create_temporary_account_0",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "successful_http_transfer",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "http_transfer_balances",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "insufficient_balance_http_rejected",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "rejected_transfer_preserves_balances",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "financial_advisor_demo_mode",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "redis_connections_do_not_grow_per_request",
+                       "passed":  true
+                   }
+               ],
+    "fixture_cleanup":  "passed",
+    "redis_clients_before":  5,
+    "redis_clients_after":  5,
+    "failure":  null
+}

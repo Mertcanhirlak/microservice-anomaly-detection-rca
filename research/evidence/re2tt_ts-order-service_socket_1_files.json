@@ -1,0 +1,53 @@
+{
+  "access": {
+    "url": "https://huggingface.co/api/datasets/phamquiluan/RCAEval/tree/afeacb11bcc94dadfd1c8f483ee4377b2b8b614e/re2tt_ts-order-service_socket_1",
+    "http_status": 200,
+    "bytes": 1113,
+    "sha256": "0f054b353bf8d05444bb624078aa1d39fd7c3bc9fed9ea9187fb211e0fe883ae",
+    "verified_at_utc": "2026-10-27T09:44:12.186567+00:00"
+  },
+  "files": [
+    {
+      "type": "file",
+      "oid": "ee05486f3b4eb6a5a6188e07e848f1bf53f421c0",
+      "size": 10,
+      "path": "re2tt_ts-order-service_socket_1/inject_time.txt"
+    },
+    {
+      "type": "file",
+      "oid": "af8e5ad1eab228c5e66f50567fec1e3b5908296c",
+      "size": 3524378,
+      "lfs": {
+        "oid": "5336bf94e354ae0d0552fcb665f75a23bef14d381b04bf54709314bd7f90ef25",
+        "size": 3524378,
+        "pointerSize": 132
+      },
+      "xetHash": "7b56c2391e6681eef0e426a77d6b296cc98fdc3c9cfd1265aeacaca677360b8b",
+      "path": "re2tt_ts-order-service_socket_1/logs.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "65e016c10168d39670089c4f6ce6f99f72d671b8",
+      "size": 934543,
+      "lfs": {
+        "oid": "1eb1862980e521fb0e26cff4ed53047a0bd0e32e5134511cf61114d69f722b5c",
+        "size": 934543,
+        "pointerSize": 131
+      },
+      "xetHash": "bd574b57ca4ebfbc6c613fb5585bb6e1a2f448ab903cc2ee4a449c8327408825",
+      "path": "re2tt_ts-order-service_socket_1/metrics.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "f2498efd5189122bbb7df200dadc77d67fa7e59e",
+      "size": 28160064,
+      "lfs": {
+        "oid": "e97435dd7da66bb427e93002faf92e29e3f2e24de52cb0ec5e0f43ee81a7ca40",
+        "size": 28160064,
+        "pointerSize": 133
+      },
+      "xetHash": "9a8aa2f30188852d4fa80e7ef12f446c94e4d16963c55116df78e300182f2a82",
+      "path": "re2tt_ts-order-service_socket_1/traces.parquet"
+    }
+  ]
+}

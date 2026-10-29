@@ -1,0 +1,205 @@
+{
+  "access": {
+    "url": "https://zenodo.org/api/records/14590730",
+    "http_status": 200,
+    "bytes": 9135,
+    "sha256": "8a2dcb0ba581211016b957ef5ccd0fbcfb66ac24b35f3b46aa1e42ce6a126d97",
+    "verified_at_utc": "2026-10-27T09:49:41.896911+00:00"
+  },
+  "data": {
+    "created": "2025-01-03T12:06:03.078444+00:00",
+    "modified": "2025-01-04T11:14:17.514705+00:00",
+    "id": 14590730,
+    "conceptrecid": "14504480",
+    "doi": "10.5281/zenodo.14590730",
+    "conceptdoi": "10.5281/zenodo.14504480",
+    "doi_url": "https://doi.org/10.5281/zenodo.14590730",
+    "metadata": {
+      "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems",
+      "doi": "10.5281/zenodo.14590730",
+      "publication_date": "2024-01-03",
+      "description": "<p><strong><em>RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems</em></strong></p>\n<p>RCAEval benchmark includes three datasets: RE1, RE2, and RE3,&nbsp;designed to comprehensively support benchmarking RCA in microservice systems. Together, our three datasets feature 735 failure&nbsp;cases collected from three microservice systems (Online Boutique, Sock Shop, and Train Ticket) and including 11 fault types.&nbsp;Each failure case also includes annotated root cause service and&nbsp;root cause indicator (e.g., specific metric or log indicating the root&nbsp;cause). The statistics of the datasets are presented below.</p>\n<table>\n<tbody>\n<tr>\n<td><strong>File Name</strong></td>\n<th>Dataset</th>\n<th>Systems</th>\n<th>Fault Types</th>\n<th>Cases</th>\n<th>Metrics</th>\n<th>Logs (millions)</th>\n<th>Traces (millions)</th>\n</tr>\n</tbody>\n<tbody>\n<tr>\n<td>RE1-*.zip</td>\n<td>RE1</td>\n<td>3</td>\n<td>3 Resource, 2 Network</td>\n<td>375</td>\n<td>49-212</td>\n<td>N/A</td>\n<td>N/A</td>\n</tr>\n<tr>\n<td>RE2-*.zip</td>\n<td>RE2</td>\n<td>3</td>\n<td>4 Resource, 2 Network</td>\n<td>270</td>\n<td>77-376</td>\n<td>8.6-26.9</td>\n<td>39.6-76.7</td>\n</tr>\n<tr>\n<td>RE3-*.zip</td>\n<td>RE3</td>\n<td>3</td>\n<td>5 Code-level</td>\n<td>90</td>\n<td>68-322</td>\n<td>1.7-2.7</td>\n<td>4.5-4.7</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n<p><strong>RE1 Dataset.</strong> The RE1 dataset, introduced in our prior work on metric-based RCA [14], contains 375 failure cases collected from three microservice systems (125 cases per system). These cases&nbsp;combine five fault types across five services, and five repetitions&nbsp;per fault-service pair. The RE1 dataset exclusively contains metrics&nbsp;data, supporting the development of metric-based RCA methods.&nbsp;The fault types in RE1 include CPU, MEM, DISK, DELAY, LOSS. The number of metrics ranges from 49 to 212,&nbsp;depending on the system size, with smaller systems (e.g., Online&nbsp;Boutique, Sock Shop) having fewer metrics compared to larger&nbsp;system (Train Ticket). This dataset does not include logs or traces.</p>\n<p><br><strong>RE2 Dataset.</strong> The RE2 dataset, newly collected for this study, supports the development of multi-source RCA methods. It includes 270 failure cases collected from three microservice systems (90 cases&nbsp;per system), combining six fault types across five services, and three repetitions per fault-service pair. RE2 provides multi-source telemetry data, including metrics, logs, and traces. The number of metrics&nbsp;ranges from 77 to 327 per failure case. Each system generates a substantial volume of logs from (8.6 to 26.9 million lines), and traces (39.6 to 76.7 million traces). The fault types include those in RE1&nbsp;and an additional SOCKET fault.</p>\n<p><strong>RE3 Dataset.</strong> The RE3 dataset, also newly collected, focuses on supporting multi-source RCA methods with the ability to diagnose code-level faults. It has 90 failure cases (30 per system), involving code-level faults. The fault types in RE3 are F1, F2, F3, F4, F5. Like RE2, RE3 includes multi-source telemetry data (metrics, logs, and traces). This dataset emphasizes diagnosing code-level faults through telemetry data, e.g., leveraging stack traces in logs or response code in traces to pinpoint root causes, making it invaluable for advancing multi-source RCA methods.</p>\n<p>The benchmark evaluation framework supports these datasets are in this GitHub repository: https://github.com/phamquiluan/RCAEval</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Pham, Luan",
+          "affiliation": "RMIT University",
+          "orcid": "0000-0001-7243-3225"
+        }
+      ],
+      "keywords": [
+        "Benchmark",
+        "Microservice Systems",
+        "Telemetry Data",
+        "Root Cause Analysis"
+      ],
+      "language": "eng",
+      "custom": {
+        "code:codeRepository": "https://github.com/phamquiluan/RCAEval",
+        "code:developmentStatus": {
+          "id": "active",
+          "title": {
+            "en": "Active"
+          }
+        }
+      },
+      "resource_type": {
+        "title": "Dataset",
+        "type": "dataset"
+      },
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "relations": {
+        "version": [
+          {
+            "index": 1,
+            "is_last": true,
+            "parent": {
+              "pid_type": "recid",
+              "pid_value": "14504480"
+            }
+          }
+        ]
+      }
+    },
+    "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems",
+    "links": {
+      "self": "https://zenodo.org/api/records/14590730",
+      "self_html": "https://zenodo.org/records/14590730",
+      "preview_html": "https://zenodo.org/records/14590730?preview=1",
+      "doi": "https://doi.org/10.5281/zenodo.14590730",
+      "self_doi": "https://doi.org/10.5281/zenodo.14590730",
+      "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14590730",
+      "reserve_doi": "https://zenodo.org/api/records/14590730/draft/pids/doi",
+      "parent": "https://zenodo.org/api/records/14504480",
+      "parent_html": "https://zenodo.org/records/14504480",
+      "parent_doi": "https://doi.org/10.5281/zenodo.14504480",
+      "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14504480",
+      "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14590730/manifest",
+      "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14590730/sequence/default",
+      "files": "https://zenodo.org/api/records/14590730/files",
+      "media_files": "https://zenodo.org/api/records/14590730/media-files",
+      "latest": "https://zenodo.org/api/records/14590730/versions/latest",
+      "latest_html": "https://zenodo.org/records/14590730/latest",
+      "versions": "https://zenodo.org/api/records/14590730/versions",
+      "draft": "https://zenodo.org/api/records/14590730/draft",
+      "access_links": "https://zenodo.org/api/records/14590730/access/links",
+      "access_grants": "https://zenodo.org/api/records/14590730/access/grants",
+      "access_users": "https://zenodo.org/api/records/14590730/access/users",
+      "access_request": "https://zenodo.org/api/records/14590730/access/request",
+      "access": "https://zenodo.org/api/records/14590730/access",
+      "communities": "https://zenodo.org/api/records/14590730/communities",
+      "communities-suggestions": "https://zenodo.org/api/records/14590730/communities-suggestions",
+      "request_deletion": "https://zenodo.org/api/records/14590730/request-deletion",
+      "file_modification": "https://zenodo.org/api/records/14590730/file-modification",
+      "quota_increase": "https://zenodo.org/api/records/14590730/quota-increase",
+      "requests": "https://zenodo.org/api/records/14590730/requests"
+    },
+    "updated": "2025-01-04T11:14:17.514705+00:00",
+    "recid": "14590730",
+    "revision": 6,
+    "files": [
+      {
+        "id": "ae569f26-7b7f-47dc-a1e0-07a063523cd9",
+        "key": "RE1-SS.zip",
+        "size": 79089075,
+        "checksum": "md5:d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE1-SS.zip/content"
+        }
+      },
+      {
+        "id": "73a09087-ff92-4e5e-b21f-14e3e622770a",
+        "key": "RE1-OB.zip",
+        "size": 30966778,
+        "checksum": "md5:47cce26ed24140e8974e68f9db2a5e9c",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE1-OB.zip/content"
+        }
+      },
+      {
+        "id": "b07b394b-79c6-4645-83e4-4a30aa06e908",
+        "key": "RE1-TT.zip",
+        "size": 279663965,
+        "checksum": "md5:48a26925ce47fd4bcfbedbae4f31475b",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE1-TT.zip/content"
+        }
+      },
+      {
+        "id": "d37c9b93-3396-4f89-ac88-448d0c90d186",
+        "key": "RE2-OB.zip",
+        "size": 1191025569,
+        "checksum": "md5:b9e23f8842c404b396ffd2becff15de4",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE2-OB.zip/content"
+        }
+      },
+      {
+        "id": "8a9cb04a-4d5b-4bd8-8f44-876e0ed85892",
+        "key": "RE2-TT.zip",
+        "size": 2801345134,
+        "checksum": "md5:a7fbcd1ada406067dcc50771ae398408",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE2-TT.zip/content"
+        }
+      },
+      {
+        "id": "919002ee-62cb-43d7-bb72-5c9c2db5bf5e",
+        "key": "RE2-SS.zip",
+        "size": 245629018,
+        "checksum": "md5:bd747a8fc7c5be00c613e13fbf9dd74b",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE2-SS.zip/content"
+        }
+      },
+      {
+        "id": "ff51b1a2-cf5b-4d5a-a368-fc5033afe4d7",
+        "key": "RE3-OB.zip",
+        "size": 190838064,
+        "checksum": "md5:96947589084348f9d12cba370313458e",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE3-OB.zip/content"
+        }
+      },
+      {
+        "id": "49abef68-b615-440f-b6ee-3556b17b1523",
+        "key": "RE3-SS.zip",
+        "size": 101485651,
+        "checksum": "md5:467964eddb2a4fef4d6486c4679e749b",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE3-SS.zip/content"
+        }
+      },
+      {
+        "id": "788f8b0e-b2aa-4a4a-9ee8-62388aa6e1cc",
+        "key": "RE3-TT.zip",
+        "size": 241715689,
+        "checksum": "md5:ae1eb5906fb4d13a16a6a5e58faaf30b",
+        "links": {
+          "self": "https://zenodo.org/api/records/14590730/files/RE3-TT.zip/content"
+        }
+      }
+    ],
+    "swh": {},
+    "owners": [
+      {
+        "id": "1009881"
+      }
+    ],
+    "status": "published",
+    "stats": {
+      "downloads": 21228,
+      "unique_downloads": 11414,
+      "views": 7414,
+      "unique_views": 6720,
+      "version_downloads": 20551,
+      "version_unique_downloads": 10815,
+      "version_unique_views": 6255,
+      "version_views": 6919
+    },
+    "state": "done",
+    "submitted": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "access": {
+    "url": "https://huggingface.co/api/datasets/phamquiluan/RCAEval/tree/afeacb11bcc94dadfd1c8f483ee4377b2b8b614e/re2ss_carts_cpu_1",
+    "http_status": 200,
+    "bytes": 740,
+    "sha256": "d88385a05d750e3af456e6723920492b2dc4e1279084ad8185b47c29525179f2",
+    "verified_at_utc": "2026-10-27T09:44:23.452083+00:00"
+  },
+  "files": [
+    {
+      "type": "file",
+      "oid": "752b2196810a29601407a6826e21fd4a96a43f2f",
+      "size": 10,
+      "path": "re2ss_carts_cpu_1/inject_time.txt"
+    },
+    {
+      "type": "file",
+      "oid": "dc591d7a851e48f1bc29d18343bbfe1b245becf8",
+      "size": 965576,
+      "lfs": {
+        "oid": "e1cdf34912a1a00b5a612594917c1d5f4aaf82714bed08731f216d53000b913d",
+        "size": 965576,
+        "pointerSize": 131
+      },
+      "xetHash": "fe1ab75263854f9d35f8a2756222cb1efd50b04eeec801a0e7284b5a48518663",
+      "path": "re2ss_carts_cpu_1/logs.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "4c0d4ec9f0ccd16eb850eca641aef52e53140d26",
+      "size": 163868,
+      "lfs": {
+        "oid": "86600d6cb1d76a764602fcc1a5b9fb62e213fe33f01e5366f7cb4682470c9d8e",
+        "size": 163868,
+        "pointerSize": 131
+      },
+      "xetHash": "d107988d47ac664b2f400386d4274db628086f6c783b07450b25758046f8d5c4",
+      "path": "re2ss_carts_cpu_1/metrics.parquet"
+    }
+  ]
+}

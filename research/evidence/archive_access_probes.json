@@ -1,0 +1,38 @@
+[
+  {
+    "source": "rcaeval_zenodo",
+    "file": "RE2-OB.zip",
+    "url": "https://zenodo.org/api/records/14590730/files/RE2-OB.zip/content",
+    "http_status": 206,
+    "bytes_read": 1024,
+    "content_range": "bytes 0-1023/1191025569",
+    "magic_hex": "504b03040a000000",
+    "advertised_bytes": 1191025569,
+    "partial_only": true,
+    "verified_at_utc": "2026-10-27T09:51:14.972549+00:00"
+  },
+  {
+    "source": "lo2v2_current_zenodo",
+    "file": "LO2v2-metrics.zip",
+    "url": "https://zenodo.org/api/records/18937117/files/LO2v2-metrics.zip/content",
+    "http_status": 206,
+    "bytes_read": 1024,
+    "content_range": "bytes 0-1023/1317357774",
+    "magic_hex": "504b03040a000000",
+    "advertised_bytes": 1317357774,
+    "partial_only": true,
+    "verified_at_utc": "2026-10-27T09:51:15.381665+00:00"
+  },
+  {
+    "source": "propagation_benchmark_zenodo",
+    "file": "rcabench-absolute_anomaly.tar.gz",
+    "url": "https://zenodo.org/api/records/17105974/files/rcabench-absolute_anomaly.tar.gz/content",
+    "http_status": 206,
+    "bytes_read": 1024,
+    "content_range": "bytes 0-1023/13444974981",
+    "magic_hex": "1f8b080845e7c368",
+    "advertised_bytes": 13444974981,
+    "partial_only": true,
+    "verified_at_utc": "2026-10-27T09:51:15.680262+00:00"
+  }
+]

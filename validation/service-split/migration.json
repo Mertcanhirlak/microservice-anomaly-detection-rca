@@ -1,0 +1,8 @@
+﻿{
+    "customers":  3,
+    "version":  2,
+    "completedAtUtc":  "2026-10-27T17:23:52.4612596Z",
+    "legacyTables":  "legacy_archive",
+    "risks":  0,
+    "backup":  "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\validation\\service-split\\backups\\account-before-v2-20261027-172339.dump"
+}

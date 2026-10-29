@@ -1,0 +1,2556 @@
+[
+  {
+    "sample": "nezha_fault_list.json",
+    "url": "https://raw.githubusercontent.com/IntelligentDDS/Nezha/d8140101fdb4e7dfb60d3ef9f64706f382b68470/rca_data/2022-08-22/2022-08-22-fault_list.json",
+    "http_status": 200,
+    "bytes": 5355,
+    "sha256": "26c723cd2f70eaa7973e6c7575981296bfb9c821219d7d630c85800066a6fccd",
+    "verified_at_utc": "2026-10-27T09:46:38.636342+00:00",
+    "json_type": "dict",
+    "example": {
+      "03": [
+        {
+          "inject_time": "2022-08-22 03:53:54",
+          "inject_timestamp": "1661140434",
+          "inject_pod": "frontend-579b9bff58-t2dbm",
+          "inject_type": "cpu_contention"
+        }
+      ],
+      "04": [
+        {
+          "inject_time": "2022-08-22 04:02:07",
+          "inject_timestamp": "1661140927",
+          "inject_pod": "frontend-579b9bff58-t2dbm",
+          "inject_type": "return"
+        },
+        {
+          "inject_time": "2022-08-22 04:10:20",
+          "inject_timestamp": "1661141420",
+          "inject_pod": "frontend-579b9bff58-t2dbm",
+          "inject_type": "cpu_consumed"
+        },
+        {
+          "inject_time": "2022-08-22 04:18:35",
+          "inject_timestamp": "1661141915",
+          "inject_pod": "frontend-579b9bff58-t2dbm",
+          "inject_type": "exception"
+        },
+        {
+          "inject_time": "2022-08-22 04:27:03",
+          "inject_timestamp": "1661142423",
+          "inject_pod": "cartservice-579f59597d-wc2lz",
+          "inject_type": "network_delay"
+        },
+        {
+          "inject_time": "2022-08-22 04:36:03",
+          "inject_timestamp": "1661142963",
+          "inject_pod": "cartservice-579f59597d-wc2lz",
+          "inject_type": "cpu_contention"
+        },
+        {
+          "inject_time": "2022-08-22 04:44:16",
+          "inject_timestamp": "1661143456",
+          "inject_pod": "checkoutservice-578fcf4766-9csqn",
+          "inject_type": "cpu_contention"
+        },
+        {
+          "inject_time": "2022-08-22 04:52:55",
+          "inject_timestamp": "1661143975",
+          "inject_pod": "checkoutservice-578fcf4766-9csqn",
+          "inject_type": "network_delay"
+        }
+      ]
+    }
+  },
+  {
+    "sample": "nezha_metrics.csv",
+    "url": "https://raw.githubusercontent.com/IntelligentDDS/Nezha/d8140101fdb4e7dfb60d3ef9f64706f382b68470/construct_data/2022-08-22/metric/checkoutservice-578fcf4766-9csqn_metric.csv",
+    "http_status": 200,
+    "bytes": 444826,
+    "sha256": "b15e657df68f4f5b75f0b895170fb4fbe1fe25025a45654f88a65766c044ab85",
+    "verified_at_utc": "2026-10-27T09:46:39.688090+00:00",
+    "head": "Time,TimeStamp,PodName,CpuUsage(m),CpuUsageRate(%),MemoryUsage(Mi),MemoryUsageRate(%),SyscallRead,SyscallWrite,NetworkReceiveBytes,NetworkTransmitBytes,PodClientLatencyP90(s),PodServerLatencyP90(s),PodClientLatencyP95(s),PodServerLatencyP95(s),PodClientLatencyP99(s),PodServerLatencyP99(s),PodWorkload(Ops),PodSuccessRate(%),NodeCpuUsageRate(%),NodeMemoryUsageRate(%),NodeNetworkReceiveBytes\n2022-08-22 03:51:19.702099569 +0000 UTC m=+0.208053548,1661140279,checkoutservice-578fcf4766-9csqn,2.0011640673846998,10.005820336923497,38.66015625,30.2032470703125,2566,2226,6969.729193251099,144470.1545441656,0.08,0.8500000000000001,0.12999999999999973,0.925,0.22600000000000015,0.985,0.3333333333333333,0,11.500236630383998,29.685050261155045,195031.83333333334\n2022-08-22 03:52:19.693675517 +0000 UTC m=+60.199629499,1661140339,checkoutservice-578fcf4766-9csqn,1.503221909007608,7.516281690052414,38.66015625,30.2032470703125,1760,1450,5731.066709635837,109674.66967450855,0.0925,0.8500000000000001,0.16214285714285714,0.925,0.23242857142857137,0.985,0.26666666666666666,0,10.578105781089931,28.59693473673117,83582.63333333333"
+  },
+  {
+    "sample": "nezha_traces.csv",
+    "url": "https://raw.githubusercontent.com/IntelligentDDS/Nezha/d8140101fdb4e7dfb60d3ef9f64706f382b68470/construct_data/2022-08-22/trace/03_51_trace.csv",
+    "http_status": 200,
+    "bytes": 4261034,
+    "sha256": "33ee649b5ed1bc53ec0810ab39df52af35973c457b4120f86669d6a8843078ea",
+    "verified_at_utc": "2026-10-27T09:46:41.413932+00:00",
+    "head": "TraceID,SpanID,ParentID,PodName,OperationName,StartTimeUnixNano,EndTimeUnixNano,Duration\n092506f023c94e1f581f5eca21b19162,c1d338fbf10c6fee,root,frontend-579b9bff58-t2dbm,hipstershop.Frontend/Recv.,1661140244346108571,1661140244462971770,116863\n092506f023c94e1f581f5eca21b19162,9cd8885738f2c39a,c1d338fbf10c6fee,frontend-579b9bff58-t2dbm,hipstershop.ProductCatalogService/GetProduct,1661140244346224939,1661140244350470079,4245"
+  },
+  {
+    "sample": "nezha_dependencies.csv",
+    "url": "https://raw.githubusercontent.com/IntelligentDDS/Nezha/d8140101fdb4e7dfb60d3ef9f64706f382b68470/construct_data/2022-08-22/metric/dependency.csv",
+    "http_status": 200,
+    "bytes": 814,
+    "sha256": "998d755dc811edc079ce37e78a21a9133edfec623ba250ad81be0376a154fb55",
+    "verified_at_utc": "2026-10-27T09:46:41.882031+00:00",
+    "head": "Source,Target,Weight\ncheckoutservice,emailservice,1\nfrontend,checkoutservice,1"
+  },
+  {
+    "sample": "gaia_run.zip",
+    "url": "https://raw.githubusercontent.com/CloudWise-OpenSource/GAIA-DataSet/238a9e24ae0b69e7e05dff112652a3fa62db88fd/MicroSS/run/run.zip",
+    "http_status": 200,
+    "bytes": 823135,
+    "sha256": "4ba62f1fa4033b1394830d23d9fee42b0ee3e5d00918e91dc6feed7c3035357c",
+    "verified_at_utc": "2026-10-27T09:46:42.720783+00:00",
+    "archive_files": 3,
+    "archive_uncompressed_bytes": 7824372,
+    "archive_entries": [
+      {
+        "name": "run/",
+        "bytes": 0
+      },
+      {
+        "name": "run/run_table_2021-07.csv",
+        "bytes": 3643229
+      },
+      {
+        "name": "run/run_table_2021-08.csv",
+        "bytes": 4181143
+      }
+    ],
+    "text_examples": []
+  },
+  {
+    "sample": "ad_microservice_actions.csv",
+    "url": "https://raw.githubusercontent.com/Mohamed164/AD-microservice-app/33633ed9f4c9b17d1c8df29a490fb1d4cab8643a/13-05-2024/13-05-2024_FIS_Experiment_Actions.csv",
+    "http_status": 200,
+    "bytes": 18478,
+    "sha256": "628bd65045306101729b7a4ff59ad3af2b8388edd281f2e2fbc7a1582b2623fc",
+    "verified_at_utc": "2026-10-27T09:46:43.208411+00:00",
+    "head": "Experiment ID,Action Start Time,Action End Time,Template Id,Action Name,Target Type,Target\nEXPAytUS94yEwyz1Rk,2024-05-20T14:47:40.479Z,2024-05-20T14:52:41.249Z,EXTB2pHdrhpXiftNL,network-latency,node,node1\nEXPYbVMgXd1QyPsSjC,2024-05-20T14:15:39.162Z,2024-05-20T14:20:40.378Z,EXTZLGsnaKkLVGVW,io-stress,node,node1"
+  },
+  {
+    "sample": "ad_microservice_metrics_prefix.csv",
+    "url": "https://raw.githubusercontent.com/Mohamed164/AD-microservice-app/33633ed9f4c9b17d1c8df29a490fb1d4cab8643a/13-05-2024/13-05-2024_metrics.csv",
+    "http_status": 206,
+    "bytes": 131072,
+    "partial_only": true,
+    "content_range": "bytes 0-131071/47017423",
+    "verified_at_utc": "2026-10-27T09:46:45.197530+00:00",
+    "sha256": "6066c742c01a3fbd6f43755bfdd50fbdbefabb2a3e30de11a14b0843daf070e2",
+    "head": "time,node_memory_utilization|Average|node1,node_cpu_usage_total|Average|node2,node_number_of_running_pods|Average|node3,node_network_total_bytes|Average|node4,node_memory_working_set|Average|node1,node_status_condition_unknown|Average|node4,node_status_allocatable_pods|Average|node5,node_status_condition_memory_pressure|Average|node5,node_filesystem_inodes|Average|node4,node_memory_utilization|Average|node4,node_filesystem_inodes_free|Average|node3,node_cpu_limit|Average|node3,node_filesystem_utilization|Average|node5,node_network_total_bytes|Average|node5,node_number_of_running_pods|Average|node1,node_diskio_io_service_bytes_total|Average|node5,node_interface_network_rx_dropped|Average|node4,node_status_condition_memory_pressure|Average|node1,node_number_of_running_containers|Average|node2,node_interface_network_tx_dropped|Average|node5,node_status_condition_unknown|Average|node5,node_memory_reserved_capacity|Average|node5,node_diskio_io_serviced_total|Average|node1,node_cpu_utilization|Average|node1,node_memory_reserved_capacity|Average|node3,node_interface_network_rx_dropped|Average|node1,node_network_total_bytes|Average|node2,node_status_capacity_pods|Average|node5,node_network_total_bytes|Average|node1,node_cpu_utilization|Average|node2,node_memory_limit|Average|node5,node_diskio_io_service_bytes_total|Average|node1,node_filesystem_inodes_free|Average|node5,node_memory_utilization|Average|node2,node_status_condition_ready|Average|node5,node_diskio_io_serviced_total|Average|node2,node_network_total_bytes|Average|node3,node_cpu_limit|Average|node4,node_filesystem_inodes|Average|node2,node_status_allocatable_pods|Average|node1,node_status_condition_pid_pressure|Average|node2,node_memory_utilization|Average|node5,node_memory_limit|Average|node2,node_cpu_reserved_capacity|Average|node2,node_interface_network_rx_dropped|Average|node3,node_status_allocatable_pods|Average|node4,node_memory_working_set|Average|node3,node_cpu_usage_total|Average|node3,node_status_condition_ready|Average|node1,node_number_of_running_containers|Average|node3,node_number_of_running_pods|Average|node2,node_status_condition_unknown|Average|node3,node_diskio_io_service_bytes_total|Average|node4,node_cpu_utilization|Average|node4,node_cpu_usage_total|Average|node5,node_status_allocatable_pods|Average|node3,node_status_condition_memory_pressure|Average|node2,node_status_condition_pid_pressure|Average|node5,node_cpu_usage_total|Average|node4,node_diskio_io_serviced_total|Average|node3,node_status_condition_ready|Average|node2,node_memory_limit|Average|node1,node_status_condition_disk_pressure|Average|node4,node_memory_limit|Average|node4,node_filesystem_inodes|Average|node5,node_filesystem_inodes_free|Average|node1,node_status_condition_memory_pressure|Average|node3,node_status_condition_disk_pressure|Average|node5,node_memory_working_set|Average|node5,node_filesystem_inodes_free|Average|node4,node_status_condition_ready|Average|node3,node_filesystem_utilization|Average|node2,node_filesystem_inodes|Average|node3,node_cpu_reserved_capacity|Average|node4,node_memory_reserved_capacity|Average|node4,node_cpu_limit|Average|node2,node_cpu_limit|Average|node1,node_cpu_reserved_capacity|Average|node5,node_memory_limit|Average|node3,node_status_condition_pid_pressure|Average|node3,node_number_of_running_containers|Average|node1,node_diskio_io_service_bytes_total|Average|node3,node_status_condition_unknown|Average|node1,node_memory_working_set|Average|node4,node_status_condition_disk_pressure|Average|node1,node_interface_network_tx_dropped|Average|node1,node_status_allocatable_pods|Average|node2,node_memory_utilization|Average|node3,node_status_condition_ready|Average|node4,node_filesystem_utilization|Average|node3,node_interface_network_rx_dropped|Average|node2,node_filesystem_inodes_free|Average|node2,node_filesystem_utilization|Average|node1,node_cpu_utilization|Average|node3,node_cpu_usage_total|Average|node1,node_filesystem_inodes|Average|node1,node_status_capacity_pods|Average|node1,node_number_of_running_pods|Average|node4,node_status_condition_unknown|Average|node2,node_number_of_running_pods|Average|node5,node_status_condition_pid_pressure|Average|node1,node_filesystem_utilization|Average|node4,node_cpu_reserved_capacity|Average|node1,node_memory_reserved_capacity|Average|node1,node_diskio_io_serviced_total|Average|node5,node_interface_network_tx_dropped|Average|node2,node_cpu_reserved_capacity|Average|node3,node_status_capacity_pods|Average|node3,node_memory_reserved_capacity|Average|node2,node_number_of_running_containers|Average|node5,node_cpu_utilization|Average|node5,node_number_of_running_containers|Average|node4,node_status_condition_pid_pressure|Average|node4,node_interface_network_tx_dropped|Average|node3,node_diskio_io_service_bytes_total|Average|node2,node_memory_working_set|Average|node2,node_status_condition_memory_pressure|Average|node4,node_status_condition_disk_pressure|Average|node3,node_diskio_io_serviced_total|Average|node4,node_interface_network_rx_dropped|Average|node5,node_cpu_limit|Average|node5,node_status_capacity_pods|Average|node4,node_status_capacity_pods|Average|node2,node_status_condition_disk_pressure|Average|node2,node_interface_network_tx_dropped|Average|node4,pod_container_status_terminated|Average|shipping,pod_memory_request|Average|orders,pod_status_unknown|Average|payment,pod_cpu_utilization|Average|orders,pod_interface_network_rx_dropped|Average|catalogue-db,pod_status_scheduled|Average|user,pod_status_failed|Average|front-end,pod_container_status_terminated|Average|catalogue,pod_memory_reserved_capacity|Average|queue-master,pod_container_status_running|Average|orders,pod_container_status_terminated|Average|queue-master,pod_memory_request|Average|shipping,pod_number_of_container_restarts|Average|user,pod_container_status_terminated|Average|orders-db,pod_interface_network_tx_dropped|Average|orders,pod_memory_request|Average|user-db,pod_memory_reserved_capacity|Average|carts-db,pod_interface_network_tx_dropped|Average|user,pod_status_running|Average|user-db,pod_status_unknown|Average|user,pod_container_status_running|Average|catalogue-db,pod_status_running|Average|payment,pod_status_running|Average|session-db,pod_status_running|Average|carts,pod_cpu_reserved_capacity|Average|carts-db,pod_status_failed|Average|user,pod_status_failed|Average|orders-db,pod_memory_utilization|Average|orders-db,pod_network_rx_bytes|Average|catalogue,pod_status_pending|Average|session-db,pod_cpu_reserved_capacity|Average|orders,pod_status_pending|Average|user-db,pod_memory_reserved_capacity|Average|catalogue,pod_number_of_running_containers|Average|session-db,pod_interface_network_rx_dropped|Average|catalogue,pod_status_failed|Average|catalogue-db,pod_status_failed|Average|orders,pod_number_of_running_containers|Average|catalogue-db,pod_container_status_running|Average|orders-db,pod_number_of_container_restarts|Average|orders,pod_container_status_terminated|Average|user,pod_memory_reserved_capacity|Average|catalogue-db,pod_status_pending|Average|front-end,pod_container_status_terminated|Average|rabbitmq,pod_container_status_running|Average|shipping,pod_memory_utilization|Average|catalogue-db,pod_memory_utilization|Average|carts-db,pod_container_status_terminated|Average|session-db,pod_memory_utilization|Average|user-db,pod_interface_network_tx_dropped|Average|session-db,pod_cpu_reserved_capacity|Average|orders-db,pod_network_tx_bytes|Average|orders,pod_memory_reserved_capacity|Average|session-db,pod_status_running|Average|orders,pod_number_of_container_restarts|Average|catalogue-db,pod_status_pending|Average|queue-master,pod_status_pending|Average|carts-db,pod_network_rx_bytes|Average|carts-db,pod_network_tx_bytes|Average|payment,pod_memory_reserved_capacity|Average|orders-db,pod_status_failed|Average|carts-db,pod_memory_utilization|Average|queue-master,pod_network_rx_bytes|Average|payment,pod_memory_request|Average|session-db,pod_cpu_reserved_capacity|Average|queue-master,pod_number_of_running_containers|Average|orders-db,pod_container_status_terminated|Average|front-end,pod_number_of_container_restarts|Average|session-db,pod_status_scheduled|Average|rabbitmq,pod_cpu_utilization|Average|orders-db,pod_cpu_utilization|Average|catalogue-db,pod_network_tx_bytes|Average|rabbitmq,pod_network_tx_bytes|Average|catalogue,pod_memory_utilization|Average|carts,pod_network_rx_bytes|Average|orders,pod_memory_reserved_capacity|Average|rabbitmq,pod_network_tx_bytes|Average|user,pod_status_pending|Average|carts,pod_container_status_running|Average|carts-db,pod_status_scheduled|Average|shipping,pod_cpu_utilization|Average|session-db,pod_number_of_running_containers|Average|rabbitmq,pod_status_pending|Average|catalogue,pod_status_running|Average|catalogue,pod_cpu_reserved_capacity|Average|catalogue-db,pod_network_tx_bytes|Average|user-db,pod_network_tx_bytes|Average|carts,pod_network_rx_bytes|Average|orders-db,pod_status_unknown|Average|orders-db,pod_network_rx_bytes|Average|session-db,pod_container_status_running|Average|session-db,pod_status_running|Average|catalogue-db,pod_status_scheduled|Average|catalogue-db,pod_interface_network_tx_dropped|Average|orders-db,pod_number_of_running_containers|Average|shipping,pod_number_of_container_restarts|Average|front-end,pod_cpu_reserved_capacity|Average|user-db,pod_memory_request|Average|payment,pod_network_tx_bytes|Average|front-end,pod_network_rx_bytes|Average|front-end,pod_status_pending|Average|orders,pod_status_scheduled|Average|orders-db,pod_memory_request|Average|orders-db,pod_interface_network_rx_dropped|Average|session-db,pod_status_failed|Average|user-db,pod_container_status_running|Average|catalogue,pod_container_status_terminated|Average|user-db,pod_status_failed|Average|catalogue,pod_number_of_running_containers|Average|catalogue,pod_memory_reserved_capacity|Average|carts,pod_memory_utilization|Average|session-db,pod_cpu_utilization|Average|user,pod_memory_utilization|Average|payment,pod_status_failed|Average|payment,pod_interface_network_tx_dropped|Average|shipping,pod_status_unknown|Average|shipping,pod_container_status_running|Average|user-db,pod_cpu_reserved_capacity|Average|carts,pod_network_tx_bytes|Average|carts-db,pod_status_scheduled|Average|session-db,pod_memory_reserved_capacity|Average|user,pod_status_running|Average|shipping,pod_status_running|Average|orders-db,pod_status_pending|Average|orders-db,pod_status_running|Average|rabbitmq,pod_cpu_reserved_capacity|Average|catalogue,pod_status_scheduled|Average|user-db,pod_network_rx_bytes|Average|user,pod_cpu_reserved_capacity|Average|shipping,pod_container_status_terminated|Average|carts,pod_status_pending|Average|user,pod_status_unknown|Average|front-end,pod_status_pending|Average|payment,pod_status_failed|Average|carts,pod_status_unknown|Average|rabbitmq,pod_interface_network_rx_dropped|Average|carts-db,pod_container_status_terminated|Average|orders,pod_status_unknown|Average|queue-master,pod_memory_request|Average|catalogue,pod_container_status_running|Average|rabbitmq,pod_container_status_running|Average|user,pod_status_scheduled|Average|carts,pod_interface_network_tx_dropped|Average|catalogue,pod_network_tx_bytes|Average|shipping,pod_number_of_container_restarts|Average|catalogue,pod_cpu_reserved_capacity|Average|session-db,pod_container_status_running|Average|front-end,pod_interface_network_tx_dropped|Average|rabbitmq,pod_number_of_container_restarts|Average|carts-db,pod_status_unknown|Average|catalogue,pod_memory_reserved_capacity|Average|shipping,pod_memory_utilization|Average|rabbitmq,pod_network_rx_bytes|Average|catalogue-db,pod_interface_network_rx_dropped|Average|queue-master,pod_memory_request|Average|queue-master,pod_network_tx_bytes|Average|session-db,pod_cpu_utilization|Average|front-end,pod_interface_network_tx_dropped|Average|catalogue-db,pod_status_scheduled|Average|catalogue,pod_cpu_reserved_capacity|Average|user,pod_memory_reserved_capacity|Average|user-db,pod_status_failed|Average|session-db,pod_interface_network_tx_dropped|Average|user-db,pod_interface_network_rx_dropped|Average|orders-db,pod_status_scheduled|Average|carts-db,pod_status_running|Average|queue-master,pod_memory_utilization|Average|catalogue,pod_memory_reserved_capacity|Average|front-end,pod_network_rx_bytes|Average|user-db,pod_number_of_running_containers|Average|user-db,pod_cpu_utilization|Average|payment,pod_container_status_terminated|Average|catalogue-db,pod_interface_network_tx_dropped|Average|carts,pod_memory_request|Average|rabbitmq,pod_cpu_reserved_capacity|Average|payment,pod_number_of_container_restarts|Average|user-db,pod_memory_request|Average|user,pod_number_of_running_containers|Average|user,pod_cpu_reserved_capacity|Average|front-end,pod_interface_network_tx_dropped|Average|carts-db,pod_cpu_utilization|Average|carts,pod_cpu_utilization|Average|queue-master,pod_network_rx_bytes|Average|carts,pod_cpu_utilization|Average|catalogue,pod_number_of_running_containers|Average|queue-master,pod_status_unknown|Average|carts,pod_network_rx_bytes|Average|queue-master,pod_network_tx_bytes|Average|orders-db,pod_memory_request|Average|front-end,pod_memory_utilization|Average|user,pod_number_of_container_restarts|Average|queue-master,pod_memory_request|Average|catalogue-db,pod_number_of_running_containers|Average|carts,pod_memory_reserved_capacity|Average|orders,pod_network_rx_bytes|Average|rabbitmq,pod_network_tx_bytes|Average|queue-master,pod_interface_network_rx_dropped|Average|user-db,pod_container_status_terminated|Average|payment,pod_container_status_running|Average|queue-master,pod_interface_network_rx_dropped|Average|carts,pod_number_of_running_containers|Average|orders,pod_number_of_running_containers|Average|carts-db,pod_number_of_running_containers|Average|front-end,pod_cpu_reserved_capacity|Average|rabbitmq,pod_cpu_utilization|Average|rabbitmq,pod_status_unknown|Average|session-db,pod_status_scheduled|Average|orders,pod_status_unknown|Average|carts-db,pod_container_status_running|Average|payment,pod_memory_reserved_capacity|Average|payment,pod_status_running|Average|carts-db,pod_status_unknown|Average|catalogue-db,pod_cpu_utilization|Average|user-db,pod_interface_network_rx_dropped|Average|rabbitmq,pod_memory_utilization|Average|front-end,pod_status_pending|Average|shipping,pod_status_pending|Average|catalogue-db,pod_status_pending|Average|rabbitmq,pod_memory_utilization|Average|orders,pod_status_scheduled|Average|payment,pod_number_of_container_restarts|Average|shipping,pod_memory_request|Average|carts-db,pod_interface_network_tx_dropped|Average|payment,pod_status_scheduled|Average|front-end,pod_cpu_utilization|Average|carts-db,pod_container_status_terminated|Average|carts-db,pod_status_running|Average|front-end,pod_interface_network_rx_dropped|Average|payment,pod_status_unknown|Average|orders,pod_status_scheduled|Average|queue-master,pod_interface_network_rx_dropped|Average|shipping,pod_interface_network_rx_dropped|Average|orders,pod_number_of_container_restarts|Average|carts,pod_interface_network_rx_dropped|Average|user,pod_number_of_container_restarts|Average|orders-db,pod_status_failed|Average|rabbitmq,pod_interface_network_rx_dropped|Average|front-end,pod_network_rx_bytes|Average|shipping,pod_number_of_running_containers|Average|payment,pod_status_failed|Average|shipping,pod_network_tx_bytes|Average|catalogue-db,pod_number_of_container_restarts|Average|rabbitmq,pod_status_failed|Average|queue-master,pod_container_status_running|Average|carts,pod_memory_utilization|Average|shipping,pod_cpu_utilization|Average|shipping,pod_interface_network_tx_dropped|Average|queue-master,pod_interface_network_tx_dropped|Average|front-end,pod_status_running|Average|user,pod_number_of_container_restarts|Average|payment,pod_status_unknown|Average|user-db,pod_memory_request|Average|carts,rabbitmq_req_ok,carts_req_ok,catalogue_req_rate,orders_req_rate,payment_perc95_rt,carts_req_rate,rabbitmq_avg_ok_rt,queue-master_perc95_rt,orders_perc95_ko_rt,front-end_avg_ok_rt,payment_req_rate,payment_req_ok,session-db_avg_rt,queue-master_perc95_ok_rt,queue-master_avg_ok_rt,front-end_avg_ko_rt,carts_perc95_ko_rt,shipping_req_ok,rabbitmq_avg_rt,orders_avg_ko_rt,shipping_perc95_rt,shipping_avg_rt,shipping_avg_ok_rt,queue-master_req_rate,orders_perc95_rt,queue-master_req_ko,rabbitmq_avg_ko_rt,user_avg_rt,catalogue_req_ok,carts_perc95_ok_rt,front-end_perc95_ok_rt,rabbitmq_perc95_ko_rt,user_req_ko,user_perc95_ok_rt,user_perc95_rt,session-db_req_rate,queue-master_req_ok,orders_avg_rt,front-end_perc95_ko_rt,shipping_req_rate,carts_perc95_rt,orders_req_ko,catalogue_avg_rt,payment_avg_ok_rt,payment_req_ko,payment_perc95_ko_rt,shipping_perc95_ko_rt,front-end_avg_rt,session-db_perc95_rt,payment_avg_ko_rt,catalogue_perc95_ko_rt,shipping_avg_ko_rt,catalogue_perc95_rt,queue-master_avg_rt,carts_avg_rt,queue-master_avg_ko_rt,catalogue_avg_ko_rt,session-db_perc95_ok_rt,rabbitmq_req_ko,user_req_ok,front-end_req_ok,shipping_req_ko,front-end_req_rate,rabbitmq_perc95_rt,rabbitmq_perc95_ok_rt,carts_req_ko,session-db_req_ok,catalogue_perc95_ok_rt,front-end_perc95_rt,session-db_perc95_ko_rt,orders_avg_ok_rt,carts_avg_ko_rt,catalogue_avg_ok_rt,queue-master_perc95_ko_rt,payment_perc95_ok_rt,user_perc95_ko_rt,session-db_req_ko,rabbitmq_req_rate,session-db_avg_ok_rt,user_avg_ko_rt,orders_req_ok,shipping_perc95_ok_rt,front-end_req_ko,catalogue_req_ko,user_req_rate,orders_perc95_ok_rt,carts_avg_ok_rt,payment_avg_rt,session-db_avg_ko_rt,user_avg_ok_rt,anomaly_load,anomaly_fis,anomaly"
+  },
+  {
+    "sample": "eadro_TT_Dataset.zip",
+    "url": "https://zenodo.org/api/records/7615394/files/TT%20Dataset.zip/content",
+    "http_status": 200,
+    "bytes": 48923113,
+    "sha256": "e199aefeb48f7fa1534c37d77415dba9c84bffcb59167373c35cb88f4f4e9f7c",
+    "verified_at_utc": "2026-10-27T09:47:07.355191+00:00",
+    "md5_matches_publisher": true,
+    "archive_files": 598,
+    "archive_uncompressed_bytes": 617624509,
+    "archive_entries": [
+      {
+        "name": "TT Dataset/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/._TT Dataset",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/.DS_Store",
+        "bytes": 6148
+      },
+      {
+        "name": "__MACOSX/TT Dataset/._.DS_Store",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/TT-all.txz",
+        "bytes": 13668280
+      },
+      {
+        "name": "__MACOSX/TT Dataset/._TT-all.txz",
+        "bytes": 312
+      },
+      {
+        "name": "TT Dataset/data/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/._data",
+        "bytes": 312
+      },
+      {
+        "name": "TT Dataset/no fault/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/._no fault",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-19T001753D2022-04-19T020534.json",
+        "bytes": 1512
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-19T001753D2022-04-19T020534.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T184759D2022-04-18T203539.json",
+        "bytes": 1519
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T184759D2022-04-18T203539.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/.DS_Store",
+        "bytes": 10244
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._.DS_Store",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T203805D2022-04-18T222547.json",
+        "bytes": 1517
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T203805D2022-04-18T222547.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T150729D2022-04-18T165511.json",
+        "bytes": 1503
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T150729D2022-04-18T165511.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T102520D2022-04-18T121301",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T102520D2022-04-18T121301.json",
+        "bytes": 1543
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T102520D2022-04-18T121301.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T203805D2022-04-18T222547",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T184759D2022-04-18T203539",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T165807D2022-04-18T184548",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T222801D2022-04-19T001541",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T165807D2022-04-18T184548.json",
+        "bytes": 1535
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T165807D2022-04-18T184548.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T150729D2022-04-18T165511",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T222801D2022-04-19T001541.json",
+        "bytes": 1542
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T222801D2022-04-19T001541.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-17T212101D2022-04-17T230842",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-19T001753D2022-04-19T020534",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-18T121515D2022-04-18T140256.json",
+        "bytes": 1524
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-18T121515D2022-04-18T140256.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.fault-2022-04-17T212101D2022-04-17T230842.json",
+        "bytes": 1507
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-17T212101D2022-04-17T230842.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/._TT.2022-04-18T121515D2022-04-18T140256",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/no fault/TT-no-fault.txz",
+        "bytes": 2378304
+      },
+      {
+        "name": "__MACOSX/TT Dataset/no fault/._TT-no-fault.txz",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/no fault/TT.2022-04-21T105158D2022-04-21T130705.tar.xz",
+        "bytes": 2392588
+      },
+      {
+        "name": "__MACOSX/TT Dataset/no fault/._TT.2022-04-21T105158D2022-04-21T130705.tar.xz",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/no fault/TT.fault-2022-04-21T153246D2022-04-21T174753.json",
+        "bytes": 76
+      },
+      {
+        "name": "__MACOSX/TT Dataset/no fault/._TT.fault-2022-04-21T153246D2022-04-21T174753.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/no fault/TT.2022-04-21T153246D2022-04-21T174753.tar.xz",
+        "bytes": 2392760
+      },
+      {
+        "name": "__MACOSX/TT Dataset/no fault/._TT.2022-04-21T153246D2022-04-21T174753.tar.xz",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/no fault/TT.fault-2022-04-21T105158D2022-04-21T130705.json",
+        "bytes": 76
+      },
+      {
+        "name": "__MACOSX/TT Dataset/no fault/._TT.fault-2022-04-21T105158D2022-04-21T130705.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/logs.json",
+        "bytes": 2052450
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/spans.json",
+        "bytes": 76908077
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/logs.json",
+        "bytes": 1844329
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/spans.json",
+        "bytes": 41551392
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/logs.json",
+        "bytes": 1884491
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/spans.json",
+        "bytes": 43461168
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/logs.json",
+        "bytes": 1829387
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/spans.json",
+        "bytes": 43272048
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/logs.json",
+        "bytes": 1785926
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/spans.json",
+        "bytes": 41586126
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/._spans.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/logs.json",
+        "bytes": 1065147
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/spans.json",
+        "bytes": 43374991
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/._spans.json",
+        "bytes": 268
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/logs.json",
+        "bytes": 1692726
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/spans.json",
+        "bytes": 42828985
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/logs.json",
+        "bytes": 1590340
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/spans.json",
+        "bytes": 41246373
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/._spans.json",
+        "bytes": 368
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/",
+        "bytes": 0
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/._metrics",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/logs.json",
+        "bytes": 1975989
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/._logs.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/spans.json",
+        "bytes": 76759831
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/._spans.json",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-travel-plan-service.csv",
+        "bytes": 538304
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-user-service.csv",
+        "bytes": 532360
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-order-service.csv",
+        "bytes": 537651
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-notification-service.csv",
+        "bytes": 537629
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-price-service.csv",
+        "bytes": 535231
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-food-map-service.csv",
+        "bytes": 528761
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-travel-service.csv",
+        "bytes": 537479
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-basic-service.csv",
+        "bytes": 535070
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-payment-service.csv",
+        "bytes": 528924
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-order-other-service.csv",
+        "bytes": 529775
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-inside-payment-service.csv",
+        "bytes": 533970
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-contacts-service.csv",
+        "bytes": 538805
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-seat-service.csv",
+        "bytes": 531733
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-train-service.csv",
+        "bytes": 535278
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-ticketinfo-service.csv",
+        "bytes": 533305
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-auth-service.csv",
+        "bytes": 537115
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-station-service.csv",
+        "bytes": 536036
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-security-service.csv",
+        "bytes": 537643
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-preserve-service.csv",
+        "bytes": 535491
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-food-service.csv",
+        "bytes": 529430
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-config-service.csv",
+        "bytes": 535435
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-assurance-service.csv",
+        "bytes": 537068
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-route-plan-service.csv",
+        "bytes": 538296
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-verification-code-service.csv",
+        "bytes": 533390
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-cancel-service.csv",
+        "bytes": 538082
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-travel2-service.csv",
+        "bytes": 541839
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/ts-route-service.csv",
+        "bytes": 539265
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T102520D2022-04-18T121301/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-travel-plan-service.csv",
+        "bytes": 531932
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-user-service.csv",
+        "bytes": 529080
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-order-service.csv",
+        "bytes": 537199
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-notification-service.csv",
+        "bytes": 538330
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-price-service.csv",
+        "bytes": 535381
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-food-map-service.csv",
+        "bytes": 535286
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-travel-service.csv",
+        "bytes": 536653
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-basic-service.csv",
+        "bytes": 534487
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-payment-service.csv",
+        "bytes": 533380
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-order-other-service.csv",
+        "bytes": 531281
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-inside-payment-service.csv",
+        "bytes": 529105
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-contacts-service.csv",
+        "bytes": 536914
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-seat-service.csv",
+        "bytes": 531775
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-train-service.csv",
+        "bytes": 535448
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-ticketinfo-service.csv",
+        "bytes": 532873
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-auth-service.csv",
+        "bytes": 538401
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-station-service.csv",
+        "bytes": 541556
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-security-service.csv",
+        "bytes": 536548
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-preserve-service.csv",
+        "bytes": 532142
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-food-service.csv",
+        "bytes": 531149
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-config-service.csv",
+        "bytes": 541760
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-assurance-service.csv",
+        "bytes": 536514
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-route-plan-service.csv",
+        "bytes": 531746
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-verification-code-service.csv",
+        "bytes": 534941
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-cancel-service.csv",
+        "bytes": 538238
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-travel2-service.csv",
+        "bytes": 540748
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/ts-route-service.csv",
+        "bytes": 538733
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T203805D2022-04-18T222547/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-travel-plan-service.csv",
+        "bytes": 531707
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-user-service.csv",
+        "bytes": 528582
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-order-service.csv",
+        "bytes": 537079
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-notification-service.csv",
+        "bytes": 538108
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-price-service.csv",
+        "bytes": 535355
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-food-map-service.csv",
+        "bytes": 537972
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-travel-service.csv",
+        "bytes": 537249
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-basic-service.csv",
+        "bytes": 534026
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-payment-service.csv",
+        "bytes": 528723
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-order-other-service.csv",
+        "bytes": 530278
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-inside-payment-service.csv",
+        "bytes": 528564
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-contacts-service.csv",
+        "bytes": 536861
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-seat-service.csv",
+        "bytes": 531679
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-train-service.csv",
+        "bytes": 535259
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-ticketinfo-service.csv",
+        "bytes": 534590
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-auth-service.csv",
+        "bytes": 538074
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-station-service.csv",
+        "bytes": 535909
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-security-service.csv",
+        "bytes": 541505
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-preserve-service.csv",
+        "bytes": 534471
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-food-service.csv",
+        "bytes": 526972
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-config-service.csv",
+        "bytes": 540343
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-assurance-service.csv",
+        "bytes": 536248
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-route-plan-service.csv",
+        "bytes": 531722
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-verification-code-service.csv",
+        "bytes": 532957
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-cancel-service.csv",
+        "bytes": 538174
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-travel2-service.csv",
+        "bytes": 541622
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/ts-route-service.csv",
+        "bytes": 539950
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T184759D2022-04-18T203539/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-travel-plan-service.csv",
+        "bytes": 538858
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-user-service.csv",
+        "bytes": 528588
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-order-service.csv",
+        "bytes": 536482
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-notification-service.csv",
+        "bytes": 538299
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-price-service.csv",
+        "bytes": 535359
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-food-map-service.csv",
+        "bytes": 534039
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-travel-service.csv",
+        "bytes": 537477
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-basic-service.csv",
+        "bytes": 536828
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-payment-service.csv",
+        "bytes": 528984
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-order-other-service.csv",
+        "bytes": 528489
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-inside-payment-service.csv",
+        "bytes": 528859
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-contacts-service.csv",
+        "bytes": 535823
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-seat-service.csv",
+        "bytes": 531839
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-train-service.csv",
+        "bytes": 535119
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-ticketinfo-service.csv",
+        "bytes": 537293
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-auth-service.csv",
+        "bytes": 538212
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-station-service.csv",
+        "bytes": 537608
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-security-service.csv",
+        "bytes": 537122
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-preserve-service.csv",
+        "bytes": 533708
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-food-service.csv",
+        "bytes": 530478
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-config-service.csv",
+        "bytes": 535285
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-assurance-service.csv",
+        "bytes": 536695
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-route-plan-service.csv",
+        "bytes": 531813
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-verification-code-service.csv",
+        "bytes": 532838
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-cancel-service.csv",
+        "bytes": 538189
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-travel2-service.csv",
+        "bytes": 541781
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/ts-route-service.csv",
+        "bytes": 539596
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T165807D2022-04-18T184548/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-travel-plan-service.csv",
+        "bytes": 531758
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-user-service.csv",
+        "bytes": 528601
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-order-service.csv",
+        "bytes": 539821
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-notification-service.csv",
+        "bytes": 538147
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-price-service.csv",
+        "bytes": 535172
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-food-map-service.csv",
+        "bytes": 535279
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-travel-service.csv",
+        "bytes": 538896
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-basic-service.csv",
+        "bytes": 534458
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-payment-service.csv",
+        "bytes": 535060
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-order-other-service.csv",
+        "bytes": 528235
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-inside-payment-service.csv",
+        "bytes": 528686
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-contacts-service.csv",
+        "bytes": 540570
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-seat-service.csv",
+        "bytes": 534417
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-train-service.csv",
+        "bytes": 534985
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-ticketinfo-service.csv",
+        "bytes": 531596
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-auth-service.csv",
+        "bytes": 534653
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-station-service.csv",
+        "bytes": 532834
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-security-service.csv",
+        "bytes": 536722
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-preserve-service.csv",
+        "bytes": 537652
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-food-service.csv",
+        "bytes": 529601
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-config-service.csv",
+        "bytes": 530098
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-assurance-service.csv",
+        "bytes": 536245
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-route-plan-service.csv",
+        "bytes": 531749
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-verification-code-service.csv",
+        "bytes": 536212
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-cancel-service.csv",
+        "bytes": 538164
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-travel2-service.csv",
+        "bytes": 535105
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/ts-route-service.csv",
+        "bytes": 535093
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T222801D2022-04-19T001541/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-travel-plan-service.csv",
+        "bytes": 538235
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-user-service.csv",
+        "bytes": 528865
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-order-service.csv",
+        "bytes": 539563
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-notification-service.csv",
+        "bytes": 538404
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-price-service.csv",
+        "bytes": 535237
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-food-map-service.csv",
+        "bytes": 528774
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-travel-service.csv",
+        "bytes": 536707
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-basic-service.csv",
+        "bytes": 531623
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-payment-service.csv",
+        "bytes": 528729
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-order-other-service.csv",
+        "bytes": 524184
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-inside-payment-service.csv",
+        "bytes": 529012
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-contacts-service.csv",
+        "bytes": 533442
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-seat-service.csv",
+        "bytes": 531851
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-train-service.csv",
+        "bytes": 537812
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-ticketinfo-service.csv",
+        "bytes": 533843
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-auth-service.csv",
+        "bytes": 534850
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-station-service.csv",
+        "bytes": 533617
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-security-service.csv",
+        "bytes": 535303
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-preserve-service.csv",
+        "bytes": 532999
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-food-service.csv",
+        "bytes": 535797
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-config-service.csv",
+        "bytes": 535301
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-assurance-service.csv",
+        "bytes": 536691
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-route-plan-service.csv",
+        "bytes": 532107
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-verification-code-service.csv",
+        "bytes": 532979
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-cancel-service.csv",
+        "bytes": 539912
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-travel2-service.csv",
+        "bytes": 541941
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/ts-route-service.csv",
+        "bytes": 534367
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T150729D2022-04-18T165511/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-travel-plan-service.csv",
+        "bytes": 533712
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-user-service.csv",
+        "bytes": 540347
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-order-service.csv",
+        "bytes": 538192
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-notification-service.csv",
+        "bytes": 531821
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-price-service.csv",
+        "bytes": 535426
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-food-map-service.csv",
+        "bytes": 535500
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-travel-service.csv",
+        "bytes": 541403
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-basic-service.csv",
+        "bytes": 535228
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-payment-service.csv",
+        "bytes": 529049
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-order-other-service.csv",
+        "bytes": 530194
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-inside-payment-service.csv",
+        "bytes": 535233
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-contacts-service.csv",
+        "bytes": 539850
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-seat-service.csv",
+        "bytes": 531816
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-train-service.csv",
+        "bytes": 528986
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-ticketinfo-service.csv",
+        "bytes": 535571
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-auth-service.csv",
+        "bytes": 537161
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-station-service.csv",
+        "bytes": 537247
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-security-service.csv",
+        "bytes": 535506
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-preserve-service.csv",
+        "bytes": 533805
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-food-service.csv",
+        "bytes": 532752
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-config-service.csv",
+        "bytes": 535430
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-assurance-service.csv",
+        "bytes": 536373
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-route-plan-service.csv",
+        "bytes": 533712
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-verification-code-service.csv",
+        "bytes": 533655
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-cancel-service.csv",
+        "bytes": 533613
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-travel2-service.csv",
+        "bytes": 541892
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/ts-route-service.csv",
+        "bytes": 537918
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-17T212101D2022-04-17T230842/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-travel-plan-service.csv",
+        "bytes": 531837
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-user-service.csv",
+        "bytes": 528719
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-order-service.csv",
+        "bytes": 539843
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-notification-service.csv",
+        "bytes": 538280
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-price-service.csv",
+        "bytes": 535271
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-food-map-service.csv",
+        "bytes": 535264
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-travel-service.csv",
+        "bytes": 538441
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-basic-service.csv",
+        "bytes": 534135
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-payment-service.csv",
+        "bytes": 535257
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-order-other-service.csv",
+        "bytes": 530358
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-inside-payment-service.csv",
+        "bytes": 528581
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-contacts-service.csv",
+        "bytes": 536975
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-seat-service.csv",
+        "bytes": 531783
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-train-service.csv",
+        "bytes": 535174
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-ticketinfo-service.csv",
+        "bytes": 536063
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-auth-service.csv",
+        "bytes": 540855
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-station-service.csv",
+        "bytes": 536889
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-security-service.csv",
+        "bytes": 538480
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-preserve-service.csv",
+        "bytes": 533504
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-food-service.csv",
+        "bytes": 531550
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-config-service.csv",
+        "bytes": 528819
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-assurance-service.csv",
+        "bytes": 536423
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-route-plan-service.csv",
+        "bytes": 531758
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-verification-code-service.csv",
+        "bytes": 533414
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-cancel-service.csv",
+        "bytes": 538185
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-travel2-service.csv",
+        "bytes": 535506
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/ts-route-service.csv",
+        "bytes": 539848
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-19T001753D2022-04-19T020534/metrics/._ts-route-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-travel-plan-service.csv",
+        "bytes": 538354
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-travel-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-user-service.csv",
+        "bytes": 528713
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-user-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-order-service.csv",
+        "bytes": 537597
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-order-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-notification-service.csv",
+        "bytes": 538280
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-notification-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-price-service.csv",
+        "bytes": 538859
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-price-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-food-map-service.csv",
+        "bytes": 529019
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-food-map-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-travel-service.csv",
+        "bytes": 536992
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-travel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-basic-service.csv",
+        "bytes": 536012
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-basic-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-payment-service.csv",
+        "bytes": 529063
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-order-other-service.csv",
+        "bytes": 525629
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-order-other-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-inside-payment-service.csv",
+        "bytes": 530014
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-inside-payment-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-contacts-service.csv",
+        "bytes": 536681
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-contacts-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-seat-service.csv",
+        "bytes": 531854
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-seat-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-train-service.csv",
+        "bytes": 535120
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-train-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-ticketinfo-service.csv",
+        "bytes": 532918
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-ticketinfo-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-auth-service.csv",
+        "bytes": 538597
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-auth-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-station-service.csv",
+        "bytes": 537266
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-station-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-security-service.csv",
+        "bytes": 536646
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-security-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-preserve-service.csv",
+        "bytes": 534520
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-preserve-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-food-service.csv",
+        "bytes": 530412
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-food-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-config-service.csv",
+        "bytes": 535317
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-config-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-assurance-service.csv",
+        "bytes": 544880
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-assurance-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-route-plan-service.csv",
+        "bytes": 534340
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-route-plan-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-verification-code-service.csv",
+        "bytes": 534340
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-verification-code-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-cancel-service.csv",
+        "bytes": 538264
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-cancel-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-travel2-service.csv",
+        "bytes": 541759
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-travel2-service.csv",
+        "bytes": 212
+      },
+      {
+        "name": "TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/ts-route-service.csv",
+        "bytes": 537642
+      },
+      {
+        "name": "__MACOSX/TT Dataset/data/TT.2022-04-18T121515D2022-04-18T140256/metrics/._ts-route-service.csv",
+        "bytes": 212
+      }
+    ],
+    "text_examples": [
+      {
+        "path": "TT Dataset/data/TT.fault-2022-04-19T001753D2022-04-19T020534.json",
+        "head": "{\n  \"start\": 1650269873.164369,\n  \"faults\": [\n    {\n      \"name\": \"dockercomposemanifests_ts-auth-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650269875.883025,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-auth-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650270590.263875,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-auth-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650271314.547678,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-route-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650272029.484325,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-route-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650272743.955296,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-route-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650273468.331719,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-ticketinfo-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650274183.197065,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-ticketinfo-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650274897.499906,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-ticketinfo-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650275621.789632,\n      \"duration\": 600\n    }\n  ],\n  \"end\": 1650276334.046788\n}"
+      },
+      {
+        "path": "__MACOSX/TT Dataset/data/._TT.fault-2022-04-19T001753D2022-04-19T020534.json",
+        "head": "\u0000\u0005\u0016\u0007\u0000\u0002\u0000\u0000Mac OS X        \u0000\u0002\u0000\u0000\u0000\t\u0000\u0000\u00002\u0000\u0000\u0000�\u0000\u0000\u0000\u0002\u0000\u0000\u0000�\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ATTR\u0000\u0000\u0000\u0000\u0000\u0000\u0000�\u0000\u0000\u0000�\u0000\u0000\u0000<\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000<\u0000\u0000\u0015com.apple.quarantine\u0000q/0081;63e11a8f;Chrome;ECA8DA17-7447-4000-82CB-DAA436524D0B\u0000"
+      },
+      {
+        "path": "TT Dataset/data/TT.fault-2022-04-18T184759D2022-04-18T203539.json",
+        "head": "{\n  \"start\": 1650250079.575701,\n  \"faults\": [\n    {\n      \"name\": \"dockercomposemanifests_ts-food-map-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650250082.29745,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-food-map-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650250796.624081,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-food-map-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650251520.927737,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-config-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650252235.776447,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-config-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650252950.02762,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-config-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650253674.309396,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-security-service_1\",\n      \"fault\": \"cpu_load\",\n      \"start\": 1650254389.218774,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-security-service_1\",\n      \"fault\": \"network_delay\",\n      \"start\": 1650255103.447273,\n      \"duration\": 600\n    },\n    {\n      \"name\": \"dockercomposemanifests_ts-security-service_1\",\n      \"fault\": \"network_loss\",\n      \"start\": 1650255827.781035,\n      \"duration\": 600\n    }\n  ],\n  \"end\": 1650256539.950689\n}"
+      }
+    ]
+  }
+]

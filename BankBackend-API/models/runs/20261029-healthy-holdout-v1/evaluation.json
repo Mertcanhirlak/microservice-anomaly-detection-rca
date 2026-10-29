@@ -1,0 +1,3124 @@
+{
+  "target": "System alarm against injection overlap, not observed-impact ground truth or root-cause accuracy",
+  "delay_semantics": "Event-time window end minus injection onset, includes warm-up unavailability; no ingestion or online runtime delay",
+  "sessions": [
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:250e8106-b58a-40d7-b3d8-cb1e72227da2",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793264904682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793264914682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793264924682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793264934682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793264944682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793264954682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793264964682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793264974682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793264984682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793264994682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265004682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265014682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265024682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265034682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265044682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265054682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265064682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265074682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:9a8457c8-1e2d-401e-8caa-574fd905b32d",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793266200106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793266210106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793266220106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793266230106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793266240106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793266250106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793266260106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793266270106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793266280106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793266290106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793266300106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793266310106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793266320106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793266330106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793266340106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793266350106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793266360106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793266370106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:de5d6ab9-e5c0-43aa-bc50-b86d7872c638",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265875402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265885402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265895402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265905402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265915402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265925402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265935402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265945402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265955402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265965402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265975402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265985402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265995402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793266005402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793266015402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793266025402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793266035402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793266045402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:ed85876b-b323-405b-89e8-95746d44e6c5",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265547560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265557560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265567560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265577560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265587560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265597560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265607560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265617560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265627560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265637560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265647560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265657560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265667560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265677560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265687560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265697560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265707560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265717560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:fc4e5e26-c852-412c-a582-899008efdd66",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793264589530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793264599530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793264609530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793264619530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793264629530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793264639530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793264649530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793264659530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793264669530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793264679530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793264689530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793264699530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793264709530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793264719530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793264729530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793264739530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793264749530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793264759530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "isolation_forest",
+      "session_id": "bank:fec2df63-4f23-40b6-ae2c-45d8b1054ccf",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265228494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265238494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265248494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265258494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265268494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265278494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265288494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265298494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265308494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265318494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265328494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265338494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265348494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265358494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265368494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265378494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265388494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265398494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:250e8106-b58a-40d7-b3d8-cb1e72227da2",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793264904682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793264914682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793264924682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793264934682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793264944682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793264954682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793264964682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793264974682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793264984682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793264994682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265004682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265014682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265024682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265034682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265044682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265054682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265064682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265074682383700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:9a8457c8-1e2d-401e-8caa-574fd905b32d",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 4,
+        "true_negative": 14,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.2222222222222222,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793266200106904200,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793266210106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793266220106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793266230106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793266240106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793266250106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793266260106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793266270106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793266280106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793266290106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793266300106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793266310106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793266320106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793266330106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793266340106904200,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793266350106904200,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793266360106904200,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793266370106904200,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 4,
+          "true_negative": 14,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.2222222222222222,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:de5d6ab9-e5c0-43aa-bc50-b86d7872c638",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265875402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265885402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265895402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265905402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265915402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265925402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265935402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265945402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265955402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265965402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265975402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265985402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265995402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793266005402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793266015402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793266025402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793266035402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793266045402765700,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:ed85876b-b323-405b-89e8-95746d44e6c5",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265547560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265557560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265567560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265577560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265587560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265597560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265607560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265617560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265627560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265637560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265647560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265657560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265667560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265677560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265687560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265697560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265707560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265717560503100,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:fc4e5e26-c852-412c-a582-899008efdd66",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 12,
+        "true_negative": 6,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.6666666666666666,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793264589530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793264599530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793264609530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793264619530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793264629530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793264639530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793264649530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793264659530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793264669530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793264679530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793264689530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793264699530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793264709530883300,
+          "phase": "healthy_control",
+          "alarm": true,
+          "scored_services": 5,
+          "alarmed_services": [
+            "bank-risk"
+          ]
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793264719530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793264729530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793264739530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793264749530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793264759530883300,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 12,
+          "true_negative": 6,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.6666666666666666,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    },
+    {
+      "method": "robust_deviation",
+      "session_id": "bank:fec2df63-4f23-40b6-ae2c-45d8b1054ccf",
+      "healthy_control": true,
+      "root_service": null,
+      "fault_type": null,
+      "system": {
+        "total_windows": 18,
+        "decided_windows": 18,
+        "abstained_windows": 0,
+        "positive_windows": 0,
+        "negative_windows": 18,
+        "true_positive": 0,
+        "false_positive": 0,
+        "true_negative": 18,
+        "false_negative": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "excluded_recovery_or_unknown": 0,
+        "false_alarm_fraction_among_decided_negative": 0.0,
+        "positive_alarm_fraction_including_abstentions": null
+      },
+      "system_windows": [
+        {
+          "window_index": 0,
+          "asof_unix_ns": 1793265228494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 1,
+          "asof_unix_ns": 1793265238494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 2,
+          "asof_unix_ns": 1793265248494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 3,
+          "asof_unix_ns": 1793265258494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 4,
+          "asof_unix_ns": 1793265268494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 5,
+          "asof_unix_ns": 1793265278494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 6,
+          "asof_unix_ns": 1793265288494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 7,
+          "asof_unix_ns": 1793265298494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 8,
+          "asof_unix_ns": 1793265308494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 9,
+          "asof_unix_ns": 1793265318494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 10,
+          "asof_unix_ns": 1793265328494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 11,
+          "asof_unix_ns": 1793265338494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 12,
+          "asof_unix_ns": 1793265348494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 13,
+          "asof_unix_ns": 1793265358494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 14,
+          "asof_unix_ns": 1793265368494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 15,
+          "asof_unix_ns": 1793265378494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 16,
+          "asof_unix_ns": 1793265388494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        },
+        {
+          "window_index": 17,
+          "asof_unix_ns": 1793265398494364000,
+          "phase": "healthy_control",
+          "alarm": false,
+          "scored_services": 5,
+          "alarmed_services": []
+        }
+      ],
+      "service_window_coverage": {
+        "scored": 90,
+        "total": 90
+      },
+      "first_alarm_delay_seconds_from_injection": null,
+      "first_score_opportunity_seconds_from_injection": null,
+      "per_service": {
+        "bank-account": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-customer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-gateway": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-risk": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        },
+        "bank-transfer": {
+          "total_windows": 18,
+          "decided_windows": 18,
+          "abstained_windows": 0,
+          "positive_windows": 0,
+          "negative_windows": 18,
+          "true_positive": 0,
+          "false_positive": 0,
+          "true_negative": 18,
+          "false_negative": 0,
+          "abstained_positive": 0,
+          "abstained_negative": 0,
+          "excluded_recovery_or_unknown": 0,
+          "false_alarm_fraction_among_decided_negative": 0.0,
+          "positive_alarm_fraction_including_abstentions": null
+        }
+      }
+    }
+  ],
+  "ranking_evaluated": false,
+  "scientific_sufficiency_claimed": false
+}

@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-10-29T09:34:58.390629+00:00",
+  "bundle_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\models\\runs\\20261029-bank-repeats-v1",
+  "frozen_manifest_sha256": "dfb5912e0dd8b546201542d304b0b58412e0e980417e5f3071eb50c4ccc54d04",
+  "frozen_at_utc": "2026-10-29T08:09:46.907039+00:00",
+  "feature_manifest_sha256": "29c8b19a3c2eb0ca2bd475ac31820d794881b102e2dbed45171e36f110b09fdf",
+  "environment": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "pyarrow": "26.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "narwhals": "2.28.0",
+      "threadpoolctl": "3.7.0",
+      "cloudpickle": "3.1.2"
+    }
+  },
+  "evaluation_feature_path": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\datasets\\features\\20261029-holdout-v1",
+  "evaluation_feature_manifest_sha256": "bff0952dec72c96ad62fcac591ed4c78380698a0ab6ff861c27bfc462837681d",
+  "separate_test_features": true,
+  "admission": {
+    "passed": true,
+    "test_sessions": 6,
+    "test_lifecycle_groups": 3,
+    "fitted_session_overlap": 0,
+    "application_process_overlap": 0,
+    "feature_policy_and_code_identical": true,
+    "application_images_identical": true,
+    "all_test_capture_after_freezing": true
+  },
+  "model_refitted": false,
+  "thresholds_changed": false,
+  "completed_at_utc": "2026-10-29T09:34:58.972077+00:00",
+  "prediction_rows": 1080,
+  "scored_rows": 1080,
+  "abstained_rows": 0,
+  "outputs_sha256": {
+    "evaluation-sources.zip": "13eb2088efc39272fb4704bd0c837749517737577829ee4fed775fc38c5b3e4a",
+    "evaluation.json": "eba6c9bacbaeffaaff185db2c8d5a9dc01338a207f162cae8b34f1ca36c683e8",
+    "predictions.json": "ead078c871b3e2dd4e6a67f7322e64dadfbad14acdb010cb5d53aac2eb108f56"
+  }
+}

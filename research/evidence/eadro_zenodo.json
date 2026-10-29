@@ -1,0 +1,123 @@
+{
+  "access": {
+    "url": "https://zenodo.org/api/records/7615394",
+    "http_status": 200,
+    "bytes": 5419,
+    "sha256": "082fdee2f1a560b97f0a519607b247ca80a1f8f1c693a21e25b4b5ed05098e73",
+    "verified_at_utc": "2026-10-27T09:49:41.883287+00:00"
+  },
+  "data": {
+    "created": "2023-02-07T13:18:09.587482+00:00",
+    "modified": "2023-10-24T15:16:48.465036+00:00",
+    "id": 7615394,
+    "conceptrecid": "7615393",
+    "doi": "10.5281/zenodo.7615394",
+    "conceptdoi": "10.5281/zenodo.7615393",
+    "doi_url": "https://doi.org/10.5281/zenodo.7615394",
+    "metadata": {
+      "title": "Traces, Metrics, and Logs for Anomaly Detection and Root Cause Localization in Microservices",
+      "doi": "10.5281/zenodo.7615394",
+      "publication_date": "2023-02-07",
+      "description": "<p>Here are the data used in our paper published at ICSE 2023:&nbsp;</p><p>\"Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data\".<br><br>Please make sure to cite our paper whenever you use the data in your research:<br><br>@inproceedings{DBLP:conf/icse/LeeYCSL23,\n &nbsp;author &nbsp; &nbsp; &nbsp; = {Cheryl Lee and\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Tianyi Yang and\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Zhuangbin Chen and\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Yuxin Su and\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Michael R. Lyu},\n &nbsp;title &nbsp; &nbsp; &nbsp; &nbsp;= {Eadro: An End-to-End Troubleshooting Framework for Microservices on\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Multi-source Data},\n &nbsp;booktitle &nbsp; &nbsp;= {45th {IEEE/ACM} International Conference on Software Engineering,\n &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;{ICSE} 2023, Melbourne, Australia, May 14-20, 2023},\n &nbsp;pages &nbsp; &nbsp; &nbsp; &nbsp;= {1750--1762},\n &nbsp;publisher &nbsp; &nbsp;= {{IEEE}},\n &nbsp;year &nbsp; &nbsp; &nbsp; &nbsp; = {2023},\n &nbsp;url &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;= {https://doi.org/10.1109/ICSE48619.2023.00150},\n &nbsp;doi &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;= {10.1109/ICSE48619.2023.00150},\n &nbsp;timestamp &nbsp; &nbsp;= {Wed, 19 Jul 2023 10:09:12 +0200},\n &nbsp;biburl &nbsp; &nbsp; &nbsp; = {https://dblp.org/rec/conf/icse/LeeYCSL23.bib},\n &nbsp;bibsource &nbsp; &nbsp;= {dblp computer science bibliography, https://dblp.org}\n}</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Cheryl Lee",
+          "affiliation": "The Chinese University of Hong Kong",
+          "orcid": "0000-0002-0301-3662"
+        }
+      ],
+      "resource_type": {
+        "title": "Dataset",
+        "type": "dataset"
+      },
+      "relations": {
+        "version": [
+          {
+            "index": 0,
+            "is_last": true,
+            "parent": {
+              "pid_type": "recid",
+              "pid_value": "7615393"
+            }
+          }
+        ]
+      }
+    },
+    "title": "Traces, Metrics, and Logs for Anomaly Detection and Root Cause Localization in Microservices",
+    "links": {
+      "self": "https://zenodo.org/api/records/7615394",
+      "self_html": "https://zenodo.org/records/7615394",
+      "preview_html": "https://zenodo.org/records/7615394?preview=1",
+      "doi": "https://doi.org/10.5281/zenodo.7615394",
+      "self_doi": "https://doi.org/10.5281/zenodo.7615394",
+      "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7615394",
+      "reserve_doi": "https://zenodo.org/api/records/7615394/draft/pids/doi",
+      "parent": "https://zenodo.org/api/records/7615393",
+      "parent_html": "https://zenodo.org/records/7615393",
+      "parent_doi": "https://doi.org/10.5281/zenodo.7615393",
+      "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7615393",
+      "self_iiif_manifest": "https://zenodo.org/api/iiif/record:7615394/manifest",
+      "self_iiif_sequence": "https://zenodo.org/api/iiif/record:7615394/sequence/default",
+      "files": "https://zenodo.org/api/records/7615394/files",
+      "media_files": "https://zenodo.org/api/records/7615394/media-files",
+      "latest": "https://zenodo.org/api/records/7615394/versions/latest",
+      "latest_html": "https://zenodo.org/records/7615394/latest",
+      "versions": "https://zenodo.org/api/records/7615394/versions",
+      "draft": "https://zenodo.org/api/records/7615394/draft",
+      "access_links": "https://zenodo.org/api/records/7615394/access/links",
+      "access_grants": "https://zenodo.org/api/records/7615394/access/grants",
+      "access_users": "https://zenodo.org/api/records/7615394/access/users",
+      "access_request": "https://zenodo.org/api/records/7615394/access/request",
+      "access": "https://zenodo.org/api/records/7615394/access",
+      "communities": "https://zenodo.org/api/records/7615394/communities",
+      "communities-suggestions": "https://zenodo.org/api/records/7615394/communities-suggestions",
+      "request_deletion": "https://zenodo.org/api/records/7615394/request-deletion",
+      "file_modification": "https://zenodo.org/api/records/7615394/file-modification",
+      "quota_increase": "https://zenodo.org/api/records/7615394/quota-increase",
+      "requests": "https://zenodo.org/api/records/7615394/requests"
+    },
+    "updated": "2023-10-24T15:16:48.465036+00:00",
+    "recid": "7615394",
+    "revision": 9,
+    "files": [
+      {
+        "id": "fa29a618-3897-4d2f-bc75-699afa54dda6",
+        "key": "SN Dataset.zip",
+        "size": 78753809,
+        "checksum": "md5:4c523faf64770b1e9a709cdd610e07c4",
+        "links": {
+          "self": "https://zenodo.org/api/records/7615394/files/SN%20Dataset.zip/content"
+        }
+      },
+      {
+        "id": "59776265-a37f-4415-8c9a-77b286177b75",
+        "key": "TT Dataset.zip",
+        "size": 48923113,
+        "checksum": "md5:2d77861e4a025781e598d51866fd6f4e",
+        "links": {
+          "self": "https://zenodo.org/api/records/7615394/files/TT%20Dataset.zip/content"
+        }
+      }
+    ],
+    "swh": {},
+    "owners": [
+      {
+        "id": "262066"
+      }
+    ],
+    "status": "published",
+    "stats": {
+      "downloads": 2696,
+      "unique_downloads": 1932,
+      "views": 5332,
+      "unique_views": 4527,
+      "version_downloads": 2687,
+      "version_unique_downloads": 1928,
+      "version_unique_views": 4510,
+      "version_views": 5303
+    },
+    "state": "done",
+    "submitted": true
+  }
+}
