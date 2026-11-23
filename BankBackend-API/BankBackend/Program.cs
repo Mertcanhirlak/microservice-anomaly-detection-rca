@@ -24,9 +24,12 @@ if (separatedServices)
     Bank.Infrastructure.ServiceCalls.AddServiceCalls(builder);
     builder.Services.AddScoped<BankBackend.Data.BankDbContext>(services => new BankBackend.Data.AccountDbContext(
         services.GetRequiredService<DbContextOptions<BankBackend.Data.BankDbContext>>()));
-    builder.Services.AddScoped<Bank.Infrastructure.AccountAccessFilter>();
     builder.Services.AddHostedService<RiskOutboxPublisher>();
 }
+builder.Services.AddScoped(services => new Bank.Infrastructure.AccountActorLookup(
+    services.GetRequiredService<BankBackend.Data.BankDbContext>(),
+    separatedServices ? services.GetRequiredService<Bank.Infrastructure.ServiceDirectory>() : null));
+builder.Services.AddScoped<Bank.Infrastructure.AccountAccessFilter>();
 
 // SERILOG CONFIGURATION
 builder.Host.UseSerilog((context, configuration) =>
@@ -45,6 +48,7 @@ builder.Host.UseSerilog((context, configuration) =>
 // Add Services (Dependency Injection)
 builder.Services.AddScoped<ITokenService, TokenService>(); // Token service added
 builder.Services.AddScoped<TransferService>();
+builder.Services.AddScoped<AtmService>();
 builder.Services.AddScoped<ITransferService>(services => services.GetRequiredService<TransferService>());
 builder.Services.AddSingleton<IConnectionMultiplexer>(services =>
 {
@@ -106,10 +110,7 @@ builder.Services.AddCors(options =>
 });
 
 // 3. Controller and JSON Settings (Handle Circular References)
-builder.Services.AddControllers(options =>
-    {
-        if (separatedServices) options.Filters.AddService<Bank.Infrastructure.AccountAccessFilter>();
-    })
+builder.Services.AddControllers(options => options.Filters.AddService<Bank.Infrastructure.AccountAccessFilter>())
     .ConfigureApplicationPartManager(manager => manager.FeatureProviders.Add(new Bank.Infrastructure.BankControllerBoundary(separatedServices)))
     .AddJsonOptions(options =>
     {
@@ -155,6 +156,11 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+if (!separatedServices)
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await OperationReceipts.EnsureTableAsync(scope.ServiceProvider.GetRequiredService<BankBackend.Data.BankDbContext>());
+}
 Bank.Infrastructure.ServiceTelemetry.UseBankTelemetry(app);
 
 // --- HTTP Pipeline ---

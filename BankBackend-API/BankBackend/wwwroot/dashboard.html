@@ -176,7 +176,7 @@
         <div class="row" id="accountsList">
             <div class="col-12 text-center">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Yükleniyor...</span>
+                    <span class="visually-hidden" data-lang="dash.loadingAccounts">Hesaplar yükleniyor...</span>
                 </div>
             </div>
         </div>
@@ -222,7 +222,7 @@
         <div class="row mt-5">
             <!-- Transactions Table (Sol Taraf) -->
             <div class="col-md-8">
-                <h5 class="mb-3 text-muted">Son İşlemler</h5>
+                <h5 class="mb-3 text-muted" data-lang="trans.recent">Son İşlemler</h5>
                 <div class="card h-100">
                     <div class="card-body">
                         <table class="table table-hover">
@@ -236,7 +236,7 @@
                             </thead>
                             <tbody id="transactionsList">
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted">İşlem geçmişi yükleniyor...</td>
+                                    <td colspan="4" class="text-center text-muted" data-lang="trans.loading">İşlem geçmişi yükleniyor...</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -249,10 +249,11 @@
                 <h5 class="mb-3 text-muted" data-lang="chart.title">Finansal Özet</h5>
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column align-items-center justify-content-center">
-                        <div class="chart-container">
+                        <div class="chart-container" id="financeChartContainer" hidden>
                             <canvas id="financeChart"></canvas>
                         </div>
-                        <div class="mt-3 text-center small text-muted" data-lang="chart.subtitle">
+                        <p id="financeChartStatus" class="text-center small text-muted mb-0" role="status">Finansal özet hazırlanıyor...</p>
+                        <div id="financeChartCaption" class="mt-3 text-center small text-muted" data-lang="chart.subtitle" hidden>
                             Son işlemlere göre dağılım
                         </div>
                     </div>
@@ -278,23 +279,24 @@
                         <div class="mb-3">
                             <label class="form-label" data-lang="transfer.receiver">Alıcı Hesap ID</label>
                             <input type="number" class="form-control" id="aliciHesapId"
-                                data-lang="transfer.receiverPlaceholder" placeholder="Örn: 102" required>
+                                data-lang="transfer.receiverPlaceholder" placeholder="Örn: 102" min="1" step="1" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label" data-lang="transfer.amount">Tutar (TL)</label>
-                            <input type="number" class="form-control" id="miktar" min="1" step="0.01" required>
+                            <input type="number" class="form-control" id="miktar" min="0.01" max="999999.99" step="0.01" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label" data-lang="transfer.description">Açıklama</label>
                             <input type="text" class="form-control" id="aciklama" data-lang="transfer.descPlaceholder"
-                                placeholder="Kira ödemesi vb.">
+                                placeholder="Kira ödemesi vb." maxlength="100">
                         </div>
                     </form>
+                    <p id="transferPendingNotice" class="small text-muted mb-0" data-lang="transfer.pending" hidden>Bekleyen transferi aynı bilgilerle yeniden göndererek sonucunu kontrol edin.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
                         data-lang="transfer.cancel">İptal</button>
-                    <button type="button" class="btn btn-transfer" onclick="makeTransfer()"
+                    <button type="button" class="btn btn-transfer" id="transferSubmit" onclick="makeTransfer()"
                         data-lang="transfer.submit">Transfer Yap</button>
                 </div>
             </div>
@@ -325,9 +327,10 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" data-lang="atm.amount">Tutar</label>
-                        <input type="number" class="form-control" id="atmMiktar" placeholder="0.00">
+                        <input type="number" class="form-control" id="atmMiktar" placeholder="0.00" min="0.01" step="0.01">
                     </div>
-                    <button type="button" class="btn btn-warning w-100" onclick="submitAtmTransaction()"
+                    <p class="small text-muted" id="atmPendingNotice" data-lang="atm.pending" hidden>Bekleyen işlemin sonucunu öğrenmek için aynı tutar ve işlem türüyle yeniden gönderin.</p>
+                    <button type="button" class="btn btn-warning w-100" id="atmSubmit" onclick="submitAtmTransaction()"
                         data-lang="atm.confirm">İşlemi Onayla</button>
                 </div>
             </div>
@@ -362,67 +365,90 @@
             window.location.href = 'index.html';
         }
 
-        // Apply translations initially and update dynamic content
-        function updateDynamicContent() {
-            document.getElementById('userName').textContent = `${ad} ${soyad}`;
-            document.getElementById('userRole').textContent = rol;
-            // Re-fetch data to re-render dynamic content with new language
-            fetchAccounts();
-            fetchTransactions();
-        }
-
-        // Listen to language changes to re-apply dynamic content if needed
-        // (Though applyTranslations handles static data-lang, we handle dynamic strings here)
-        window.addEventListener('lang-change', updateDynamicContent);
-
-        updateDynamicContent();
-
-        let myAccounts = [];
+        let dashboardRequest;
+        let dashboardSnapshot = null;
         let myChart = null;
 
-        window.onload = function () {
-            fetchAccounts();
-            fetchTransactions();
-        };
+        document.getElementById('userName').textContent = `${ad} ${soyad}`;
+        document.getElementById('userRole').textContent = rol;
+        window.addEventListener('lang-change', renderDashboard);
+        refreshDashboard();
 
-        // --- HESAPLAR ---
-        async function fetchAccounts() {
-            try {
-                const response = await fetch(`/api/Hesaplars/Musteri/${musteriId}`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                });
-                if (!response.ok) {
-                    if (response.status === 404) myAccounts = [];
-                    else if (response.status === 401) {
-                        console.warn("Unauthorized access to accounts.");
-                        // 401 alırsak hemen atmayalım, belki token süresi dolmuştur ama kullanıcı işlem yapana kadar bekleyebiliriz veya refresh token mekanizması eklenebilir.
-                        return;
-                    }
-                    else throw new Error("Veri çekilemedi: " + response.statusText);
-                } else {
-                    myAccounts = await response.json();
-                }
-                renderAccounts();
-                updateTransferDropdown();
-            } catch (error) {
-                console.error(error);
-                document.getElementById('accountsList').innerHTML = '<div class="alert alert-danger">Hesap bilgileri yüklenemedi.</div>';
+        async function fetchDashboardRows(path, signal, emptyOnNotFound = false) {
+            const response = await fetch(path, { headers: { Authorization: `Bearer ${token}` }, signal });
+            if (emptyOnNotFound && response.status === 404) return [];
+            if (!response.ok) {
+                const error = new Error(`HTTP ${response.status}`);
+                error.status = response.status;
+                throw error;
             }
+            const rows = await response.json();
+            if (!Array.isArray(rows) || rows.some(row => !row || typeof row !== 'object' || Array.isArray(row))) {
+                throw new Error('Invalid dashboard response');
+            }
+            return rows;
         }
 
-        function renderAccounts() {
+        async function refreshDashboard() {
+            dashboardRequest?.abort();
+            const request = new AbortController();
+            dashboardRequest = request;
+            dashboardSnapshot = null;
+            renderDashboard();
+
+            const [accounts, history] = await Promise.allSettled([
+                fetchDashboardRows(`/api/Hesaplars/Musteri/${musteriId}`, request.signal, true),
+                fetchDashboardRows(`/api/IslemHareketleri/Musteri/${musteriId}`, request.signal)
+            ]);
+            if (request.signal.aborted) return;
+
+            const expired = accounts.reason?.status === 401 || history.reason?.status === 401;
+            dashboardSnapshot = {
+                accounts: expired ? null : (accounts.value ?? null),
+                history: expired ? null : (history.value ?? null),
+                expired
+            };
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const loading = dashboardSnapshot === null;
+            const { accounts, history, expired } = dashboardSnapshot ?? {};
+            if (accounts) {
+                renderAccounts(accounts);
+            } else {
+                const message = document.createElement('div');
+                message.className = loading ? 'col-12 text-center text-muted' : 'col-12 alert alert-danger';
+                message.setAttribute('role', 'status');
+                message.textContent = t(loading ? 'dash.loadingAccounts' : expired ? 'session.expired' : 'dash.accountsLoading');
+                document.getElementById('accountsList').replaceChildren(message);
+            }
+
+            if (accounts && history) {
+                const accountIds = new Set(accounts.map(account => String(account.HesapId ?? account.hesapId)));
+                const transactions = history.map(row => describeTransaction(row, accountIds));
+                renderTransactions(transactions);
+                renderChart(transactions);
+                return;
+            }
+
+            const historyMessage = loading ? 'trans.loading' : expired ? 'session.expired' :
+                accounts ? 'trans.loadError' : 'trans.accountsUnavailable';
+            showHistoryMessage(historyMessage, !loading);
+            showChartMessage(loading ? 'chart.loading' : 'chart.unavailable', !loading);
+        }
+
+        function renderAccounts(accounts) {
             const container = document.getElementById('accountsList');
             container.innerHTML = '';
-            if (!myAccounts || myAccounts.length === 0) {
+            if (accounts.length === 0) {
                 container.innerHTML = `<div class="col-12"><div class="alert alert-info">${t('dash.noAccounts')}</div></div>`;
                 return;
             }
-            myAccounts.forEach(acc => {
+            accounts.forEach(acc => {
                 // Property casing check for Account object
                 const accNo = acc.HesapNo || acc.hesapNo;
-                const accBalance = acc.Bakiye || acc.bakiye;
+                const accBalance = acc.Bakiye ?? acc.bakiye;
                 const accId = acc.HesapId || acc.hesapId;
 
                 const html = `
@@ -451,191 +477,145 @@
         }
 
         // --- İŞLEM GEÇMİŞİ & GRAFİK ---
-        async function fetchTransactions() {
-            try {
-                const response = await fetch(`/api/IslemHareketleri/Musteri/${musteriId}`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                });
-                if (!response.ok) return;
-                const transactions = await response.json();
-                renderTransactions(transactions);
-                renderChart(transactions);
-            } catch (error) {
-                console.error("Geçmiş hatası:", error);
-            }
+        function describeTransaction(row, accountIds) {
+            const senderId = row.GonderenHesapId ?? row.gonderenHesapId ?? row.GonderenId ?? row.gonderenId ?? null;
+            const receiverId = row.AliciHesapId ?? row.aliciHesapId ?? row.AliciId ?? row.aliciId ?? null;
+            const ownsSender = senderId !== null && accountIds.has(String(senderId));
+            const ownsReceiver = receiverId !== null && accountIds.has(String(receiverId));
+            const ownTransfer = ownsSender && ownsReceiver;
+            const direction = ownTransfer ? 'transfer' : ownsReceiver ? 'income' : ownsSender ? 'expense' : 'transfer';
+            const atmDescription = senderId === null && direction === 'income' ? 'trans.atmDeposit' :
+                receiverId === null && direction === 'expense' ? 'trans.atmWithdraw' : null;
+            const rawAmount = row.Miktar ?? row.miktar;
+            const amount = Number(rawAmount);
+            return {
+                direction,
+                ownTransfer,
+                atmDescription,
+                amount: rawAmount != null && Number.isFinite(amount) ? amount : null,
+                description: row.Aciklama ?? row.aciklama,
+                date: row.IslemTarihi ?? row.islemTarihi ?? row.Tarih ?? row.tarih
+            };
+        }
+
+        function showHistoryMessage(key, isError = false) {
+            const row = document.createElement('tr');
+            const cell = row.insertCell();
+            cell.colSpan = 4;
+            cell.className = isError ? 'text-center text-danger' : 'text-center text-muted';
+            cell.setAttribute('role', isError ? 'alert' : 'status');
+            cell.textContent = t(key);
+            document.getElementById('transactionsList').replaceChildren(row);
         }
 
         function renderTransactions(transactions) {
-            const tbody = document.getElementById('transactionsList');
-            tbody.innerHTML = '';
-            if (!transactions || transactions.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Henüz işlem geçmişiniz yok.</td></tr>';
+            if (transactions.length === 0) {
+                showHistoryMessage('trans.noHistory');
                 return;
             }
 
-            // Helper to get ID safely
-            const getAccId = (a) => a.HesapId || a.hesapId;
-            const myAccountIds = myAccounts.map(getAccId);
+            const locale = getCurrentLang() === 'en' ? 'en-GB' : 'tr-TR';
+            const styles = {
+                income: { sign: '+', color: 'success' },
+                expense: { sign: '-', color: 'danger' },
+                transfer: { sign: '', color: 'primary' }
+            };
 
-            transactions.forEach(trx => {
-                // Trx property casing
-                const trxDate = trx.IslemTarihi || trx.islemTarihi || trx.tarih || trx.Tarih; // Modelde IslemTarihi
-                const trxDesc = trx.Aciklama || trx.aciklama;
-                const trxAmount = trx.Miktar || trx.miktar;
-                const trxSenderId = trx.GonderenHesapId !== undefined ? trx.GonderenHesapId : trx.gonderenHesapId; // Can be null
-                const trxReceiverId = trx.AliciHesapId !== undefined ? trx.AliciHesapId : trx.aliciHesapId; // Can be null
-                // Note: The original code used gonderenId/aliciId but the model has GonderenHesapId/AliciHesapId. 
-                // Let's assume the API returns what matches the model or DTO.
-                // Checking previous code, it used gonderenId/aliciId. Let's support both.
+            const rows = transactions.map(transaction => {
+                const { sign, color } = styles[transaction.direction];
+                const date = transaction.date ? new Date(transaction.date) : null;
+                const row = document.createElement('tr');
+                row.insertCell().textContent = date && Number.isFinite(date.getTime())
+                    ? `${date.toLocaleDateString(locale)} ${date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}`
+                    : '—';
 
-                const gId = trxSenderId !== undefined ? trxSenderId : (trx.gonderenId !== undefined ? trx.gonderenId : null);
-                const aId = trxReceiverId !== undefined ? trxReceiverId : (trx.aliciId !== undefined ? trx.aliciId : null);
+                const description = transaction.atmDescription ? t(transaction.atmDescription)
+                    : localizeTransaction(transaction.description);
+                row.insertCell().textContent = transaction.ownTransfer ? `${description} (${t('trans.toSelf')})` : description;
 
+                const amountCell = row.insertCell();
+                amountCell.className = `text-${color} fw-bold`;
+                amountCell.textContent = transaction.amount === null ? '—' : `${sign}₺${transaction.amount}`;
 
-                let isIncoming = false;
-                let description = trxDesc || t('trans.transfer');
-
-                // Localize 'Sent to' specific string
-                if (description.includes('Sent to')) {
-                    description = description.replace('Sent to', t('trans.sentTo'));
-                }
-
-                let colorClass = '';
-                let sign = '';
-
-                if (myAccountIds.includes(aId)) isIncoming = true;
-
-                // Kendi kendine
-                if (myAccountIds.includes(gId) && myAccountIds.includes(aId)) {
-                    description += ` (${t('trans.toSelf')})`;
-                    colorClass = 'text-primary';
-                    sign = '';
-                }
-                else if (isIncoming) {
-                    colorClass = 'text-success';
-                    sign = '+';
-                    // description += ... (Sender info might not be available directly in simple model)
-                } else {
-                    colorClass = 'text-danger';
-                    sign = '-';
-                    // description += ...
-                }
-
-                if (gId === null) {
-                    colorClass = 'text-success'; sign = '+'; description = t('trans.atmDeposit');
-                }
-                if (aId === null) {
-                    colorClass = 'text-danger'; sign = '-'; description = t('trans.atmWithdraw');
-                }
-
-                // Tarih formatı
-                const dateObj = new Date(trxDate);
-                const dateStr = dateObj.toLocaleDateString('tr-TR') + ' ' + dateObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-
-                const html = `
-                    <tr>
-                        <td>${dateStr}</td>
-                        <td>${description}</td>
-                        <td class="${colorClass} fw-bold">${sign}₺${trxAmount}</td>
-                        <td><span class="badge ${colorClass === 'text-success' ? 'bg-success' : (colorClass === 'text-danger' ? 'bg-danger' : 'bg-primary')}">${colorClass === 'text-success' ? t('trans.income') : (colorClass === 'text-danger' ? t('trans.expense') : t('trans.transfer'))}</span></td>
-                    </tr>
-                `;
-                tbody.insertAdjacentHTML('beforeend', html);
+                const badge = document.createElement('span');
+                badge.className = `badge bg-${color}`;
+                badge.textContent = t(`trans.${transaction.direction}`);
+                row.insertCell().appendChild(badge);
+                return row;
             });
+            document.getElementById('transactionsList').replaceChildren(...rows);
+        }
+
+        function clearChart() {
+            myChart?.destroy();
+            myChart = null;
+        }
+
+        function showChartMessage(key, isError = false) {
+            clearChart();
+            document.getElementById('financeChartContainer').hidden = true;
+            document.getElementById('financeChartCaption').hidden = true;
+            const status = document.getElementById('financeChartStatus');
+            status.className = isError ? 'text-center small text-danger mb-0' : 'text-center small text-muted mb-0';
+            status.textContent = t(key);
+            status.hidden = false;
         }
 
         function renderChart(transactions) {
-            const ctx = document.getElementById('financeChart').getContext('2d');
+            if (typeof Chart !== 'function') {
+                showChartMessage('chart.unavailable', true);
+                return;
+            }
+
             let totalIncome = 0;
             let totalExpense = 0;
-            const getAccId = (a) => a.HesapId || a.hesapId;
-            const myAccountIds = myAccounts.map(getAccId);
-
-            transactions.forEach(trx => {
-                const trxAmount = trx.Miktar || trx.miktar;
-                const trxSenderId = trx.GonderenHesapId !== undefined ? trx.GonderenHesapId : trx.gonderenHesapId;
-                const trxReceiverId = trx.AliciHesapId !== undefined ? trx.AliciHesapId : trx.aliciHesapId;
-
-                const gId = trxSenderId !== undefined ? trxSenderId : (trx.gonderenId !== undefined ? trx.gonderenId : null);
-                const aId = trxReceiverId !== undefined ? trxReceiverId : (trx.aliciId !== undefined ? trx.aliciId : null);
-
-                // Kendi kendine transfer nötr
-                if (myAccountIds.includes(gId) && myAccountIds.includes(aId)) return;
-
-                // ATM Giriş veya Başka hesaptan gelme
-                if (gId === null || myAccountIds.includes(aId)) {
-                    totalIncome += trxAmount;
-                }
-                // ATM Çıkış veya Başka hesaba gitme
-                if (aId === null || myAccountIds.includes(gId)) {
-                    if (myAccountIds.includes(gId) && !myAccountIds.includes(aId)) {
-                        totalExpense += trxAmount;
-                    }
-                }
-            });
-
-            if (myChart) myChart.destroy();
-
-            // Yüzdelik Hesaplama
-            let grandTotal = totalIncome + totalExpense;
-            let incomePct = 0;
-            let expensePct = 0;
-
-            if (grandTotal > 0) {
-                incomePct = Math.round((totalIncome / grandTotal) * 100);
-                expensePct = Math.round((totalExpense / grandTotal) * 100);
+            for (const { direction, amount } of transactions) {
+                if (amount === null) continue;
+                if (direction === 'income') totalIncome += amount;
+                if (direction === 'expense') totalExpense += amount;
             }
 
-            // Veri Yoksa
-            let chartData = [totalIncome, totalExpense];
-            let bgColors = ['#2ecc71', '#e74c3c'];
-            let labels = [`${t('chart.income')} (%${incomePct})`, `${t('chart.expense')} (%${expensePct})`];
+            const total = totalIncome + totalExpense;
+            const chartData = total ? [totalIncome, totalExpense] : [1];
+            const colors = total ? ['#2ecc71', '#e74c3c'] : ['#ecf0f1'];
+            const labels = total ? [
+                `${t('chart.income')} (%${Math.round(totalIncome / total * 100)})`,
+                `${t('chart.expense')} (%${Math.round(totalExpense / total * 100)})`
+            ] : [t('chart.noData')];
 
-            if (grandTotal === 0) {
-                chartData = [1]; // Boş gri halka
-                bgColors = ['#ecf0f1'];
-                labels = [t('chart.noData'), ''];
-            }
-
-            myChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        data: chartData,
-                        backgroundColor: bgColors,
-                        borderWidth: 0,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: {
-                                    weight: 'bold'
-                                }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    let label = context.label || '';
-                                    let value = context.raw || 0;
-                                    // Eğer veri yoksa tooltip gösterme
-                                    if (grandTotal === 0) return ' Henüz işlem yok';
-                                    return ` Tutar: ₺${value}`;
+            clearChart();
+            document.getElementById('financeChartStatus').hidden = true;
+            document.getElementById('financeChartContainer').hidden = false;
+            document.getElementById('financeChartCaption').hidden = false;
+            try {
+                myChart = new Chart(document.getElementById('financeChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels,
+                        datasets: [{
+                            data: chartData,
+                            backgroundColor: colors,
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { weight: 'bold' } } },
+                            tooltip: {
+                                callbacks: {
+                                    label: context => total ? ` ${t('trans.amount')}: ₺${context.raw}` : t('chart.noTransactions')
                                 }
                             }
                         }
                     }
-                }
-            });
+                });
+            } catch (error) {
+                console.error('Dashboard chart failed:', error);
+                showChartMessage('chart.unavailable', true);
+            }
         }
 
         // --- YAPAY ZEKA ASİSTANI ---
@@ -714,48 +694,119 @@
                     },
                     body: JSON.stringify({ musteriId: musteriId, hesapNo: randomHesapNo, bakiye: 0 })
                 });
-                if (res.ok) { alert(t('account.created')); fetchAccounts(); }
-                else alert(t('account.error'));
-            } catch (e) { console.error(e); }
+                if (res.ok) {
+                    alert(t('account.created'));
+                    await refreshDashboard();
+                    return;
+                }
+                const error = res.status === 409 ? await res.json().catch(() => null) : null;
+                alert(t(error?.code === 'account_number_conflict' ? 'account.numberConflict' : 'account.createFailed'));
+            } catch (error) {
+                console.error(error);
+                alert(t('account.createFailed'));
+            }
         }
 
+        let atmInFlight = false;
+        const atmStorageKey = accountId => `pendingAtm:${musteriId}:${accountId}`;
+        const readPendingAtm = key => JSON.parse(localStorage.getItem(key));
+
         function openAtmModal(hesapId) {
+            if (atmInFlight) return;
+            let pending;
+            try {
+                pending = readPendingAtm(atmStorageKey(hesapId));
+            } catch (error) {
+                console.error(error);
+                alert(t('atm.storageError'));
+                return;
+            }
             document.getElementById('atmHesapId').value = hesapId;
-            document.getElementById('atmMiktar').value = '';
+            document.getElementById('atmMiktar').value = pending?.amount ?? '';
+            document.getElementById(pending?.type === 'cek' ? 'radioCek' : 'radioYatir').checked = true;
+            document.getElementById('atmPendingNotice').hidden = !pending;
             new bootstrap.Modal(document.getElementById('atmModal')).show();
         }
 
         async function submitAtmTransaction() {
+            if (atmInFlight) return;
             const hesapId = document.getElementById('atmHesapId').value;
-            const miktar = document.getElementById('atmMiktar').value;
-            const islemTuru = document.querySelector('input[name="atmIslemTuru"]:checked').value;
-            if (!miktar || miktar <= 0) { alert(t('atm.invalidAmount')); return; }
-            const url = `${islemTuru === 'yatir' ? '/api/Hesaplars/ParaYatir' : '/api/Hesaplars/ParaCek'}?hesapId=${hesapId}&miktar=${miktar}`;
-
+            const number = Number(document.getElementById('atmMiktar').value);
+            if (!Number.isFinite(number) || number <= 0 || number > 9999999999999.99 || Number(number.toFixed(2)) !== number) {
+                alert(t('atm.invalidAmount'));
+                return;
+            }
+            const amount = number.toFixed(2);
+            const type = document.querySelector('input[name="atmIslemTuru"]:checked').value;
+            const key = atmStorageKey(hesapId);
+            let pending;
             try {
-                const res = await fetch(url, {
+                pending = readPendingAtm(key);
+                if (pending && (pending.amount !== amount || pending.type !== type)) {
+                    alert(t('atm.pending'));
+                    return;
+                }
+                if (!pending) {
+                    pending = { amount, type, id: crypto.randomUUID() };
+                    localStorage.setItem(key, JSON.stringify(pending));
+                }
+            } catch (error) {
+                console.error(error);
+                alert(t('atm.storageError'));
+                return;
+            }
+
+            const submit = document.getElementById('atmSubmit');
+            const notice = document.getElementById('atmPendingNotice');
+            const query = new URLSearchParams({ hesapId, miktar: pending.amount });
+            const action = pending.type === 'yatir' ? 'ParaYatir' : 'ParaCek';
+            atmInFlight = true;
+            submit.disabled = true;
+            try {
+                const res = await fetch(`/api/Hesaplars/${action}?${query}`, {
                     method: 'POST',
                     headers: {
-                        'Authorization': `Bearer ${token}`
+                        'Authorization': `Bearer ${token}`,
+                        'Idempotency-Key': pending.id
                     }
                 });
+                if (res.ok || res.status === 400 || res.status === 409) {
+                    if (readPendingAtm(key)?.id === pending.id) localStorage.removeItem(key);
+                    notice.hidden = true;
+                } else {
+                    notice.hidden = false;
+                }
                 if (res.ok) {
-                    alert("İşlem Başarılı!");
                     bootstrap.Modal.getInstance(document.getElementById('atmModal')).hide();
-                    fetchAccounts();
-                    fetchTransactions();
-                } else alert(t('account.error') + " " + await res.text());
-            } catch (e) { console.error(e); }
+                    alert(t('atm.success'));
+                    await refreshDashboard();
+                } else if (res.status === 401) {
+                    alert(t('session.expired'));
+                } else if (res.status === 403) {
+                    alert(t('atm.denied'));
+                } else if (res.status === 400 || res.status === 409) {
+                    alert(t(res.status === 409 ? 'atm.conflict' : 'atm.rejected'));
+                } else {
+                    alert(t('atm.pending'));
+                }
+            } catch (error) {
+                console.error(error);
+                notice.hidden = false;
+                alert(t('atm.pending'));
+            } finally {
+                submit.disabled = false;
+                atmInFlight = false;
+            }
         }
 
-        function updateTransferDropdown() {
+        function updateTransferDropdown(accounts) {
             const select = document.getElementById('gonderenHesapId');
             select.innerHTML = '';
-            myAccounts.forEach(acc => {
+            accounts.forEach(acc => {
                 const opt = document.createElement('option');
-                const aId = acc.HesapId || acc.hesapId;
-                const aNo = acc.HesapNo || acc.hesapNo;
-                const aBal = acc.Bakiye || acc.bakiye;
+                const aId = acc.HesapId ?? acc.hesapId;
+                const aNo = acc.HesapNo ?? acc.hesapNo;
+                const aBal = acc.Bakiye ?? acc.bakiye;
 
                 opt.value = aId;
                 opt.textContent = `${aNo} (₺${aBal})`;
@@ -763,11 +814,17 @@
             });
         }
 
+        let transferInFlight = false;
+        const transferStorageKey = `pendingTransfer:${musteriId}`;
+        const readPendingTransfer = () => JSON.parse(localStorage.getItem(transferStorageKey));
+
         function showTransferModal() {
-            if (!myAccounts.length) { alert(t('transfer.noAccounts')); return; }
-            // Restore a request whose response was lost before permitting another transfer.
+            if (transferInFlight) return;
+            const accounts = dashboardSnapshot?.accounts;
+            if (!accounts?.length) { alert(t('transfer.noAccounts')); return; }
+            updateTransferDropdown(accounts);
             try {
-                const pending = JSON.parse(localStorage.getItem(`pendingTransfer:${musteriId}`));
+                const pending = readPendingTransfer();
                 if (pending) {
                     const previous = JSON.parse(pending.body);
                     document.getElementById('gonderenHesapId').value = previous.gonderenId;
@@ -775,55 +832,102 @@
                     document.getElementById('miktar').value = previous.miktar;
                     document.getElementById('aciklama').value = previous.aciklama;
                 }
-            } catch { }
+                document.getElementById('transferPendingNotice').hidden = !pending;
+            } catch (error) {
+                console.error(error);
+                alert(t('transfer.storageError'));
+                return;
+            }
             new bootstrap.Modal(document.getElementById('transferModal')).show();
         }
 
-        let transferInFlight = false;
         async function makeTransfer() {
             if (transferInFlight) return;
-            const gonderenId = document.getElementById('gonderenHesapId').value;
-            const aliciId = document.getElementById('aliciHesapId').value;
-            const miktar = document.getElementById('miktar').value;
+            const gonderenId = Number(document.getElementById('gonderenHesapId').value);
+            const aliciId = Number(document.getElementById('aliciHesapId').value);
+            const miktar = Number(document.getElementById('miktar').value);
             const aciklama = document.getElementById('aciklama').value || '';
 
-            if (!gonderenId || !aliciId || !miktar) { alert(t('transfer.fillFields')); return; }
-
-            const body = JSON.stringify({ gonderenId: parseInt(gonderenId), aliciId: parseInt(aliciId), miktar: parseFloat(miktar), aciklama: aciklama });
-            const pendingKey = `pendingTransfer:${user.musteriId || user.MusteriId}`;
+            const body = JSON.stringify({ gonderenId, aliciId, miktar, aciklama });
             let pending;
-            try { pending = JSON.parse(localStorage.getItem(pendingKey)); } catch { }
-            if (pending && pending.body !== body) {
-                alert('Önce bekleyen transferi aynı bilgilerle yeniden göndererek sonucunu kesinleştirin.');
+            try {
+                pending = readPendingTransfer();
+                if (pending && pending.body !== body) {
+                    alert(t('transfer.pending'));
+                    return;
+                }
+                if (!pending) {
+                    if (!Number.isInteger(gonderenId) || !Number.isInteger(aliciId) || gonderenId <= 0 || aliciId <= 0 ||
+                        gonderenId === aliciId || !Number.isFinite(miktar) || miktar <= 0 || miktar >= 1000000 ||
+                        Number(miktar.toFixed(2)) !== miktar || aciklama.length > 100) {
+                        alert(t('transfer.invalidFields'));
+                        return;
+                    }
+                    pending = { body, key: crypto.randomUUID(), version: 2 };
+                    localStorage.setItem(transferStorageKey, JSON.stringify(pending));
+                }
+            } catch (error) {
+                console.error(error);
+                alert(t('transfer.storageError'));
                 return;
             }
-            if (!pending) {
-                pending = { body, key: crypto.randomUUID() };
-                localStorage.setItem(pendingKey, JSON.stringify(pending));
-            }
 
+            const submit = document.getElementById('transferSubmit');
+            const notice = document.getElementById('transferPendingNotice');
+            const legacyPending = pending.version !== 2;
             transferInFlight = true;
+            submit.disabled = true;
+            const clearPending = () => {
+                if (readPendingTransfer()?.key === pending.key) localStorage.removeItem(transferStorageKey);
+                notice.hidden = true;
+            };
             try {
                 const res = await fetch('/api/Transfer/execute', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`,
-                        'Idempotency-Key': pending.key
+                        'Idempotency-Key': pending.key,
+                        ...(legacyPending ? { 'X-Transfer-Legacy-Pending': '1' } : {})
                     },
                     body
                 });
 
-                if (res.ok) { localStorage.removeItem(pendingKey); alert(t('transfer.success')); location.reload(); }
-                else {
-                    // Keep the key after server failure: commit may already have happened.
-                    if (res.status >= 400 && res.status < 500) localStorage.removeItem(pendingKey);
-                    let errMsg = t('account.error');
-                    try { const j = await res.json(); errMsg = j.Detay || j.Error || j.Hata || j.Message || j.error || j.message; } catch { errMsg = await res.text(); }
-                    alert(errMsg);
+                if (res.ok) {
+                    clearPending();
+                    alert(t('transfer.success'));
+                    location.reload();
+                    return;
                 }
-            } catch (e) { console.error(e); alert(t('account.error')); }
-            finally { transferInFlight = false; }
+                notice.hidden = false;
+                if (res.status === 401) {
+                    alert(t('session.expired'));
+                } else if (res.status === 403) {
+                    alert(t('transfer.denied'));
+                } else if (res.status === 400 || res.status === 409 || (legacyPending && res.status === 412)) {
+                    const detail = await res.json().catch(() => null);
+                    if (legacyPending && detail?.code === 'transfer_receipt_unavailable') {
+                        if (confirm(t('transfer.confirmLegacyClear'))) {
+                            clearPending();
+                            bootstrap.Modal.getInstance(document.getElementById('transferModal')).hide();
+                        }
+                    } else if (res.status === 400 || res.status === 409) {
+                        clearPending();
+                        alert(detail?.error || detail?.Error || t('transfer.rejected'));
+                    } else {
+                        alert(t('transfer.pending'));
+                    }
+                } else {
+                    alert(t('transfer.pending'));
+                }
+            } catch (error) {
+                console.error(error);
+                notice.hidden = false;
+                alert(t('transfer.pending'));
+            } finally {
+                submit.disabled = false;
+                transferInFlight = false;
+            }
         }
 
         function logout() { localStorage.removeItem('user'); window.location.href = 'index.html'; }

@@ -1,4 +1,5 @@
 import concurrent.futures
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -86,8 +87,9 @@ def source_snapshot(destination):
 
 
 class FaultLease:
-    def __init__(self, manifest):
+    def __init__(self, manifest, *, refresh_owner=True):
         self.manifest = manifest
+        self.refresh_owner = refresh_owner
         self.stop = threading.Event()
         self.thread = None
         self.errors = []
@@ -97,7 +99,8 @@ class FaultLease:
         manifest = self.manifest
         if json.loads(LOCK.read_text(encoding="utf-8-sig")).get("run_id") != manifest["run_id"]:
             raise RuntimeError("Experiment lock ownership changed")
-        atomic_json(LOCK, {"run_id": manifest["run_id"], "pid": os.getpid(), "run_path": str(manifest["run_path"]), "heartbeat_at_utc": utc()})
+        if self.refresh_owner:
+            atomic_json(LOCK, {"run_id": manifest["run_id"], "pid": os.getpid(), "run_path": str(manifest["run_path"]), "heartbeat_at_utc": utc()})
         fault = manifest["config"].get("fault")
         if fault:
             target = CONTROL / (fault["target"].removeprefix("bank-") + "-fault.json")
@@ -106,7 +109,7 @@ class FaultLease:
                 expired = datetime.fromisoformat(prior["expiresAtUtc"]) <= datetime.now(timezone.utc)
                 if prior.get("leaseId") not in {None, manifest["fault_lease_id"]} and (self.claimed or not expired):
                     raise RuntimeError("Fault control ownership changed")
-            atomic_json(target, {"leaseId": manifest["fault_lease_id"], "scope": "business",
+            atomic_json(target, {"leaseId": manifest["fault_lease_id"], "scope": fault.get("scope", "business"),
                 "delayMs": fault.get("delay_ms", 0) if fault["kind"] == "delay" else 0,
                 "fail": fault["kind"] == "error", "startsAtUtc": utc(manifest["fault_start_unix_ns"]),
                 "expiresAtUtc": utc(manifest["fault_end_unix_ns"]), "validUntilUtc": utc(time.time_ns() + 15_000_000_000)})
@@ -238,6 +241,7 @@ class Runner:
         self.manifest = {"schema": SCHEMA, "run_id": self.run_id, "run_path": str(self.run), "config": self.config,
             "plan_sha256": digest(self.plan), "planned_request_count": len(self.plan), "fault_lease_id": str(uuid.uuid4()),
             "created_at_utc": utc(), "status": "preparing", "fixtures": [], "timing_policy": {"metric_export_seconds": 5,
+                "client_clock": {"name": "perf_counter_ns", **vars(time.get_clock_info("perf_counter"))},
                 "prometheus_scrape_seconds": 5, "sampling": "always-on", "remote_parent": "non-exported load generator parent",
                 "time_unit": "unix_nanoseconds", "trace_flush_grace_seconds": 15}}
         self.abort_after = abort_after
@@ -248,8 +252,12 @@ class Runner:
     def save(self, phase=None):
         if phase:
             self.manifest["phase"] = phase
-            print(canonical({"run": self.run.name, "phase": phase}), flush=True)
-        atomic_json(self.run / "manifest.json", self.manifest)
+        self.write_manifest(self.manifest, announce=bool(phase))
+
+    def write_manifest(self, manifest, *, announce):
+        atomic_json(self.run / "manifest.json", manifest)
+        if announce:
+            print(canonical({"run": self.run.name, "phase": manifest["phase"]}), flush=True)
 
     def prepare(self):
         for path in CONTROL.glob("*-fault.json"):
@@ -275,9 +283,9 @@ class Runner:
             self.manifest["fixtures"].append({"id": account["hesapId"], "number": number})
             self.save()
 
-    def execute_request(self, row, scheduled_ns, output):
+    def execute_request(self, row, scheduled_ns, output, *, dispatch_timing=None):
+        worker_started_ns = time.perf_counter_ns()
         started = time.time_ns()
-        mono = time.monotonic_ns()
         key, trace_id, parent = request_identity(self.run_id, row["seq"])
         headers = {"traceparent": f"00-{trace_id}-{parent}-01"}
         account = self.manifest["fixtures"][row["sender_ordinal"]]["id"]
@@ -291,13 +299,20 @@ class Runner:
             body = None
         record = {**row, "trace_id": trace_id, "remote_parent_span_id": parent, "started_unix_ns": started,
             "scheduled_unix_ns": self.manifest["measurement_start_unix_ns"] + row["offset_ns"],
-            "dispatch_lag_ns": max(0, mono-scheduled_ns)}
+            "dispatch_lag_ns": max(0, worker_started_ns-scheduled_ns)}
+        http_started_ns = time.perf_counter_ns()
         try:
             status, _, response_headers = http(path, self.token, body, headers)
-            record.update({"outcome": "http", "http_status": status, "response_trace_id": response_headers.get("x-trace-id")})
         except (URLError, TimeoutError, ConnectionError, OSError) as error:
+            http_finished_ns = time.perf_counter_ns()
             record.update({"outcome": "transport_error", "http_status": None, "error_type": type(error).__name__})
-        record.update({"finished_unix_ns": time.time_ns(), "latency_ns": time.monotonic_ns()-mono})
+        else:
+            http_finished_ns = time.perf_counter_ns()
+            record.update({"outcome": "http", "http_status": status, "response_trace_id": response_headers.get("x-trace-id")})
+        record.update({"finished_unix_ns": time.time_ns(), "latency_ns": time.perf_counter_ns()-worker_started_ns,
+                       "dispatch_timing": {**(dispatch_timing or {}), "scheduled_ns": scheduled_ns,
+                                           "worker_started_ns": worker_started_ns, "http_started_ns": http_started_ns,
+                                           "http_finished_ns": http_finished_ns}})
         self.record(record, output)
 
     def record(self, record, output):
@@ -306,61 +321,80 @@ class Runner:
             output.write(canonical(record)+"\n")
             output.flush()
 
+    def fault_lease(self):
+        fault = self.config.get("fault")
+        if fault and fault["kind"] == "cpu_quota":
+            raise ValueError("Use the matched CPU study runner for a CPU quota")
+        return FaultLease(self.manifest)
+
     def traffic(self):
-        anchor = time.monotonic_ns()
+        anchor = time.perf_counter_ns()
         wall = time.time_ns()
         self.manifest["capture_start_unix_ns"] = wall
         self.manifest["measurement_start_unix_ns"] = wall + self.config["warmup_seconds"]*1_000_000_000
         self.manifest["measurement_end_unix_ns"] = self.manifest["measurement_start_unix_ns"] + self.config["duration_seconds"]*1_000_000_000
         self.manifest["clock_anchor"] = {"utc_unix_ns": wall, "monotonic_ns": anchor}
+        self.manifest["timing_policy"]["dispatch_schema"] = "bank-dispatch-timing/1.0"
         if self.config.get("fault"):
             self.manifest["fault_start_unix_ns"] = self.manifest["measurement_start_unix_ns"] + self.config["fault"]["start_seconds"]*1_000_000_000
             self.manifest["fault_end_unix_ns"] = self.manifest["fault_start_unix_ns"] + self.config["fault"]["duration_seconds"]*1_000_000_000
-        self.fault = FaultLease(self.manifest)
+        self.fault = self.fault_lease()
         self.fault.start()
         self.save("warmup")
         futures = set()
         executor = concurrent.futures.ThreadPoolExecutor(max_workers=self.config["max_in_flight"])
+        progress_executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        heartbeat = None
         last_heartbeat = 0
         output = (self.run / "requests.jsonl").open("w", encoding="utf-8")
         try:
             for row in self.plan:
                 target = anchor + self.config["warmup_seconds"]*1_000_000_000 + row["offset_ns"]
-                while time.monotonic_ns() < target:
-                    if self.abort_after is not None and time.monotonic_ns()-anchor >= self.abort_after*1e9:
+                while time.perf_counter_ns() < target:
+                    if self.abort_after is not None and time.perf_counter_ns()-anchor >= self.abort_after*1e9:
                         raise InterruptedError("Requested cancellation probe")
-                    time.sleep(max(0, min(.05, (target-time.monotonic_ns())/1e9)))
-                now = time.monotonic_ns()
+                    time.sleep(max(0, min(.05, (target-time.perf_counter_ns())/1e9)))
                 done = {future for future in futures if future.done()}
                 for future in done:
                     future.result()
                 futures.difference_update(done)
                 if self.fault.errors:
                     raise RuntimeError(self.fault.errors[0])
-                if now-last_heartbeat >= 5_000_000_000:
+                now = time.perf_counter_ns()
+                allowed, reason = dispatch_allowed(now, target, len(futures), self.config["max_in_flight"], self.config["max_dispatch_lag_ms"]*1_000_000)
+                dispatch_timing = {"scheduled_ns": target, "admission_checked_ns": now}
+                if not allowed:
+                    self.record({**row, "outcome": "generator_drop", "reason": reason, "dispatch_lag_ns": now-target,
+                                 "dispatch_timing": dispatch_timing}, output)
+                else:
+                    dispatch_timing["enqueue_requested_ns"] = time.perf_counter_ns()
+                    futures.add(executor.submit(self.execute_request, row, target, output, dispatch_timing=dispatch_timing))
+                # A slow manifest write must not delay dispatch or build up a queue of snapshots.
+                if now-last_heartbeat >= 5_000_000_000 and (heartbeat is None or heartbeat.done()):
+                    if heartbeat is not None:
+                        heartbeat.result()
                     elapsed = (now-anchor)/1e9-self.config["warmup_seconds"]
                     self.manifest["dispatched_so_far"] = row["seq"]
-                    self.save("warmup" if elapsed < 0 else "measurement")
+                    self.manifest["phase"] = "warmup" if elapsed < 0 else "measurement"
+                    heartbeat = progress_executor.submit(self.write_manifest, deepcopy(self.manifest), announce=True)
                     last_heartbeat = now
-                allowed, reason = dispatch_allowed(now, target, len(futures), self.config["max_in_flight"], self.config["max_dispatch_lag_ms"]*1_000_000)
-                if not allowed:
-                    self.record({**row, "outcome": "generator_drop", "reason": reason, "dispatch_lag_ns": now-target}, output)
-                else:
-                    futures.add(executor.submit(self.execute_request, row, target, output))
             for future in concurrent.futures.as_completed(futures):
                 future.result()
-            while time.monotonic_ns() < anchor + (self.config["warmup_seconds"]+self.config["duration_seconds"])*1_000_000_000:
+            while time.perf_counter_ns() < anchor + (self.config["warmup_seconds"]+self.config["duration_seconds"])*1_000_000_000:
                 time.sleep(.02)
+            if heartbeat is not None:
+                heartbeat.result()
         except BaseException:
             self.fault.close()
             raise
         finally:
             self.fault.close()
             executor.shutdown(wait=True)
+            progress_executor.shutdown(wait=True)
             output.flush()
             os.fsync(output.fileno())
             output.close()
-            self.manifest["clock_elapsed_difference_ns"] = abs((time.time_ns()-wall)-(time.monotonic_ns()-anchor))
+            self.manifest["clock_elapsed_difference_ns"] = abs((time.time_ns()-wall)-(time.perf_counter_ns()-anchor))
 
     def finalize(self):
         self.save("reconciliation")
@@ -373,7 +407,7 @@ class Runner:
             time.sleep(15)
             self.manifest["capture_end_unix_ns"] = time.time_ns()
             fault = self.config.get("fault")
-            if fault:
+            if fault and fault["kind"] != "cpu_quota":
                 source = REPO / "experiments/receipts" / (fault["target"]+".json")
                 if source.exists():
                     atomic_json(self.run / "labels/fault-receipt.json", json.loads(source.read_text(encoding="utf-8-sig")))
@@ -394,6 +428,9 @@ class Runner:
 
     def run_session(self):
         CONTROL.mkdir(parents=True, exist_ok=True)
+        batch = CONTROL / "fault-study.lock"
+        if batch.exists() and json.loads(batch.read_text(encoding="utf-8"))["pid"] != os.getpid():
+            raise RuntimeError("Another active or interrupted fault study owns the environment")
         if LOCK.exists():
             raise RuntimeError("Another active or interrupted session owns experiment.lock")
         self.run.mkdir(parents=True)
@@ -405,6 +442,10 @@ class Runner:
             owner.flush()
             os.fsync(owner.fileno())
         try:
+            # Recheck after acquiring experiment.lock, closing the race with a
+            # batch collector claiming the environment between the two checks.
+            if batch.exists() and json.loads(batch.read_text(encoding="utf-8"))["pid"] != os.getpid():
+                raise RuntimeError("Another active or interrupted fault study owns the environment")
             self.prepare()
             self.traffic()
         except (KeyboardInterrupt, InterruptedError) as error:

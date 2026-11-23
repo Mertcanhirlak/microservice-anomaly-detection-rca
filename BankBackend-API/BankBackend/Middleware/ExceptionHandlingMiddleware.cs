@@ -24,14 +24,14 @@ namespace BankBackend.Middleware
             {
                 await _next(context);
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!context.Response.HasStarted)
             {
                 _logger.LogError(ex, "An unexpected error occurred.");
-                await HandleExceptionAsync(context, ex);
+                await HandleExceptionAsync(context);
             }
         }
 
-        private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+        private static Task HandleExceptionAsync(HttpContext context)
         {
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
@@ -39,8 +39,7 @@ namespace BankBackend.Middleware
             var response = new
             {
                 StatusCode = context.Response.StatusCode,
-                Message = "A server error occurred. Please try again later.",
-                Detailed = exception.Message // You can remove this line in production for security
+                Message = "A server error occurred. Please try again later."
             };
 
             var jsonOptions = new JsonSerializerOptions

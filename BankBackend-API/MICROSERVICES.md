@@ -14,6 +14,8 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Micr
 
 İlk çalıştırma görüntüleri ve .NET paketlerini indirir. Sonraki çalıştırmalarda kod değişmediyse `-NoBuild` eklenebilir. Betik arıza kontrolünü temizler ve uygulama/telemetri adreslerini kontrol eder.
 
+Gateway, Transfer, Müşteri ve Risk ortak Docker bağlamını kullanır. [Bağlam kuralları](.dockerignore) bu bağlama `services/`, `global.json` ve servis projelerinin bağladığı ortak C# dosyalarını alır. Bir servis projesine BankBackend'den yeni bir `Compile Include` eklendiğinde dosyayı bu kurallara da ekleyin. Hesap servisi için `BankBackend/` kendi derleme bağlamıdır. Deney dosyaları ve Collector arşivi çalışma anında Compose bağları üzerinden kullanılır.
+
 Eski üç süreçli hacim varsa betik yazar servisleri durdurur; önceki Hesap DB'sini `../validation/service-split/backups/` altına yedekler ve müşteri/risk verilerini taşır. Eski tablolar uygulama rolünün erişemediği `legacy_archive` şemasında korunur. Geçiş sürümü üç DB'de doğrulanır; sonraki başlatma eski verileri tekrar içe aktarmaz. Geçiş yarım kalırsa veya hacimler uyuşmazsa başlatma durur. Yedek, yeni müşteri/risk DB'lerinin sonraki değişikliklerini içermez; bu bir sürekli yedekleme sistemi değildir.
 
 | Adres | Amaç |
@@ -57,7 +59,9 @@ Transfer servisi otomatik yeniden deneme yapmaz; Müşteri/Risk çağrıları 3 
 
 Risk ön kontrolü başarısızsa transfer başlamaz. Başarıyla commit edilen her para hareketi kalıcı `risk_outbox` olayı üretir. Teslim görevi Risk'e iletir; Risk 50.000 üzerindeki hareketler için tek risk kaydı oluşturur. Teslim aksarsa kuyruk korunur; toparlanmada tekrar denenir. Risk ekranı/istatistiği kısa gecikmeyle güncellenebilir. Olayların küresel FIFO sırası garanti edilmez; mevcut politika sıraya bağlı değildir.
 
-Müşteri silme pasifleştirmedir; hesaplar/geçmiş korunur. Eski JWT ile yeni transfer/ATM işlemi engellenir. Yönetici hesap kapatması sıfır bakiye ister ve geçmişi korur. Bakiye/sahip değişikliği genel hesap güncellemesiyle yapılmaz. ATM yazmaları transferlerle aynı satır kilitlerini kullanır; ATM uçları henüz transferdeki istemci işlem anahtarını kullanmaz.
+Müşteri silme pasifleştirmedir; hesaplar/geçmiş korunur. Eski JWT ile yeni transfer/ATM işlemi engellenir. Yönetici hesap kapatması sıfır bakiye ister ve geçmişi korur. Bakiye/sahip değişikliği genel hesap güncellemesiyle yapılmaz.
+
+ATM yatırma ve çekme uçları isteğe bağlı bir GUID `Idempotency-Key` kabul eder. Panel her işlem için bir anahtar gönderir. Yanıt kaybolursa aynı hesap, işlem türü, tutar ve anahtar tekrar gönderilir. API, ilk işlemin yanıtını ve o sırada kaydedilen bakiyeyi döndürür. Başka içerikle kullanılan aynı anahtar 409 döner. Bakiye, hareket ve makbuz aynı PostgreSQL işleminde kaydedilir. Anahtarsız ATM çağrıları da desteklenir ve her çağrı ayrı bir işlem olarak değerlendirilir.
 
 ## Kontrollü pilot arıza
 
@@ -93,6 +97,6 @@ rtk proxy docker compose -f compose.microservices.yml down
 
 ## Sonraki adım
 
-Beş servis ve temel veri sahipliği ayrımı tamamlandı. Yönetici istatistikleri HTTP özetlerinden üretilir. Müşteri pasifleştirme, temel hesap/ATM/yönetim sahiplik kontrolleri, transfer/ATM eşzamanlılığı ve Risk teslimi doğrulandı. Dağıtık anlık yetki iptali, bağımlılıklar arasında atomik istatistik görüntüsü, ATM işlem anahtarları ve üretim kimlik altyapısı tamamlanmış sayılmaz. Bu sürüm yerel araştırma ortamıdır.
+Beş servis ve temel veri sahipliği ayrımı tamamlandı. Yönetici istatistikleri HTTP özetlerinden üretilir. Müşteri pasifleştirme, temel hesap/ATM/yönetim sahiplik kontrolleri, transfer/ATM eşzamanlılığı ve Risk teslimi doğrulandı. Dağıtık anlık yetki iptali, bağımlılıklar arasında atomik istatistik görüntüsü ve üretim kimlik altyapısı tamamlanmış sayılmaz. Bu sürüm yerel araştırma ortamıdır.
 
 Tekrarlanabilir trafik/arıza oturumları ve kalıcı telemetri [EXPERIMENTS.md](EXPERIMENTS.md), ortak veri okuyucusu [DATA.md](DATA.md) içindedir. Geçmişi kullanan özellikler ve eğitim grafı [FEATURES.md](FEATURES.md) ile hazırlandı. [12 sağlıklı tekrar](HEALTHY_REPEATS.md) sonrası 10 model donduruldu; [altı ayrı sağlıklı kör testte](HEALTHY_HOLDOUT.md) IF 0/108, temel yöntem 16/108 sistem yanlış alarmı verdi. Modeller değişmedi, karar kapsamı tam. Sırada aynı donmuş modellerle yeni gecikme/hata testleri var; arıza yakalama ve kaynak sıralaması bu sağlıklı sonuçlardan çıkarılmaz. Tam kapsam korunur. Oturum manifesti kaynak hash'lerini, görüntü kimliklerini ve temizleme sonucunu taşır. Servis ayrımı aşamasının tarihsel ortam/yedek kanıtları `record_microservices_environment.py` çıktılarında korunur.

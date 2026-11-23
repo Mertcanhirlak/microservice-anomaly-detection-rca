@@ -23,6 +23,31 @@ public sealed class PostgreSqlFactAttribute : FactAttribute
 public sealed class TransferServicePostgresTests
 {
     [PostgreSqlFact]
+    public async Task ReceiptOnlyTransferNeverCreatesAMovementAndCanReplayAReceipt()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        var key = Guid.NewGuid();
+        var request = database.Request(100m);
+
+        async Task<TransferSonucDto> Execute(bool receiptOnly)
+        {
+            await using var context = database.CreateContext();
+            return await new TransferService(context).ExecuteAsync(request, key, database.CustomerId, false,
+                receiptOnly: receiptOnly);
+        }
+
+        Assert.Equal(412, (await Execute(true)).StatusCode);
+        Assert.Equal((100000m, 0m, 0), await database.ReadStateAsync());
+        Assert.Equal(0, await database.ReceiptCountAsync());
+        var committed = await Execute(false);
+        var replay = await Execute(true);
+        Assert.True(replay.Basarili);
+        Assert.Equal(committed.YeniBakiye, replay.YeniBakiye);
+        Assert.Equal((99900m, 100m, 1), await database.ReadStateAsync());
+        Assert.Equal(1, await database.ReceiptCountAsync());
+    }
+
+    [PostgreSqlFact]
     public async Task SuccessfulTransfer_ConservesTotalBalanceAndWritesOneMovement()
     {
         await using var database = await TestDatabase.CreateAsync();
@@ -303,12 +328,79 @@ public sealed class TransferServicePostgresTests
             await using var context = database.CreateAccountContext();
             if (index % 2 == 0)
                 return (await new TransferService(context).ExecuteAsync(database.Request(100m), Guid.NewGuid(), database.CustomerId, false)).Basarili;
-            return await new SeparatedAccountService(context, null!).ParaYatirAsync(database.SenderId, 10m);
+            return (await new AtmService(context).ExecuteAsync(database.SenderId, 10m, false, null, 0)).StatusCode == 200;
         });
         Assert.All(await Task.WhenAll(operations), value => Assert.True(value));
         Assert.Equal((99100m, 1000m, 20), await database.ReadStateAsync());
         await using var verification = database.CreateContext();
         Assert.Equal(20, await verification.Database.SqlQueryRaw<int>("SELECT COUNT(*)::integer AS \"Value\" FROM risk_outbox").SingleAsync());
+    }
+
+    [PostgreSqlFact]
+    public async Task ConcurrentAtmRetriesInBothModes_WriteOnceAndReplayTheCommittedBalance()
+    {
+        foreach (var separated in new[] { false, true })
+        {
+            await using var database = await TestDatabase.CreateAsync();
+            var depositKey = Guid.NewGuid();
+            var withdrawalKey = Guid.NewGuid();
+
+            async Task<AtmResult> Execute(decimal amount, bool withdrawal, Guid key, int? actor = null)
+            {
+                await using var context = separated ? database.CreateAccountContext() : database.CreateContext();
+                return await new AtmService(context).ExecuteAsync(database.SenderId, amount, withdrawal, key,
+                    actor ?? database.CustomerId);
+            }
+
+            var deposits = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Execute(20m, false, depositKey)));
+            Assert.All(deposits, result => Assert.Equal(new AtmResult(200, 100020m), result));
+            var withdrawals = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Execute(7m, true, withdrawalKey)));
+            Assert.All(withdrawals, result => Assert.Equal(new AtmResult(200, 100013m), result));
+            Assert.Equal(new AtmResult(200, 100020m), await Execute(20.00m, false, depositKey));
+            Assert.Equal(409, (await Execute(21m, false, depositKey)).StatusCode);
+            Assert.Equal(409, (await Execute(20m, true, depositKey)).StatusCode);
+            Assert.Equal(403, (await Execute(20m, false, depositKey, database.CustomerId + 1)).StatusCode);
+            Assert.Equal((100013m, 0m, 2), await database.ReadStateAsync());
+            Assert.Equal(2, await database.ReceiptCountAsync());
+        }
+    }
+
+    [PostgreSqlFact]
+    public async Task AtmReceiptAndMovementRollBackTogetherAndTheKeyCanBeRetried()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        var key = Guid.NewGuid();
+        await using (var setup = database.CreateContext())
+            await setup.Database.ExecuteSqlRawAsync("ALTER TABLE transfer_requests ADD CONSTRAINT reject_test_receipt CHECK (false)");
+
+        await using (var attempt = database.CreateContext())
+            await Assert.ThrowsAsync<PostgresException>(() =>
+                new AtmService(attempt).ExecuteAsync(database.SenderId, 25m, false, key, database.CustomerId));
+
+        Assert.Equal((100000m, 0m, 0), await database.ReadStateAsync());
+        Assert.Equal(0, await database.ReceiptCountAsync());
+        await using (var recovery = database.CreateContext())
+            await recovery.Database.ExecuteSqlRawAsync("ALTER TABLE transfer_requests DROP CONSTRAINT reject_test_receipt");
+
+        await using var retry = database.CreateContext();
+        Assert.Equal(new AtmResult(200, 100025m),
+            await new AtmService(retry).ExecuteAsync(database.SenderId, 25m, false, key, database.CustomerId));
+        Assert.Equal((100025m, 0m, 1), await database.ReadStateAsync());
+        Assert.Equal(1, await database.ReceiptCountAsync());
+    }
+
+    [PostgreSqlFact]
+    public async Task ConcurrentLegacyAtmOperationsWithDifferentKeys_PreserveEveryWrite()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        var results = await Task.WhenAll(Enumerable.Range(0, 12).Select(async _ =>
+        {
+            await using var context = database.CreateContext();
+            return await new AtmService(context).ExecuteAsync(database.SenderId, 1m, false, Guid.NewGuid(), database.CustomerId);
+        }));
+        Assert.All(results, result => Assert.Equal(200, result.StatusCode));
+        Assert.Equal((100012m, 0m, 12), await database.ReadStateAsync());
+        Assert.Equal(12, await database.ReceiptCountAsync());
     }
 
     private sealed class TestDatabase : IAsyncDisposable

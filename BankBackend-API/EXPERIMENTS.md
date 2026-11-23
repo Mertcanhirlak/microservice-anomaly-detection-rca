@@ -29,7 +29,7 @@ Diğer örnekler: `pilot-transfer-error.json` aynı planda Transfer'e 15 saniye 
 | `manifest.json` | Ayarlar, tohum, plan hash'i, UTC/monotonic zamanlar, servis görüntüleri, kaynak hash'leri, mutabakat ve temizleme |
 | `source-snapshot.zip` | Başlangıçta hash'lenen kaynakların aynı baytlarından kopya; bağımlılık önbelleği veya DB yedeği değildir |
 | `request-plan.jsonl` | Önceden belirlenmiş eylem, yön, tutar ve göreli gönderim zamanı |
-| `requests.jsonl` | Gerçek gönderim/yanıt zamanları, HTTP sonucu, trace kimliği ve gönderici kayıpları |
+| `requests.jsonl` | Gönderim ve yanıt saatleri, monoton gönderici zamanlaması, HTTP sonucu, trace kimliği ve gönderici kayıpları |
 | `raw/traces.otlp.jsonl`, `raw/metrics.otlp.jsonl` | Oturum zaman aralığının özgün OTLP yapısında kayıtları |
 | `raw/prometheus-scrapes.json` | Gerçek scrape zamanlarıyla Prometheus örnekleri ve Collector hata sayaçları |
 | `normalized/spans.jsonl`, `normalized/metric-points.jsonl` | Tekilleştirilmiş, Unix nanosaniye zamanlı span ve metrik noktaları |
@@ -43,6 +43,14 @@ Diğer örnekler: `pilot-transfer-error.json` aynı planda Transfer'e 15 saniye 
 Çıktılar ve sürekli spool Git'e alınmaz, otomatik silinmez. Tamamlanan oturumun içeriğini değiştirmeyin; yeni analiz sonuçlarını ayrı klasöre yazın. SHA256 kazara değişikliği saptar; kriptografik imza veya kötü niyetli yeniden yazmaya karşı koruma değildir. Taşınan tamamlanmış oturum çevrimdışı doğrulanabilir; kurtarma yalnız mevcut deponun oturum diziniyle sınırlıdır.
 
 ## Çevrimdışı kontrol
+
+`bank-dispatch-timing/1.0` kaydı aynı monoton saatle planlanan zamanı, kabul denetimini, işçi havuzuna gönderim çağrısını, işçi başlangıcını ve HTTP çağrısının başlangıç ile bitişini tutar. İşçi başlangıcına kadar ölçülen aralık, havuza gönderim işlemini ve işçinin çalışmayı beklediği süreyi kapsar. Kuyruğa girmeden düşen kayıtta yalnız plan ve kabul zamanları vardır. Mevcut okuyucular `dispatch_lag_ns`, `latency_ns` ve duvar saati alanlarını kullanır. Aşama analizi yalnız `bank-dispatch-timing/1.0` kaydını içeren koşularda çalışır.
+
+İki mühürlü koşuyu ortak bir raporda karşılaştırmak için her koşu yolunu `--run` ile ver. Rapor ısınma dahil toplamı, ölçüm bölümünü ve ölçümdeki transferleri gösterir. Kabul anında düşen istekler, kabul edildiği hâlde çalışmaya geç başlayanlardan ayrı sayılır. HTTP çağrısının süresi istemciden bakılarak ölçülür.
+
+```powershell
+rtk proxy ..\tmp\ml_venv\Scripts\python.exe -B -X utf8 scripts/evaluate_dispatch_timing.py --run $balancedRun --run $writeHeavyRun --output ../tmp/transfer-dispatch-report.json
+```
 
 Komutun sonundaki yolu gerçek oturum klasörüne göre değiştirin:
 

@@ -1,0 +1,27 @@
+{
+  "schema": "bank-cpu-quota-study/1.0",
+  "partition": "development_only",
+  "rate": 10,
+  "mix": "write-heavy",
+  "warmup_seconds": 102,
+  "warmup_lead_in_seconds": 12,
+  "max_in_flight": 96,
+  "measurement_seconds": 210,
+  "comparison_window": {"start_seconds": 60, "duration_seconds": 90},
+  "repetitions_per_case": 4,
+  "cases": [
+    {"target": "bank-transfer", "dose": "moderate", "quota_us": 9500},
+    {"target": "bank-transfer", "dose": "strong", "quota_us": 8000},
+    {"target": "bank-account", "dose": "moderate", "quota_us": 38000, "rate": 8, "mix": "balanced"},
+    {"target": "bank-account", "dose": "strong", "quota_us": 32000, "rate": 8, "mix": "balanced"}
+  ],
+  "short_check": {"measurement_seconds": 100, "comparison_window": {"start_seconds": 30, "duration_seconds": 40}},
+  "minimum_throttled_periods": 5,
+  "minimum_throttled_usec": 100000,
+  "timing_tolerance_seconds": 4,
+  "http_recovery_grace_seconds": 10,
+  "max_minutes": 270,
+  "min_free_gib": 14,
+  "max_growth_gib": 16,
+  "scope": "local repeated matched development data; no model refit or final blind test"
+}

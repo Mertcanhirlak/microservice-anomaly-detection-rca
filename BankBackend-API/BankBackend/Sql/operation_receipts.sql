@@ -1,4 +1,4 @@
--- Account-owned receipt. Commit this row together with both balances and the ledger.
+-- Account-owned receipt. Commit this row with the balance and ledger updates.
 CREATE TABLE IF NOT EXISTS transfer_requests (
     operation_id uuid PRIMARY KEY,
     actor_id integer NOT NULL,

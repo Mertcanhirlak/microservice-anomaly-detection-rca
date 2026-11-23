@@ -40,6 +40,10 @@ PostgreSQL kullanıcı/veritabanı `postgres` / `bank_db`; demo parolası `basel
 
 İlk veritabanı açılışında sırasıyla `init_db.sql`, `seed_data.sql` ve `BankBackend/db_setup.sql` çalışır. Son dosya istatistik fonksiyonunu ve yüksek tutarlı işlem tetikleyicisini kurar. `migration.sql` bu başlangıç yolunda ayrıca çalıştırılmaz; ilk şemada zaten bulunan bir sütunu tekrar eklemeye çalışır.
 
+Tek uygulama, ATM ve transfer makbuzlarını saklayan `transfer_requests` tablosunu başlangıçta kontrol eder. Tablo eksikse [ortak SQL dosyasından](BankBackend/Sql/operation_receipts.sql) ekler. İlk ekleme için veritabanı kullanıcısının tablo oluşturma yetkisi gerekir.
+
+`POST /api/Transfer/execute` isteğe bağlı GUID biçiminde `Idempotency-Key` kabul eder. Aynı kullanıcı, anahtar ve içerik ilk transfer yanıtını geri alır. Farklı içerik 409, anahtarın farklı kullanıcıya ait olması 403 döner. Bir işlem anahtarı verilmediğinde her çağrı ayrı işlem olarak değerlendirilir. Panel, önceki sürümden kalan bekleyen transferi `X-Transfer-Legacy-Pending` ile yalnızca makbuzdan sorgular. Makbuz yoksa 412 döner ve panel kullanıcıdan işlem geçmişini kontrol etmesini ister.
+
 ## Kontrolleri tekrar çalıştırma
 
 Docker ortamı çalışırken ve .NET 8 SDK kuruluyken:

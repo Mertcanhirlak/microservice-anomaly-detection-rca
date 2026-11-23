@@ -11,7 +11,5 @@ namespace BankBackend.Interfaces
         Task<Hesaplar> HesapOlusturAsync(Hesaplar hesap);
         Task<bool> HesapGuncelleAsync(int id, Hesaplar hesap);
         Task<bool> HesapSilAsync(int id);
-        Task<bool> ParaYatirAsync(int hesapId, decimal miktar);
-        Task<bool> ParaCekAsync(int hesapId, decimal miktar);
     }
 }

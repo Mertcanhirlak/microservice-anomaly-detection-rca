@@ -1,5 +1,6 @@
 using BankBackend.Controllers;
 using BankBackend.Data;
+using BankBackend.DTOs;
 using BankBackend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
@@ -21,41 +22,71 @@ public sealed class BankControllerBoundary(bool separated) : IApplicationFeature
     }
 }
 
-public sealed class AccountAccessFilter(ServiceDirectory directory, BankDbContext database) : IAsyncActionFilter
+public sealed class AccountActorLookup(BankDbContext database, ServiceDirectory? directory)
+{
+    public async Task<CustomerSummary?> FindAsync(int actorId, CancellationToken cancellationToken)
+    {
+        if (actorId <= 0) return null;
+        if (directory is not null) return await directory.FindAsync(actorId, cancellationToken);
+
+        return await database.Musterilers
+            .Where(customer => customer.MusteriId == actorId)
+            .Select(customer => new CustomerSummary(customer.MusteriId, customer.Ad, customer.Soyad,
+                customer.Rol ?? "MUSTERI", true))
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+}
+
+public sealed class AccountAccessFilter(AccountActorLookup actors, BankDbContext database) : IAsyncActionFilter
 {
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
-        var controller = ((ControllerActionDescriptor)context.ActionDescriptor).ControllerName;
-        if (controller is not ("Hesaplars" or "AccountHistory" or "Ai")) { await next(); return; }
+        var action = (ControllerActionDescriptor)context.ActionDescriptor;
+        var controller = action.ControllerTypeInfo.Name;
+        if (controller is not (nameof(HesaplarsController) or nameof(AccountHistoryController) or
+            nameof(IslemHareketleriController) or nameof(AiController) or nameof(MusterilersController) or nameof(RiskMasasiController)))
+        {
+            await next();
+            return;
+        }
+
         var http = context.HttpContext;
         if (http.User.Identity?.IsAuthenticated != true) { context.Result = new UnauthorizedResult(); return; }
-        var actor = await directory.FindAsync(http.User.ActorId(), http.RequestAborted);
+        var actor = await actors.FindAsync(http.User.ActorId(), http.RequestAborted);
         if (actor?.AktifMi != true) { context.Result = new StatusCodeResult(403); return; }
-        if (actor.IsAdmin()) { await next(); return; }
-        var allowed = true;
-        if (controller == "Hesaplars")
+
+        var admin = actor.IsAdmin();
+        var args = context.ActionArguments;
+        var allowed = (controller, action.MethodInfo.Name) switch
         {
-            var method = http.Request.Method;
-            if (method is "PUT" or "DELETE") allowed = false;
-            else if (context.ActionArguments.TryGetValue("hesaplar", out var body) && body is Hesaplar account)
-                allowed = account.MusteriId == actor.MusteriId && account.Bakiye.GetValueOrDefault() == 0;
-            else if (context.ActionArguments.TryGetValue("musteriId", out var owner)) allowed = (int)owner! == actor.MusteriId;
-            else
-            {
-                var accountId = context.ActionArguments.TryGetValue("id", out var id) ? (int)id! :
-                    context.ActionArguments.TryGetValue("hesapId", out var atmId) ? (int)atmId! : 0;
-                allowed = await database.Hesaplars.AnyAsync(account => account.HesapId == accountId && account.MusteriId == actor.MusteriId, http.RequestAborted);
-            }
-        }
-        else if (controller == "AccountHistory")
-            allowed = context.ActionArguments.TryGetValue("musteriId", out var owner) && (int)owner! == actor.MusteriId;
-        else if (controller == "Ai")
-        {
-            var request = context.ActionArguments.Values.FirstOrDefault();
-            var owner = request?.GetType().GetProperty("MusteriId")?.GetValue(request);
-            allowed = owner is int id && id == actor.MusteriId;
-        }
+            (nameof(MusterilersController) or nameof(RiskMasasiController), _) => admin,
+            (nameof(HesaplarsController), nameof(HesaplarsController.GetHesaplars) or
+                nameof(HesaplarsController.PutHesaplar) or nameof(HesaplarsController.DeleteHesaplar)) => admin,
+            (nameof(AccountHistoryController), nameof(AccountHistoryController.Volume)) => admin,
+            (nameof(IslemHareketleriController), nameof(IslemHareketleriController.GetGunlukIslemHacmi)) => admin,
+            (nameof(HesaplarsController), nameof(HesaplarsController.GetHesaplarByMusteri) or nameof(HesaplarsController.GetVadesizHesaplarByMusteri)) or
+            (nameof(AccountHistoryController), nameof(AccountHistoryController.History)) or
+            (nameof(IslemHareketleriController), nameof(IslemHareketleriController.GetSonIslemler)) =>
+                admin || (args.TryGetValue("musteriId", out var owner) && owner is int ownerId && ownerId == actor.MusteriId),
+            (nameof(HesaplarsController), nameof(HesaplarsController.GetHesaplar)) =>
+                admin || await OwnsAccountAsync(context, "id", actor.MusteriId),
+            (nameof(HesaplarsController), nameof(HesaplarsController.ParaYatir) or nameof(HesaplarsController.ParaCek)) =>
+                admin || await OwnsAccountAsync(context, "hesapId", actor.MusteriId),
+            (nameof(HesaplarsController), nameof(HesaplarsController.PostHesaplar)) =>
+                admin || (args.TryGetValue("hesaplar", out var body) && body is Hesaplar account &&
+                    account.MusteriId == actor.MusteriId && account.Bakiye.GetValueOrDefault() == 0),
+            (nameof(AiController), nameof(AiController.GetFinancialAdvice)) =>
+                admin || (args.TryGetValue("request", out var analysis) && analysis is AiAnalysisRequestDto request && request.MusteriId == actor.MusteriId),
+            (nameof(AiController), nameof(AiController.Chat)) =>
+                admin || (args.TryGetValue("request", out var chat) && chat is AiChatRequestDto request && request.MusteriId == actor.MusteriId),
+            _ => false
+        };
         if (!allowed) { context.Result = new StatusCodeResult(403); return; }
         await next();
     }
+
+    private async Task<bool> OwnsAccountAsync(ActionExecutingContext context, string parameter, int ownerId) =>
+        context.ActionArguments.TryGetValue(parameter, out var value) && value is int accountId && accountId > 0 &&
+        await database.Hesaplars.AnyAsync(account => account.HesapId == accountId && account.MusteriId == ownerId,
+            context.HttpContext.RequestAborted);
 }

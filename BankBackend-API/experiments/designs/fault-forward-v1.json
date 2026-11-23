@@ -1,0 +1,48 @@
+{
+  "schema": "bank-fault-design/1.0",
+  "purpose": "frozen_model_fault_screening_v1",
+  "partition": "test",
+  "timing": {
+    "warmup_seconds": 90,
+    "healthy_prefix_seconds": 60,
+    "fault_seconds": 60,
+    "recovery_seconds": 120
+  },
+  "mix": {"transfer": 0.6, "balance": 0.25, "history": 0.15},
+  "max_in_flight": 32,
+  "max_dispatch_lag_ms": 250,
+  "faults": {
+    "account-delay": {"kind": "delay", "target": "bank-account", "delay_ms": 700},
+    "transfer-error": {"kind": "error", "target": "bank-transfer"}
+  },
+  "sessions": [
+    {"ordinal": 1, "scenario": "account-delay", "rps": 1, "seed": 2026102921},
+    {"ordinal": 2, "scenario": "transfer-error", "rps": 4, "seed": 2026102922},
+    {"ordinal": 3, "scenario": "account-delay", "rps": 10, "seed": 2026102923},
+    {"ordinal": 4, "scenario": "transfer-error", "rps": 1, "seed": 2026102921},
+    {"ordinal": 5, "scenario": "account-delay", "rps": 4, "seed": 2026102922},
+    {"ordinal": 6, "scenario": "transfer-error", "rps": 10, "seed": 2026102923}
+  ],
+  "collection_policy": {
+    "fresh_application_processes_each_session": true,
+    "databases_and_volumes_retained": true,
+    "same_application_images_as_training": true,
+    "no_concurrent_builds_tests_or_analysis": true,
+    "automatic_retry": false,
+    "stop_on_first_technical_failure": true
+  },
+  "evaluation_policy": {
+    "model_refit": false,
+    "threshold_changes": false,
+    "feature_changes": false,
+    "missing_values": "abstain; no imputation",
+    "negative": "pre_injection only",
+    "positive": "injection_overlap",
+    "post_fault": "recovery_unknown; excluded from binary metrics",
+    "ground_truth": "injection-window overlap, not observed impact or root-cause accuracy",
+    "labels_joined_after_inference": true,
+    "performance_pass_threshold": null,
+    "independent_replicates_per_cell": 1,
+    "research_sufficiency_claimed": false
+  }
+}

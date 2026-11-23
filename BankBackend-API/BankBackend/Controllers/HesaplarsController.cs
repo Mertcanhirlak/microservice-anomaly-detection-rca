@@ -4,8 +4,12 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using Bank.Infrastructure;
 using BankBackend.Interfaces;
 using BankBackend.Models;
+using BankBackend.Services;
 
 namespace BankBackend.Controllers
 {
@@ -19,10 +23,12 @@ namespace BankBackend.Controllers
     public class HesaplarsController : ControllerBase
     {
         private readonly IHesapService _hesapService;
+        private readonly AtmService _atmService;
 
-        public HesaplarsController(IHesapService hesapService)
+        public HesaplarsController(IHesapService hesapService, AtmService atmService)
         {
             _hesapService = hesapService;
+            _atmService = atmService;
         }
 
         /// <summary>
@@ -99,9 +105,9 @@ namespace BankBackend.Controllers
             {
                 return StatusCode(error.StatusCode, new { error = error.Message });
             }
-            catch (Exception ex)
+            catch (DbUpdateException error) when (IsAccountNumberConflict(error))
             {
-                return Problem(ex.Message);
+                return AccountNumberConflict();
             }
 
             return NoContent();
@@ -113,46 +119,72 @@ namespace BankBackend.Controllers
         [HttpPost]
         public async Task<ActionResult<Hesaplar>> PostHesaplar(Hesaplar hesaplar)
         {
+            if (hesaplar.HesapId != 0) return BadRequest(new { error = "Hesap kimliği sunucu tarafından oluşturulur." });
             try
             {
-                var yeniHesap = await _hesapService.HesapOlusturAsync(hesaplar);
+                var yeniHesap = await _hesapService.HesapOlusturAsync(new Hesaplar
+                {
+                    MusteriId = hesaplar.MusteriId,
+                    HesapNo = hesaplar.HesapNo,
+                    HesapTuru = hesaplar.HesapTuru,
+                    Bakiye = hesaplar.Bakiye ?? 0,
+                    AktifMi = hesaplar.AktifMi,
+                    OlusturmaTarihi = hesaplar.OlusturmaTarihi
+                });
                 return CreatedAtAction("GetHesaplar", new { id = yeniHesap.HesapId }, yeniHesap);
             }
             catch (Bank.Infrastructure.DependencyException error)
             {
                 return StatusCode(error.StatusCode, new { error = error.Message });
             }
-            catch (Exception ex)
+            catch (DbUpdateException error) when (IsAccountNumberConflict(error))
             {
-                return Problem($"Error Details: {ex.Message} | Inner Error: {ex.InnerException?.Message}");
+                return AccountNumberConflict();
             }
         }
+
+        private static bool IsAccountNumberConflict(DbUpdateException error) =>
+            error.InnerException is PostgresException
+            {
+                SqlState: PostgresErrorCodes.UniqueViolation,
+                TableName: "hesaplar",
+                ConstraintName: "hesaplar_hesap_no_key"
+            };
+
+        private ConflictObjectResult AccountNumberConflict() => Conflict(new
+        {
+            code = "account_number_conflict",
+            error = "Bu hesap numarası zaten kullanılıyor."
+        });
 
         /// <summary>
         /// Deposit money to account
         /// </summary>
         [HttpPost("ParaYatir")]
-        public async Task<IActionResult> ParaYatir(int hesapId, decimal miktar)
-        {
-            var sonuc = await _hesapService.ParaYatirAsync(hesapId, miktar);
-            if (!sonuc) return BadRequest("Deposit failed. Account not found or invalid amount.");
-
-            // Fetch account again to return updated balance (optional)
-            var hesap = await _hesapService.IdIleHesapGetirAsync(hesapId);
-            return Ok(new { Mesaj = "Deposit successful.", YeniBakiye = hesap?.Bakiye });
-        }
+        public Task<IActionResult> ParaYatir(int hesapId, decimal miktar, CancellationToken cancellationToken) =>
+            ExecuteAtmAsync(hesapId, miktar, false, cancellationToken);
 
         /// <summary>
         /// Withdraw money from account
         /// </summary>
         [HttpPost("ParaCek")]
-        public async Task<IActionResult> ParaCek(int hesapId, decimal miktar)
-        {
-            var sonuc = await _hesapService.ParaCekAsync(hesapId, miktar);
-            if (!sonuc) return BadRequest("Withdrawal failed. Insufficient balance or account not found.");
+        public Task<IActionResult> ParaCek(int hesapId, decimal miktar, CancellationToken cancellationToken) =>
+            ExecuteAtmAsync(hesapId, miktar, true, cancellationToken);
 
-            var hesap = await _hesapService.IdIleHesapGetirAsync(hesapId);
-            return Ok(new { Mesaj = "Withdrawal successful.", YeniBakiye = hesap?.Bakiye });
+        private async Task<IActionResult> ExecuteAtmAsync(int accountId, decimal amount, bool withdrawal, CancellationToken cancellationToken)
+        {
+            if (!OperationRequestHeaders.TryGetOptionalKey(Request.Headers, out var operationId))
+                return BadRequest(new { error = "A GUID Idempotency-Key is required when the header is supplied." });
+
+            var result = await _atmService.ExecuteAsync(accountId, amount, withdrawal, operationId, User.ActorId(), cancellationToken);
+            return result.StatusCode switch
+            {
+                200 => Ok(new { Mesaj = withdrawal ? "Withdrawal successful." : "Deposit successful.", YeniBakiye = result.Balance }),
+                400 => BadRequest(withdrawal ? "Withdrawal failed. Insufficient balance or account not found."
+                    : "Deposit failed. Account not found or invalid amount."),
+                409 => Conflict(new { error = "Aynı işlem anahtarı farklı içerikle kullanılamaz." }),
+                _ => StatusCode(result.StatusCode)
+            };
         }
 
         /// <summary>

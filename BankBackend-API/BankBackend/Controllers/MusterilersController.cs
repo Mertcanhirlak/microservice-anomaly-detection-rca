@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using BankBackend.Interfaces;
 using BankBackend.Models;
@@ -11,6 +12,7 @@ namespace BankBackend.Controllers
     /// </summary>
     [Route("api/musteriler")]
     [ApiController]
+    [Authorize]
     public class MusterilersController : ControllerBase
     {
         private readonly IMusteriService _musteriService;

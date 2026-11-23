@@ -99,6 +99,7 @@ const translations = {
         'dash.balance': 'Bakiye',
         'dash.transaction': 'İşlem',
         'dash.noAccounts': 'Henüz bir hesabınız bulunmuyor.',
+        'dash.loadingAccounts': 'Hesaplar yükleniyor...',
         'dash.accountsLoading': 'Hesap bilgileri yüklenemedi.',
 
         // AI Assistant
@@ -114,6 +115,8 @@ const translations = {
 
         // Transactions
         'trans.recent': 'Son İşlemler',
+        'trans.loadError': 'İşlem geçmişi yüklenemedi.',
+        'trans.accountsUnavailable': 'Hesap bilgileri yüklenemediği için işlem geçmişi gösterilemiyor.',
         'trans.date': 'Tarih',
         'trans.description': 'Açıklama',
         'trans.amount': 'Tutar',
@@ -131,6 +134,8 @@ const translations = {
         // Chart
         'chart.title': 'Finansal Özet',
         'chart.subtitle': 'Son işlemlere göre dağılım',
+        'chart.loading': 'Finansal özet hazırlanıyor...',
+        'chart.unavailable': 'Finansal özet gösterilemiyor.',
         'chart.income': 'Gelir',
         'chart.expense': 'Gider',
         'chart.noData': 'Veri Yok',
@@ -148,6 +153,12 @@ const translations = {
         'transfer.submit': 'Transfer Yap',
         'transfer.success': 'Transfer başarılı!',
         'transfer.fillFields': 'Alanları doldurun',
+        'transfer.invalidFields': 'Farklı iki geçerli hesap ve 1.000.000 TL altında, en fazla iki ondalıklı bir tutar girin. Açıklama en fazla 100 karakter olabilir.',
+        'transfer.pending': 'Bekleyen transferi aynı bilgilerle yeniden göndererek sonucunu kontrol edin.',
+        'transfer.storageError': 'Bekleyen transferin kaydına erişilemedi. İşlem gönderilmedi.',
+        'transfer.denied': 'Transferi tamamlama yetkiniz doğrulanamadı. Bekleyen işlem anahtarı saklandı.',
+        'transfer.rejected': 'Transfer reddedildi. Hesapları, tutarı ve bakiyeyi kontrol edin.',
+        'transfer.confirmLegacyClear': 'Bu eski transfer için makbuz bulunamadı. Sonucu işlem geçmişinden kontrol edin. Geçmişi kontrol ettiyseniz bekleyen kaydı temizlemek için Tamam’a basın.',
         'transfer.noAccounts': 'Hesabınız yok!',
 
         // ATM Modal
@@ -158,10 +169,18 @@ const translations = {
         'atm.confirm': 'İşlemi Onayla',
         'atm.success': 'İşlem Başarılı!',
         'atm.invalidAmount': 'Geçersiz tutar',
+        'atm.pending': 'Bekleyen işlemin sonucunu öğrenmek için aynı tutar ve işlem türüyle yeniden gönderin.',
+        'atm.storageError': 'Bekleyen işlemin kaydına erişilemedi. İşlem gönderilmedi.',
+        'atm.success': 'ATM işlemi başarılı.',
+        'atm.denied': 'Bu hesapta ATM işlemi yapma yetkiniz yok.',
+        'atm.rejected': 'ATM işlemi reddedildi. Tutarı ve bakiyeyi kontrol edin.',
+        'atm.conflict': 'Bu işlem anahtarı farklı bir işlemde kullanılmış. Formu kontrol edip yeniden deneyin.',
 
         // Account Actions
         'account.confirmNew': 'Yeni bir vadesiz hesap açmak istiyor musunuz?',
         'account.created': 'Hesap açıldı!',
+        'account.numberConflict': 'Bu hesap numarası zaten kullanılıyor. Lütfen tekrar deneyin.',
+        'account.createFailed': 'Hesap açılamadı. Lütfen tekrar deneyin.',
         'account.error': 'Hata!',
 
         // Session
@@ -278,6 +297,7 @@ const translations = {
         'dash.balance': 'Balance',
         'dash.transaction': 'Transaction',
         'dash.noAccounts': 'You don\'t have any accounts yet.',
+        'dash.loadingAccounts': 'Loading accounts...',
         'dash.accountsLoading': 'Failed to load account information.',
         'ai.title': 'Smart Finance Assistant',
         'ai.subtitle': 'Get personalized savings advice by analyzing your spending.',
@@ -289,6 +309,8 @@ const translations = {
         'ai.noRecommendations': 'No recommendations found.',
         'ai.error': 'Assistant is busy, please try again later.',
         'trans.recent': 'Recent Transactions',
+        'trans.loadError': 'Failed to load transaction history.',
+        'trans.accountsUnavailable': 'Transaction history is unavailable because the accounts could not be loaded.',
         'trans.date': 'Date',
         'trans.description': 'Description',
         'trans.amount': 'Amount',
@@ -317,6 +339,8 @@ const translations = {
 
         'chart.title': 'Financial Summary',
         'chart.subtitle': 'Distribution based on recent transactions',
+        'chart.loading': 'Preparing financial summary...',
+        'chart.unavailable': 'Financial summary is unavailable.',
         'chart.income': 'Income',
         'chart.expense': 'Expense',
         'chart.noData': 'No Data',
@@ -332,6 +356,12 @@ const translations = {
         'transfer.submit': 'Transfer',
         'transfer.success': 'Transfer successful!',
         'transfer.fillFields': 'Please fill all fields',
+        'transfer.invalidFields': 'Enter two different valid accounts and an amount below TRY 1,000,000 with at most two decimal places. The description can contain up to 100 characters.',
+        'transfer.pending': 'Submit the same pending transfer again to check its outcome.',
+        'transfer.storageError': 'The pending transfer record could not be accessed. The transaction was not sent.',
+        'transfer.denied': 'Permission to complete the transfer could not be verified. The pending key was kept.',
+        'transfer.rejected': 'The transfer was declined. Check the accounts, amount and balance.',
+        'transfer.confirmLegacyClear': 'There is no receipt for this older transfer. Check your transaction history. If you have checked it, select OK to clear the pending record.',
         'transfer.noAccounts': 'You have no accounts!',
         'atm.title': 'ATM Transaction',
         'atm.deposit': 'Deposit',
@@ -340,8 +370,16 @@ const translations = {
         'atm.confirm': 'Confirm Transaction',
         'atm.success': 'Transaction Successful!',
         'atm.invalidAmount': 'Invalid amount',
+        'atm.pending': 'Submit the same amount and action again to confirm the outcome of the pending transaction.',
+        'atm.storageError': 'The pending transaction record could not be accessed. The transaction was not sent.',
+        'atm.success': 'ATM transaction completed.',
+        'atm.denied': 'You do not have permission to perform ATM transactions on this account.',
+        'atm.rejected': 'The ATM transaction was declined. Check the amount and balance.',
+        'atm.conflict': 'This transaction key was used for a different operation. Check the form and try again.',
         'account.confirmNew': 'Do you want to open a new demand deposit account?',
         'account.created': 'Account created!',
+        'account.numberConflict': 'This account number is already in use. Please try again.',
+        'account.createFailed': 'The account could not be opened. Please try again.',
         'account.error': 'Error!',
         'session.expired': 'Your session has expired or invalid login. Please sign in again.',
         'admin.actions': 'Actions',

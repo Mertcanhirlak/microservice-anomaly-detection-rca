@@ -73,19 +73,4 @@ public sealed class SeparatedAccountService(BankDbContext database, ServiceDirec
     private async Task<Hesaplar?> LockedAsync(int id) => (await database.Hesaplars
         .FromSqlInterpolated($"SELECT * FROM hesaplar WHERE hesap_id={id} FOR UPDATE").ToListAsync()).SingleOrDefault();
 
-    public Task<bool> ParaYatirAsync(int hesapId, decimal miktar) => AtmAsync(hesapId, miktar, false);
-    public Task<bool> ParaCekAsync(int hesapId, decimal miktar) => AtmAsync(hesapId, miktar, true);
-
-    private async Task<bool> AtmAsync(int id, decimal amount, bool withdrawal)
-    {
-        if (amount <= 0 || decimal.Round(amount, 2) != amount) return false;
-        await using var transaction = await database.Database.BeginTransactionAsync();
-        var account = await LockedAsync(id);
-        if (account is null || account.AktifMi != true || account.Bakiye is null || (withdrawal && account.Bakiye < amount)) return false;
-        account.Bakiye += withdrawal ? -amount : amount;
-        database.IslemHareketleris.Add(new IslemHareketleri { GonderenHesapId = withdrawal ? id : null,
-            AliciHesapId = withdrawal ? null : id, Miktar = amount, IslemTarihi = DateTime.UtcNow,
-            Aciklama = withdrawal ? "ATM Para Çekme" : "ATM Para Yatırma" });
-        await database.SaveChangesAsync(); await transaction.CommitAsync(); return true;
-    }
 }

@@ -166,6 +166,25 @@ def read_jsonl(path):
         return [json.loads(line) for line in source if line.strip()]
 
 
+def fault_application_confirmed(config, receipt, lease_id):
+    hits = receipt.get("hitCount")
+    if not lease_id or receipt.get("leaseId") != lease_id or type(hits) is not int:
+        return False
+    if hits > 0:
+        return True
+    fault = config["fault"]
+    if not (hits == 0 and config.get("accept_zero_cpu_pressure") is True and fault["kind"] == "cpu_quota"
+            and receipt.get("kind") == fault["kind"] and receipt.get("service") == fault["target"]
+            and receipt.get("status") == "completed"):
+        return False
+    active, late = (receipt.get(name, {}) for name in ("active", "late"))
+    first, last = (point.get("stats", {}).get("nr_throttled") for point in (active, late))
+    return (active.get("quota") == late.get("quota") == fault["quota_us"]
+            and active.get("period") == late.get("period") == 100_000
+            and type(first) is int and first >= 0 and first == last
+            and receipt.get("throttling_delta", {}).get("nr_throttled") == 0)
+
+
 def quality(run, manifest):
     errors, warnings = [], []
     rows = read_jsonl(run / "requests.jsonl")
@@ -179,8 +198,12 @@ def quality(run, manifest):
     by_trace, roots = defaultdict(set), {}
     for span in spans:
         by_trace[span["trace_id"]].add(span["service_name"])
-        if span["service_name"] == "bank-gateway" and span["kind"] == 2:
-            roots[span["trace_id"]] = span
+        if span["service_name"] == "bank-gateway" and span["kind"] == 2 and span.get("http_method"):
+            # YARP also emits SERVER spans. Keep the actual HTTP ingress,
+            # independently of export order, rather than its proxy child.
+            previous = roots.get(span["trace_id"])
+            if previous is None or span["start_time_unix_ns"] < previous["start_time_unix_ns"]:
+                roots[span["trace_id"]] = span
     missing = [row["seq"] for row in sent if row["trace_id"] not in roots]
     successful = [row for row in sent if row["action"] == "transfer" and 200 <= (row.get("http_status") or 0) < 300]
     incomplete = [row["seq"] for row in successful if not by_trace[row["trace_id"]] >= SERVICES]
@@ -194,7 +217,10 @@ def quality(run, manifest):
         errors.append("missing_gateway_trace_roots")
     if incomplete:
         errors.append("incomplete_successful_transfer_traces")
-    expected_traces = {row["trace_id"] for row in sent}
+    # A scheduled warmup request may still be executing at measurement onset.
+    # Its trace is known traffic even if server/proxy work starts after begin.
+    # Unknown traces remain errors; generator-drop rows grant no exemption.
+    expected_traces = {row["trace_id"] for row in rows if row.get("outcome") != "generator_drop"}
     unplanned = [trace_id for trace_id, span in roots.items() if begin <= span["start_time_unix_ns"] <= end and trace_id not in expected_traces]
     if unplanned:
         errors.append("unplanned_gateway_traffic_during_measurement")
@@ -226,7 +252,7 @@ def quality(run, manifest):
     if manifest.get("config", {}).get("fault"):
         receipt_path = run / "labels/fault-receipt.json"
         receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
-        if receipt.get("leaseId") != manifest.get("fault_lease_id") or receipt.get("hitCount", 0) < 1:
+        if not fault_application_confirmed(manifest["config"], receipt, manifest.get("fault_lease_id")):
             errors.append("fault_application_not_confirmed")
     if manifest.get("reconciliation", {}).get("passed") is not True:
         errors.append("database_reconciliation_failed")

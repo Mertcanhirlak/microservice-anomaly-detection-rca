@@ -1,0 +1,258 @@
+{
+  "schema": "bank-ml-window/1.0",
+  "reference_start_unix_ns": "1793972098341850200",
+  "capture_start_unix_ns": "1793971996341850200",
+  "window_index": 7,
+  "services": [
+    {
+      "service": "bank-account",
+      "features": {
+        "cpu_cores": 0.16802852788346404,
+        "memory_bytes": 480901120.0,
+        "request_rate": 8.001357670369508,
+        "trace_latency_p50_seconds": 0.0426292,
+        "trace_error_fraction": 0.0,
+        "history_cpu_cores": 0.18918824807156362,
+        "history_trace_latency_p50_seconds": 0.04174685
+      },
+      "quality": {
+        "counts": {
+          "cpu_cores": 2,
+          "histogram_latency_p95_seconds": 80,
+          "history_cpu_cores": 6,
+          "history_trace_latency_p50_seconds": 6,
+          "memory_bytes": 2,
+          "request_rate": 8,
+          "trace_error_fraction": 79,
+          "trace_latency_p50_seconds": 79,
+          "trace_latency_p95_seconds": 79,
+          "trace_server_rate": 79,
+          "trace_status_coverage": 79
+        },
+        "instances": [
+          "d5755017-1204-466d-b8e1-70dc5187fa8a"
+        ],
+        "issues": {},
+        "last": {
+          "cpu_cores": "1793972177280917500",
+          "histogram_latency_p95_seconds": "1793972177280916200",
+          "history_cpu_cores": "1793972167282615300",
+          "history_trace_latency_p50_seconds": "1793972168290428300",
+          "memory_bytes": "1793972177280917800",
+          "request_rate": "1793972177280917200",
+          "trace": "1793972178161913400",
+          "trace_error_fraction": "1793972178161913400"
+        }
+      },
+      "trace_p95_seconds": 0.4052999,
+      "trace_p95_last_unix_ns": "1793972178161913400",
+      "cpu": {
+        "rate": 0.7715942223933263,
+        "previous_rate": 0.5924056098348383,
+        "previous_asof_unix_ns": "1793972168341850200",
+        "generation": "2026-11-06T13:33:04.823196138Z",
+        "previous_generation": "2026-11-06T13:33:04.823196138Z"
+      }
+    },
+    {
+      "service": "bank-customer",
+      "features": {
+        "cpu_cores": 0.10799642099860829,
+        "memory_bytes": 181530624.0,
+        "request_rate": 16.09946678566006,
+        "trace_latency_p50_seconds": 0.0082952,
+        "trace_error_fraction": 0.0,
+        "history_cpu_cores": 0.10801454003699669,
+        "history_trace_latency_p50_seconds": 0.008174683333333333
+      },
+      "quality": {
+        "counts": {
+          "cpu_cores": 2,
+          "histogram_latency_p95_seconds": 161,
+          "history_cpu_cores": 6,
+          "history_trace_latency_p50_seconds": 6,
+          "memory_bytes": 2,
+          "request_rate": 6,
+          "trace_error_fraction": 159,
+          "trace_latency_p50_seconds": 159,
+          "trace_latency_p95_seconds": 159,
+          "trace_server_rate": 159,
+          "trace_status_coverage": 159
+        },
+        "instances": [
+          "782d721b-106d-4893-b637-0e77c7c2d5c0"
+        ],
+        "issues": {},
+        "last": {
+          "cpu_cores": "1793972176487464100",
+          "histogram_latency_p95_seconds": "1793972176487462400",
+          "history_cpu_cores": "1793972166487132700",
+          "history_trace_latency_p50_seconds": "1793972168274228600",
+          "memory_bytes": "1793972176487464400",
+          "request_rate": "1793972176487463300",
+          "trace": "1793972178299182100",
+          "trace_error_fraction": "1793972178299182100"
+        }
+      },
+      "trace_p95_seconds": 0.0256535,
+      "trace_p95_last_unix_ns": "1793972178299182100",
+      "cpu": {
+        "rate": 0.0,
+        "previous_rate": 0.0,
+        "previous_asof_unix_ns": "1793972168341850200",
+        "generation": "2026-11-06T13:33:04.688317819Z",
+        "previous_generation": "2026-11-06T13:33:04.688317819Z"
+      }
+    },
+    {
+      "service": "bank-gateway",
+      "features": {
+        "cpu_cores": 0.05200615804917456,
+        "memory_bytes": 160167936.0,
+        "request_rate": 8.100958910506236,
+        "trace_latency_p50_seconds": 0.0714482,
+        "trace_error_fraction": 0.0,
+        "history_cpu_cores": 0.06784359594430478,
+        "history_trace_latency_p50_seconds": 0.06920985
+      },
+      "quality": {
+        "counts": {
+          "cpu_cores": 2,
+          "histogram_latency_p95_seconds": 81,
+          "history_cpu_cores": 6,
+          "history_trace_latency_p50_seconds": 6,
+          "memory_bytes": 2,
+          "request_rate": 10,
+          "trace_error_fraction": 79,
+          "trace_latency_p50_seconds": 79,
+          "trace_latency_p95_seconds": 79,
+          "trace_server_rate": 79,
+          "trace_status_coverage": 79
+        },
+        "instances": [
+          "0d7c965c-ccc6-41b4-bde8-7d8fa672ee89"
+        ],
+        "issues": {},
+        "last": {
+          "cpu_cores": "1793972176566764800",
+          "histogram_latency_p95_seconds": "1793972176566763200",
+          "history_cpu_cores": "1793972166567948900",
+          "history_trace_latency_p50_seconds": "1793972168291837700",
+          "memory_bytes": "1793972176566765000",
+          "request_rate": "1793972176566764500",
+          "trace": "1793972178163377600",
+          "trace_error_fraction": "1793972178163377600"
+        }
+      },
+      "trace_p95_seconds": 0.479113,
+      "trace_p95_last_unix_ns": "1793972178163377600",
+      "cpu": {
+        "rate": 0.0,
+        "previous_rate": 0.0,
+        "previous_asof_unix_ns": "1793972168341850200",
+        "generation": "2026-11-06T13:33:04.486931356Z",
+        "previous_generation": "2026-11-06T13:33:04.486931356Z"
+      }
+    },
+    {
+      "service": "bank-risk",
+      "features": {
+        "cpu_cores": 0.050004787958447025,
+        "memory_bytes": 168249344.0,
+        "request_rate": 7.900756418419499,
+        "trace_latency_p50_seconds": 0.0097359,
+        "trace_error_fraction": 0.0,
+        "history_cpu_cores": 0.06934171420979221,
+        "history_trace_latency_p50_seconds": 0.009918783333333334
+      },
+      "quality": {
+        "counts": {
+          "cpu_cores": 2,
+          "histogram_latency_p95_seconds": 79,
+          "history_cpu_cores": 6,
+          "history_trace_latency_p50_seconds": 6,
+          "memory_bytes": 2,
+          "request_rate": 4,
+          "trace_error_fraction": 85,
+          "trace_latency_p50_seconds": 85,
+          "trace_latency_p95_seconds": 85,
+          "trace_server_rate": 85,
+          "trace_status_coverage": 85
+        },
+        "instances": [
+          "e8d89be5-a11a-4570-a415-d93dae3905e1"
+        ],
+        "issues": {},
+        "last": {
+          "cpu_cores": "1793972176388217400",
+          "histogram_latency_p95_seconds": "1793972176388216200",
+          "history_cpu_cores": "1793972166389174900",
+          "history_trace_latency_p50_seconds": "1793972168257253400",
+          "memory_bytes": "1793972176388217700",
+          "request_rate": "1793972176388217100",
+          "trace": "1793972178283994200",
+          "trace_error_fraction": "1793972178283994200"
+        }
+      },
+      "trace_p95_seconds": 0.0299287,
+      "trace_p95_last_unix_ns": "1793972178283994200",
+      "cpu": {
+        "rate": 0.0,
+        "previous_rate": 0.0,
+        "previous_asof_unix_ns": "1793972168341850200",
+        "generation": "2026-11-06T13:33:04.538147145Z",
+        "previous_generation": "2026-11-06T13:33:04.538147145Z"
+      }
+    },
+    {
+      "service": "bank-transfer",
+      "features": {
+        "cpu_cores": 0.04900240748827974,
+        "memory_bytes": 164378624.0,
+        "request_rate": 4.30021122637544,
+        "trace_latency_p50_seconds": 0.0623629,
+        "trace_error_fraction": 0.0,
+        "history_cpu_cores": 0.0598389991977022,
+        "history_trace_latency_p50_seconds": 0.06527156666666667
+      },
+      "quality": {
+        "counts": {
+          "cpu_cores": 2,
+          "histogram_latency_p95_seconds": 43,
+          "history_cpu_cores": 6,
+          "history_trace_latency_p50_seconds": 6,
+          "memory_bytes": 2,
+          "request_rate": 2,
+          "trace_error_fraction": 40,
+          "trace_latency_p50_seconds": 40,
+          "trace_latency_p95_seconds": 40,
+          "trace_server_rate": 40,
+          "trace_status_coverage": 40
+        },
+        "instances": [
+          "6ef9325b-883c-4d71-ab9e-5154951322d1"
+        ],
+        "issues": {},
+        "last": {
+          "cpu_cores": "1793972177644627200",
+          "histogram_latency_p95_seconds": "1793972177644625300",
+          "history_cpu_cores": "1793972167645118500",
+          "history_trace_latency_p50_seconds": "1793972168291100100",
+          "memory_bytes": "1793972177644627700",
+          "request_rate": "1793972177644626500",
+          "trace": "1793972178162573300",
+          "trace_error_fraction": "1793972178162573300"
+        }
+      },
+      "trace_p95_seconds": 0.471704,
+      "trace_p95_last_unix_ns": "1793972178162573300",
+      "cpu": {
+        "rate": 0.0,
+        "previous_rate": 0.0,
+        "previous_asof_unix_ns": "1793972168341850200",
+        "generation": "2026-11-06T13:33:05.978500442Z",
+        "previous_generation": "2026-11-06T13:33:05.978500442Z"
+      }
+    }
+  ]
+}

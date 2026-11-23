@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 REPO = Path(__file__).resolve().parents[1]
-if (REPO / "experiments/control/experiment.lock").exists():
+if any((REPO / "experiments/control" / name).exists() for name in ("experiment.lock", "fault-study.lock")):
     raise SystemExit("An experiment owns the environment; acceptance checks cannot run now.")
 OUT = REPO.parent / "validation/service-split"
 OUT.mkdir(parents=True, exist_ok=True)

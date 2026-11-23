@@ -1,5 +1,6 @@
 using BankBackend.DTOs;
 using BankBackend.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -10,6 +11,7 @@ namespace BankBackend.Controllers
     /// </summary>
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class AiController : ControllerBase
     {
         private readonly IAiAdvisoryService _aiService;

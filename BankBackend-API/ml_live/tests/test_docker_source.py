@@ -1,0 +1,30 @@
+from http.client import IncompleteRead
+import unittest
+from unittest.mock import patch
+
+from ml_live import docker_source
+
+
+class DockerTransportTests(unittest.TestCase):
+    def test_incomplete_local_http_response_is_retried_with_fresh_data(self):
+        complete = {"samples": [{"actual": "observation"}], "generations": {"account": "one"}}
+        with patch.object(docker_source, "snapshot_once", side_effect=[IncompleteRead(b""), complete]) as read, \
+                patch.object(docker_source.time, "sleep"):
+            result = docker_source.snapshot()
+        self.assertEqual(2, read.call_count)
+        self.assertEqual(1, result["transport_retries"])
+        self.assertEqual(complete["samples"], result["samples"])
+
+    def test_persistent_transport_failure_is_bounded_and_not_zero_filled(self):
+        with patch.object(docker_source, "snapshot_once", side_effect=IncompleteRead(b"")) as read, \
+                patch.object(docker_source.time, "sleep"):
+            with self.assertRaises(IncompleteRead):
+                docker_source.snapshot()
+        self.assertEqual(3, read.call_count)
+
+    def test_schema_failure_is_not_hidden_as_a_transport_retry(self):
+        with patch.object(docker_source, "snapshot_once", side_effect=ValueError("schema")) as read, \
+                patch.object(docker_source.time, "sleep"):
+            with self.assertRaisesRegex(ValueError, "schema"):
+                docker_source.snapshot()
+        self.assertEqual(1, read.call_count)

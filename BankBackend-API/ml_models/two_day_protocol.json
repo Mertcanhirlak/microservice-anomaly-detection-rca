@@ -1,0 +1,65 @@
+{
+  "schema": "bank-two-day-study-protocol/1.0",
+  "revision": "20261102-r2",
+  "scope": "Exploratory development; reviewed data and earlier V2 results are already known",
+  "blind_preregistration_claimed": false,
+  "algorithm_contract": "ml_models/v2_development.json",
+  "method_math_and_hyperparameters_changed": false,
+  "features_changed": false,
+  "missing_values_imputed": false,
+  "roles_may_change": false,
+  "random_window_splitting": false,
+  "plans": {
+    "joint": {
+      "train_days": [1, 2],
+      "calibration_days": [1, 2],
+      "evaluation_days": [],
+      "purpose": "New two-day development candidates, awaiting independent fault/control development evaluation"
+    },
+    "cross_day": {
+      "train_days": [1],
+      "calibration_days": [1],
+      "evaluation_days": [2],
+      "evaluation_partition": "validation",
+      "day2_training_sessions_used": false,
+      "purpose": "Healthy next-day development check; not a final blind test or fault detection evaluation"
+    }
+  },
+  "calibration": {
+    "threshold": "Maximum valid healthy calibration score, separately per service/method/head",
+    "decision": "Strictly greater than threshold",
+    "calibration_zero_alarms_are_independent_success": false,
+    "effect_of_more_calibration_data": "A larger observed maximum may raise the threshold; improved fault recall is not assumed",
+    "constant_healthy_error": "IF keeps its train-only constant-column exclusion; statistical/error guards retain the feature"
+  },
+  "cross_day_metrics": [
+    "service and five-service-system false positives, true negatives, unknowns",
+    "false alarm fractions over decided and all healthy windows",
+    "decision coverage",
+    "false-positive windows per measured hour",
+    "alarm episode starts per measured hour; consecutive alarm windows within one session form an episode",
+    "per-session and traffic/mix condition results",
+    "reference versus directional system decision differences"
+  ],
+  "healthy_engineering_reference": {
+    "maximum_false_alarm_fraction_of_decided_system_windows": 0.05,
+    "minimum_system_decision_coverage": 0.90,
+    "is_statistical_guarantee": false,
+    "is_sufficient_for_candidate_selection": false
+  },
+  "execution_order": [
+    "Verify the explicit day-one completion bridge and day-two source/image/runtime compatibility",
+    "Seal combined numeric inputs with all original roles and train-only graphs",
+    "Register both plans and numeric fit/calibration bindings before fitting",
+    "Fit and seal all four methods for five services for BOTH plans before scoring day-two held-out values",
+    "Write every cross-day prediction before reporting healthy development metrics",
+    "Do not select a final method without fault/control development evaluation"
+  ],
+  "remaining_before_final_freeze": [
+    "Targeted matched healthy-control/fault development pilot and replicated campaign",
+    "Fault recall, abstention, event-time delay and joint-model healthy false-alarm evaluation",
+    "Explicit candidate decision followed by a new final model/policy freeze",
+    "New blind healthy/fault captures after final freeze",
+    "RCA, resource/dependency and telemetry-masking experiments remain in scope"
+  ]
+}

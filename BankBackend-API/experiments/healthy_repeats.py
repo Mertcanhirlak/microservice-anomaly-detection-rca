@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from experiments.engine import Runner, command, http, source_snapshot, stack_snapshot, utc
-from experiments.protocol import LOCK, REPO, SERVICES, atomic_json, build_plan, digest, load_config
+from experiments.protocol import CONTROL, LOCK, REPO, SERVICES, atomic_json, build_plan, digest, load_config
 
 
 def design():
@@ -34,7 +34,7 @@ def config_for(row, study_name):
 
 
 def create_study():
-    if LOCK.exists():
+    if LOCK.exists() or (CONTROL / "fault-study.lock").exists():
         raise RuntimeError("Another active or interrupted session owns the environment")
     name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-healthy-repeats")
     path = REPO / "experiments/studies" / name
@@ -93,7 +93,7 @@ def ensure_ready():
 def execute_study(path):
     path = Path(path).resolve()
     record = json.loads((path / "study.json").read_text())
-    if record["status"] != "planned" or LOCK.exists() or digest(record["design"]) != record["design_sha256"]:
+    if record["status"] != "planned" or LOCK.exists() or (CONTROL / "fault-study.lock").exists() or digest(record["design"]) != record["design_sha256"]:
         raise ValueError("A new unmodified planned study with no experiment lock is required")
     # Validate every config before starting, including the deliberately extended warm-up.
     for row in record["design"]:
@@ -106,7 +106,7 @@ def execute_study(path):
     expected_images = None
     try:
         for row in record["design"]:
-            if LOCK.exists():
+            if LOCK.exists() or (CONTROL / "fault-study.lock").exists():
                 raise RuntimeError("Unexpected experiment lock between study sessions")
             if row["condition"] == "fresh":
                 command("docker", "compose", "-f", "compose.microservices.yml", "restart", *sorted(SERVICES))

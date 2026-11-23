@@ -22,7 +22,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 });
 builder.Services.AddAuthorization();
 var app = builder.Build();
+const string transferHandlerEntered = "bank.transfer.handler_entered";
 app.UseBankTelemetry();
+app.Use(async (context, next) =>
+{
+    var serverActivity = Activity.Current;
+    await next(context);
+    if (context.Response.StatusCode == 503 &&
+        string.Equals(context.Request.Path.Value, "/api/Transfer/execute", StringComparison.OrdinalIgnoreCase))
+    {
+        serverActivity?.SetTag("bank.transfer.response_stage",
+            context.Items.ContainsKey(transferHandlerEntered) ? "handler" : "before_handler");
+    }
+});
 app.UseServiceBoundary();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -31,6 +43,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ready", service = "bank-t
 app.MapPost("/api/Transfer/execute", async (TransferDto transfer, HttpContext context,
     IHttpClientFactory clients, ILoggerFactory loggerFactory) =>
 {
+    context.Items[transferHandlerEntered] = true;
     if (!Guid.TryParse(context.Request.Headers["Idempotency-Key"], out var key) || key == Guid.Empty)
         return Results.BadRequest(new { error = "A GUID Idempotency-Key is required." });
     context.Response.Headers["Idempotency-Key"] = key.ToString();

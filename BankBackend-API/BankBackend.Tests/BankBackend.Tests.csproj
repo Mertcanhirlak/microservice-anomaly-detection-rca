@@ -28,7 +28,7 @@
   <ItemGroup>
     <None Include="..\init_db.sql" Link="Sql\schema.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\BankBackend\db_setup.sql" Link="Sql\functions.sql" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\infrastructure\sql\04-transfer-requests.sql" Link="Sql\receipts.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\BankBackend\Sql\operation_receipts.sql" Link="Sql\receipts.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\infrastructure\sql\06-risk-outbox.sql" Link="Sql\outbox.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

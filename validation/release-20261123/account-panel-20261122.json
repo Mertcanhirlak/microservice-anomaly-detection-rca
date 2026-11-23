@@ -1,0 +1,146 @@
+{
+  "panel_sha256": "078bc8cf9a2de571e262d1858650c19a7ce241aa0bd00b8d23066c05a5484b0d",
+  "study": "20261122T153046Z-live-account-cpu-30000-ea4cf650",
+  "study_status": "completed",
+  "study_seal": {
+    "state_sha256": "e02b3e40352dd9dafc99c20dfe975ea6f9970df8d9e26870ec1e4db554b83c9f",
+    "protocol_sha256": "761a25769df7b12718b52b5fa685cb70532ff45422ccbe9e92a469a2e1ffcc22"
+  },
+  "archived_windows": [
+    {
+      "capture": "20261122T141409Z-live-03-bank-account-control-5b4939c6",
+      "index": 0,
+      "state": "clear"
+    },
+    {
+      "capture": "20261122T141409Z-live-03-bank-account-control-5b4939c6",
+      "index": 6,
+      "state": "unknown"
+    },
+    {
+      "capture": "20261122T141409Z-live-03-bank-account-control-5b4939c6",
+      "index": 23,
+      "state": "confirmed"
+    },
+    {
+      "capture": "20261122T141409Z-live-03-bank-account-control-5b4939c6",
+      "index": 27,
+      "state": "confirmed"
+    },
+    {
+      "capture": "20261122T150136Z-live-03-bank-account-treatment-e23e61d1",
+      "index": 8,
+      "state": "early"
+    },
+    {
+      "capture": "20261122T150136Z-live-03-bank-account-treatment-e23e61d1",
+      "index": 9,
+      "state": "confirmed"
+    },
+    {
+      "capture": "20261122T150136Z-live-03-bank-account-treatment-e23e61d1",
+      "index": 16,
+      "state": "clear"
+    }
+  ],
+  "http_demos": [
+    {
+      "key": "risk-503",
+      "state": "unknown",
+      "application": "Alarm",
+      "source": "bank-risk"
+    },
+    {
+      "key": "missing-link",
+      "state": "unknown",
+      "application": "Alarm",
+      "source": "Kararsız"
+    }
+  ],
+  "live_captures": [
+    {
+      "ordinal": 0,
+      "condition": "control",
+      "run": "20261122T153322Z-live-startup-control-3365a371",
+      "sealed_artifacts": 25,
+      "browser_windows": 0,
+      "browser_phase_states": {}
+    },
+    {
+      "ordinal": 1,
+      "condition": "control",
+      "run": "20261122T153930Z-live-01-bank-account-control-905360bd",
+      "sealed_artifacts": 25,
+      "browser_windows": 20,
+      "browser_phase_states": {
+        "control": {
+          "clear": 20
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "condition": "treatment",
+      "run": "20261122T154753Z-live-02-bank-account-treatment-c0295654",
+      "sealed_artifacts": 26,
+      "browser_windows": 20,
+      "browser_phase_states": {
+        "boundary": {
+          "unknown": 1,
+          "clear": 1
+        },
+        "healthy": {
+          "clear": 6
+        },
+        "intervention": {
+          "confirmed": 6,
+          "clear": 2
+        },
+        "recovery": {
+          "clear": 4
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "condition": "treatment",
+      "run": "20261122T155735Z-live-03-bank-account-treatment-428c2159",
+      "sealed_artifacts": 26,
+      "browser_windows": 20,
+      "browser_phase_states": {
+        "boundary": {
+          "unknown": 1,
+          "clear": 1
+        },
+        "healthy": {
+          "clear": 6
+        },
+        "intervention": {
+          "early": 4,
+          "confirmed": 4
+        },
+        "recovery": {
+          "clear": 4
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "condition": "control",
+      "run": "20261122T160603Z-live-04-bank-account-control-1a328bed",
+      "sealed_artifacts": 25,
+      "browser_windows": 20,
+      "browser_phase_states": {
+        "control": {
+          "clear": 20
+        }
+      }
+    }
+  ],
+  "environment_restored": true,
+  "regression_tests_passed": {
+    "ml_api": 25,
+    "ml_live": 60,
+    "scripts": 48
+  }
+}

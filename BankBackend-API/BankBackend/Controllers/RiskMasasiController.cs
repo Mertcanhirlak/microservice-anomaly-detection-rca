@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using BankBackend.Data;
 using BankBackend.Models;
@@ -11,6 +12,7 @@ namespace BankBackend.Controllers
     /// </summary>
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class RiskMasasiController : ControllerBase
     {
         private readonly BankDbContext _context;

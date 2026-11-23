@@ -31,7 +31,9 @@ Thumbs.db
 /BankBackend-API/experiments/studies/
 /BankBackend-API/datasets/prepared/
 /BankBackend-API/datasets/features/
+/BankBackend-API/datasets/collections/
 /BankBackend-API/models/runs/
+/BankBackend-API/observability/runs/
 
 # Small, explicitly selected frozen model/evaluation snapshots are added
 # separately; this does not include raw telemetry or generated datasets.

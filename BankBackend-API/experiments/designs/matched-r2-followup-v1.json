@@ -1,0 +1,20 @@
+{
+  "schema": "bank-matched-r2-pilot-design/1.0",
+  "profile": "r2-followup",
+  "partition": "development_only",
+  "warmup_seconds": 90,
+  "warmup_lead_in_seconds": 12,
+  "measurement_seconds": 120,
+  "comparison_window": {"start_seconds": 30, "duration_seconds": 30},
+  "recovery_seconds": 60,
+  "max_in_flight": 32,
+  "max_dispatch_lag_ms": 250,
+  "archive_check_seconds": 60,
+  "cases": [
+    {"id": "account-delay-250-10-balanced", "scenario": "account-delay-250", "rps": 10, "mix": "balanced", "fault": {"kind": "delay", "target": "bank-account", "delay_ms": 250}},
+    {"id": "transfer-error-10-write", "scenario": "transfer-error", "rps": 10, "mix": "write-heavy", "fault": {"kind": "error", "target": "bank-transfer"}}
+  ],
+  "repetitions": [1, 2],
+  "final_blind_test": false,
+  "research_sufficiency_claimed": false
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "bank-anomaly-v2-development/1.0",
+  "status": "protocol_only",
+  "revision": "20261031-r1",
+  "study_kind": "exploratory_development_on_previously_reviewed_data",
+  "candidate_scores_examined_before_this_protocol": false,
+  "data_and_old_test_results_already_examined": true,
+  "blind_preregistration_claimed": false,
+  "learning_setting": "normal-only unsupervised anomaly modelling used for novelty detection; no fault labels in fit or calibration",
+  "input": {
+    "collection": "datasets/collections/20261031T084208Z-collection-development-bdac35dc-reviewed",
+    "campaign": "experiments/studies/20261031T084208Z-collection-development-bdac35dc",
+    "train_candidate_ordinals": [6, 8, 15],
+    "validation_ordinals": [1, 2, 5, 7],
+    "development_control_ordinals": [4, 9, 12, 13],
+    "development_fault_ordinals": [3, 10, 11, 14],
+    "excluded_ordinals": [16],
+    "roles_may_change": false,
+    "random_window_splitting": false,
+    "independent_sampling_unit": "session/process lifecycle; paired sessions also share workload and host/day",
+    "validation_is_strictly_forward_in_time": false,
+    "required_bindings": ["selection.json", "processing.json", "processing-seal.json", "prepared/manifest.json", "features/manifest.json"]
+  },
+  "features": {
+    "schema": "telemetry-features/1.1",
+    "window_seconds": 10,
+    "history_seconds": 60,
+    "allowlist": ["cpu_cores", "memory_bytes", "request_rate", "trace_latency_p50_seconds", "trace_error_fraction", "history_cpu_cores", "history_trace_latency_p50_seconds"],
+    "first_iteration_adds_features": false,
+    "labels_ids_timestamps_are_model_inputs": false,
+    "p95_is_a_model_input": false,
+    "imputation": "none",
+    "reference_fit_rows": "same full-vector eligible_for_bank_fitting keys for every method, including guard parameter fitting",
+    "minimum_fit_rows_per_service": 30,
+    "minimum_calibration_rows_per_service_or_head": 8
+  },
+  "preprocessing": {
+    "fit_partition": "train only",
+    "center": "training median",
+    "scale": "max(1.4826 * training MAD, training IQR / 1.349, fixed floor)",
+    "scale_floors": {
+      "cpu_cores": 0.001,
+      "memory_bytes": 1048576,
+      "request_rate": 0.1,
+      "trace_latency_p50_seconds": 0.001,
+      "trace_error_fraction": 0.01,
+      "history_cpu_cores": 0.001,
+      "history_trace_latency_p50_seconds": 0.001
+    },
+    "floors_are_service_level_objectives": false,
+    "statistical_heads_keep_training_constant_features": true,
+    "if_constant_selection": "drop exactly training-constant columns; save the mask; do not reselect on validation/development data"
+  },
+  "isolation_forest": {
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "contamination": "auto",
+    "max_features": 1.0,
+    "bootstrap": false,
+    "n_jobs": 1,
+    "random_state": 20261028,
+    "score": "negative score_samples",
+    "builtin_predict_threshold_used": false
+  },
+  "methods": [
+    {
+      "id": "reference_robust",
+      "role": "reference",
+      "score": "max(abs(robust_scaled_value)) across all seven features",
+      "input_requirement": "complete eligible seven-feature vector",
+      "changes_frozen_v1": false
+    },
+    {
+      "id": "reference_if",
+      "role": "reference",
+      "score": "Isolation Forest negative score_samples with train-only preprocessing and constant-column selection",
+      "input_requirement": "complete eligible seven-feature vector, matching the existing loader",
+      "changes_frozen_v1": false
+    },
+    {
+      "id": "directional_robust",
+      "role": "candidate",
+      "score": "maximum per-feature contribution",
+      "input_requirement": "complete eligible seven-feature vector",
+      "directions": {
+        "cpu_cores": "absolute",
+        "memory_bytes": "absolute",
+        "request_rate": "absolute",
+        "trace_latency_p50_seconds": "positive_part",
+        "trace_error_fraction": "positive_part",
+        "history_cpu_cores": "absolute",
+        "history_trace_latency_p50_seconds": "positive_part"
+      },
+      "positive_part": "max(0, robust_scaled_value)",
+      "hypothesis": "Latency decreases should not by themselves produce an upper-latency anomaly"
+    },
+    {
+      "id": "hybrid_if_guards",
+      "role": "candidate",
+      "heads": ["reference_if", "current_latency_upper", "current_error_upper"],
+      "guard_features": {
+        "current_latency_upper": "trace_latency_p50_seconds",
+        "current_error_upper": "trace_error_fraction"
+      },
+      "guard_score": "max(0, (observed_value - training_median) / training_robust_scale)",
+      "guard_fit_keys": "same complete training keys used by reference_if; no extra fitting rows",
+      "guard_calibration_keys": "all validation windows with that current feature individually valid; do not require historical latency",
+      "guard_eligibility": "finite observed value, applicable instrumentation/status semantics, no structural quality violation, at most one service instance, no future observation",
+      "positive_rule": "true if any available head exceeds its own fixed threshold",
+      "negative_rule": "false only if every required head is available and none alarms; otherwise null",
+      "score_aggregation": "no numerical averaging or comparison of raw IF and guard scores",
+      "hypothesis": "Observed latency/error increases can alarm even when a tree score does not cross its threshold or historical features are absent",
+      "claimed_as_pure_ml": false
+    }
+  ],
+  "calibration": {
+    "partition": "healthy validation only",
+    "threshold": "maximum available valid validation score, separately per service and method/head",
+    "decision": "score strictly greater than threshold",
+    "threshold_grid_search": false,
+    "fault_labels_or_development_scores_used": false,
+    "validation_zero_alarms_are_independent_success": false,
+    "probability_or_false_alarm_guarantee_claimed": false,
+    "insufficient_head_rows": "stop and report; no arbitrary threshold or filling"
+  },
+  "execution_order": [
+    "Verify sealed input selection, processing outputs, feature policy and idle experiment locks",
+    "Implement and test the four method contracts on artificial fixtures",
+    "Fit train-only parameters and calibrate validation-only thresholds for all five services",
+    "Seal the full candidate bundle with data keys, runtime, source and output hashes before development scoring",
+    "Write predictions for every development service-window before joining evaluation labels",
+    "Evaluate all references and candidates with the same labels and preserved unknown decisions",
+    "Apply the fixed engineering selection rule; report no qualifying candidate if none passes"
+  ],
+  "evaluation": {
+    "scope": "development only, not a final test or generalization estimate",
+    "system_positive": "any observed service alarm",
+    "system_negative": "no alarm and all five service decisions available",
+    "system_unknown": "no alarm and at least one unavailable service decision",
+    "positive_windows": "(a,b] overlaps [fault_start,fault_end): b > fault_start and a < fault_end",
+    "negative_windows": "all complete healthy controls plus the pre-injection windows of fault sessions",
+    "post_fault": "recovery_unknown; keep predictions but exclude from binary metrics",
+    "no_alarm_is_not_imputed_for_unknown": true,
+    "service_not_root_is_not_a_negative_label": true,
+    "required_outputs": ["all_predictions_with_head_scores_and_reasons", "per_session_and_system_confusion_counts", "false_alarms_over_decided_and_all_negative_windows", "positive_alarm_fraction_including_unknown_positives", "positive_and_negative_decision_coverage", "alarm_before_injection", "first_alarm_asof_and_first_scoring_opportunity", "clean_event_detection_count", "feature_and_guard_availability"],
+    "clean_event_detected": "at least one alarm in an injection-overlap window AND no alarm in that session pre-injection prefix",
+    "event_time_delay_is_online_delivery_latency": false,
+    "window_independence_confidence_intervals": false,
+    "root_cause_ranking_evaluated": false
+  },
+  "candidate_selection": {
+    "eligible_method_ids": ["directional_robust", "hybrid_if_guards"],
+    "engineering_targets_not_statistical_guarantees": true,
+    "maximum_false_alarm_fraction_of_decided_negative_windows": 0.05,
+    "minimum_negative_decision_coverage": 0.90,
+    "minimum_positive_decision_coverage": 0.90,
+    "ranking": ["most cleanly detected fault sessions", "highest mean per-session positive alarm fraction, counting unknown positives in each denominator", "lowest false-alarm fraction of decided negative windows", "highest positive decision coverage", "prefer directional_robust in an exact tie"],
+    "if_none_qualifies": "record no_qualifying_candidate; retain all results; revise only in a named subsequent development protocol",
+    "automatic_hyperparameter_search_or_post_score_threshold_edits": false,
+    "report_all_four_methods": true
+  },
+  "before_final_model_freeze": {
+    "complete_missing_training_condition": "new healthy fixed 1 rps read-heavy training session; never relabel validation session 5 or salvage session 16",
+    "add_independent_repetitions": "different days/seeds, review source/image cohorts before joining",
+    "any_added_fit_data_requires_new_revision_and_full_recalibration": true,
+    "fresh_blind_test_capture_begins_after_final_freeze": true,
+    "opened_v1_tests_and_current_development_data_may_be_final_blind_tests": false
+  },
+  "artifacts": {
+    "development_bundle": "new directory under models/runs; never overwrite V1",
+    "development_evaluation": "separate new directory under models/runs",
+    "every_candidate_parameter_and_threshold_sealed_before_scoring": true,
+    "final_deployment_or_rca_in_this_step": false
+  },
+  "references": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html",
+    "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "https://scikit-learn.org/stable/common_pitfalls.html"
+  ]
+}

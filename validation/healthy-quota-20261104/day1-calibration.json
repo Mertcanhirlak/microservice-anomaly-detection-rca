@@ -1,0 +1,645 @@
+{
+  "scope": "development; thresholds fixed before Day 2",
+  "calibration_study": "20261104T143233Z-healthy-quota-continuation-e90fe1b7",
+  "calibration_collection_sha256": "8e4fe3429c8f05f6b61b5a3378f6eb4ebff55b65f50e24d4fe5be5b587507029",
+  "method": "per-service maximum of two-consecutive-window minimum throttling rates, reset at measurement start and at 60 s",
+  "fixed_application_policy": "stage 27 p95 or trace error",
+  "inputs_sha256": {
+    "BankBackend-API/experiments/studies/20261104T143233Z-healthy-quota-continuation-e90fe1b7/collection.json": "8e4fe3429c8f05f6b61b5a3378f6eb4ebff55b65f50e24d4fe5be5b587507029",
+    "BankBackend-API/datasets/collections/20261104T143233Z-healthy-quota-continuation-e90fe1b7/processing.json": "ff72fff8b86f27212d4ced2577044baeaf16ecccd5d2463ef9255a29e0871dae",
+    "BankBackend-API/models/runs/20261102-v2-two-day-r2/manifest.json": "d36320af3f7602c2d179edffe494f725c1a650d44e2ef14895123b6136edb930",
+    "BankBackend-API/experiments/studies/20261104T143233Z-healthy-quota-continuation-e90fe1b7/study.json": "e0f2ef876584fb58be7141012f1315fd2cb676ea35d120b4956105b7ecbdcb8e",
+    "BankBackend-API/experiments/studies/20261104T143233Z-healthy-quota-continuation-e90fe1b7/counter-review.json": "d00947e0f83016832ad0704c537fa8ebb58da8ad76a17b5eaf05c9b52654ef7d",
+    "BankBackend-API/models/runs/20261104T143233Z-healthy-quota-continuation-e90fe1b7-evaluation/manifest.json": "15d4107c48bdb9055f01ae423a4e22a7473a80cb94b92f0e2002e892c1d33e9e",
+    "validation/trace-guards-20261104/results.json": "f0ee28817507ddacb9de1f5b0305e9cf1101526ace19a4e5fa3883d43afd7a87",
+    "validation/healthy-quota-20261104/calibrate.py": "94286b34ad97ba6ab348bafed4703eb643a89004b0bd30f71bb070ed193b8688",
+    "validation/nominal-cpu-pilot-20261104/review_nominal.py": "3d04acb32bb611e2c986d421eb3f526851d4126fa73287024c0377c0c84d72b5",
+    "validation/account-cpu-counter-20261104/evaluate.py": "0e959cf68fca8593540839d237d16eb9d657460748b7aa32e0eaedca17fda3a3",
+    "validation/cpu-study-review-20261104/review.py": "94dc5aeace0ec75ad40f9e5f0f34309aa7d29c6ff8176b02f37a02a8827ec158",
+    "BankBackend-API/experiments/cpu_counter_pilot.py": "9bf39df75e60a0cbb85c8010b1b7b153a47dcf959aabeb08638e14ee4afc7120",
+    "BankBackend-API/ml_models/evaluation.py": "8da5d2a752c482e0ce75a497ec5e49fb20d9c43d4461b3890d40ed8a4d63def0",
+    "BankBackend-API/experiments/runs/20261104T133750Z-cpu-01-bank-transfer-control-3fcfc821/seal.json": "2c9b0ee9c0f81842238cf36548af9142cc0c86c375fd2042732ccd5479b22c1d",
+    "BankBackend-API/experiments/runs/20261104T133750Z-cpu-01-bank-transfer-control-3fcfc821/raw/cpu-counter-samples.jsonl": "520efdd62d92f049e49af849f943c5b25e7633284c967ce732f04e2e9a784898",
+    "BankBackend-API/experiments/runs/20261104T134346Z-cpu-02-bank-account-control-1aad5043/seal.json": "deb5194c662873cd112174eb9786f0c729dd67c127df7ba129d3ec86f456bd83",
+    "BankBackend-API/experiments/runs/20261104T134346Z-cpu-02-bank-account-control-1aad5043/raw/cpu-counter-samples.jsonl": "e2068384b821d3c03279cd46cf8c8396410d61e636d1d8323533add379d3fe5f",
+    "BankBackend-API/experiments/runs/20261104T135008Z-cpu-03-bank-transfer-control-dacdb80a/seal.json": "8e4c6633b980bc3cb398ce8b87892cfef20156412764b24bf2464c2a3e69101a",
+    "BankBackend-API/experiments/runs/20261104T135008Z-cpu-03-bank-transfer-control-dacdb80a/raw/cpu-counter-samples.jsonl": "25bd07b716dfbe7e5c429a2ad25b1e2c95d7a3e4e02642b3548d61ee5117f85a",
+    "BankBackend-API/experiments/runs/20261104T135607Z-cpu-04-bank-account-control-412bdd02/seal.json": "1aaba8887040ad14cabf67507ee52cb382ee7f6c51168f35fdb1181242c97288",
+    "BankBackend-API/experiments/runs/20261104T135607Z-cpu-04-bank-account-control-412bdd02/raw/cpu-counter-samples.jsonl": "f13c87b2b43f511b89f47294f50d7bafd73528065d4b5c3241d52dfd8e0ba1ad",
+    "BankBackend-API/experiments/runs/20261104T140204Z-cpu-05-bank-account-control-0d86c517/seal.json": "6722d528031c64fdcddd8f527f16758e1a07bd070581384417bf276bca743de3",
+    "BankBackend-API/experiments/runs/20261104T140204Z-cpu-05-bank-account-control-0d86c517/raw/cpu-counter-samples.jsonl": "90a6a8918177f8be1433583808f96b2b6744b4b434ddc40163228580d2f3ec54",
+    "BankBackend-API/experiments/runs/20261104T140756Z-cpu-06-bank-account-control-01544320/seal.json": "40721fe156dbb80437e3450edfe4f94e7a97d99a885b96d17f94e72b7cb35752",
+    "BankBackend-API/experiments/runs/20261104T140756Z-cpu-06-bank-account-control-01544320/raw/cpu-counter-samples.jsonl": "7dd95ddbbbb7a272fb2c48fae813cb7ee8aa9448673550669bec7d5fc92e61c9",
+    "BankBackend-API/experiments/runs/20261104T141417Z-cpu-07-bank-account-control-3c19891a/seal.json": "60a32f25f2e0d7717ed4e09671cdc96bd51bb0df323593b9fefc1516fd23cab6",
+    "BankBackend-API/experiments/runs/20261104T141417Z-cpu-07-bank-account-control-3c19891a/raw/cpu-counter-samples.jsonl": "f157b19fcffb54bfc016d8cb6c93743c6947652f654484ac635889d6f8cbd100",
+    "BankBackend-API/experiments/runs/20261104T143416Z-cpu-08-bank-account-control-922b0e2f/seal.json": "32c3792f46b7af3452900b82c390e4c14b13c9cbe0a198b31ea278fcfe004594",
+    "BankBackend-API/experiments/runs/20261104T143416Z-cpu-08-bank-account-control-922b0e2f/raw/cpu-counter-samples.jsonl": "eddcd62ab6b160571bafae6631fe0d500e0849b93c98c80637dd578459f066b2",
+    "BankBackend-API/experiments/runs/20261104T144014Z-cpu-09-bank-transfer-control-8bcdb0ae/seal.json": "296fe73b3089fdbe81441c593e1da642b9347412981524f2ffc73c2fb9180a11",
+    "BankBackend-API/experiments/runs/20261104T144014Z-cpu-09-bank-transfer-control-8bcdb0ae/raw/cpu-counter-samples.jsonl": "d87d00fd614c13b7fd1d5f0f1046f1289161d6149264735eb0cc231fca9dd4f0",
+    "BankBackend-API/experiments/runs/20261104T144651Z-cpu-10-bank-account-control-4185cc1f/seal.json": "b3a3ea99f5c3acbfb073ee7fafd59e7f783da732d3ce438f2c1892c1c5769507",
+    "BankBackend-API/experiments/runs/20261104T144651Z-cpu-10-bank-account-control-4185cc1f/raw/cpu-counter-samples.jsonl": "0f0a8c9023eb1be12815588a32ea56fa9160e3012f94237a614b87eff6e2db27",
+    "BankBackend-API/experiments/runs/20261104T145247Z-cpu-11-bank-account-control-8b159eb2/seal.json": "cea79851904e95ba81c89069a4a02124b1cd8d882f6accb97fc6b1e23ce4e92b",
+    "BankBackend-API/experiments/runs/20261104T145247Z-cpu-11-bank-account-control-8b159eb2/raw/cpu-counter-samples.jsonl": "2fa6537ca8c2c28f4540bfe9d6115e478262cfa0991926b2678771640cf50cf6",
+    "BankBackend-API/experiments/runs/20261104T145916Z-cpu-12-bank-transfer-control-942a3b10/seal.json": "6c5b1cd14f6411523bbed024c0e5b4d781017c27861a2d348b2b58e78dae6c61",
+    "BankBackend-API/experiments/runs/20261104T145916Z-cpu-12-bank-transfer-control-942a3b10/raw/cpu-counter-samples.jsonl": "89abaa21a82c03cdeb3ee75fb66eddcb6b621d90ea975cc219d5e6f27fa19e20"
+  },
+  "selected_ordinals": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+  ],
+  "review_ordinals": [
+    4,
+    8
+  ],
+  "unsupported_cells": [
+    [
+      "bank-account",
+      "steady",
+      72
+    ]
+  ],
+  "supported_cells": [
+    [
+      "bank-account",
+      "steady",
+      102
+    ],
+    [
+      "bank-account",
+      "stepped",
+      72
+    ],
+    [
+      "bank-account",
+      "stepped",
+      102
+    ],
+    [
+      "bank-transfer",
+      "steady",
+      72
+    ],
+    [
+      "bank-transfer",
+      "steady",
+      102
+    ],
+    [
+      "bank-transfer",
+      "stepped",
+      72
+    ],
+    [
+      "bank-transfer",
+      "stepped",
+      102
+    ]
+  ],
+  "thresholds": {
+    "bank-account": {
+      "first_minute": {
+        "threshold_seconds_per_second": 1.9034190646779623,
+        "observed": 54
+      },
+      "after_first_minute": {
+        "threshold_seconds_per_second": 0.15978811840714768,
+        "observed": 145
+      }
+    },
+    "bank-customer": {
+      "first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 60
+      },
+      "after_first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 150
+      }
+    },
+    "bank-gateway": {
+      "first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 60
+      },
+      "after_first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 150
+      }
+    },
+    "bank-risk": {
+      "first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 60
+      },
+      "after_first_minute": {
+        "threshold_seconds_per_second": 0.0,
+        "observed": 150
+      }
+    },
+    "bank-transfer": {
+      "first_minute": {
+        "threshold_seconds_per_second": 2.0307868089431897,
+        "observed": 58
+      },
+      "after_first_minute": {
+        "threshold_seconds_per_second": 0.09888583605173977,
+        "observed": 146
+      }
+    }
+  },
+  "day1_descriptive": [
+    {
+      "ordinal": 1,
+      "cell": [
+        "bank-transfer",
+        "steady",
+        72
+      ],
+      "screen": {
+        "p95_ms": 295.6509,
+        "limit_ms": 600,
+        "within_review_limit": true
+      },
+      "requests": 2706,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 3,
+          "clear": 3
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "alarm": 2,
+          "clear": 13
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "cell": [
+        "bank-account",
+        "steady",
+        102
+      ],
+      "screen": {
+        "p95_ms": 127.3755,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 2406,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 1,
+          "clear": 5
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 12,
+          "alarm": 3
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "cell": [
+        "bank-transfer",
+        "stepped",
+        72
+      ],
+      "screen": {
+        "p95_ms": 120.0143,
+        "limit_ms": 600,
+        "within_review_limit": true
+      },
+      "requests": 2106,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 4,
+          "clear": 2
+        },
+        "application/first_minute": {
+          "clear": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "cell": [
+        "bank-account",
+        "steady",
+        72
+      ],
+      "screen": {
+        "p95_ms": 361.2637,
+        "limit_ms": 250,
+        "within_review_limit": false
+      },
+      "requests": 2166,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": false,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "alarm": 3,
+          "clear": 2
+        },
+        "r2/after_first_minute": {
+          "alarm": 12,
+          "clear": 3
+        },
+        "application/after_first_minute": {
+          "clear": 13,
+          "alarm": 2
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 13,
+          "alarm": 1
+        }
+      }
+    },
+    {
+      "ordinal": 5,
+      "cell": [
+        "bank-account",
+        "stepped",
+        72
+      ],
+      "screen": {
+        "p95_ms": 130.0978,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 1866,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 2,
+          "clear": 4
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "cell": [
+        "bank-account",
+        "stepped",
+        102
+      ],
+      "screen": {
+        "p95_ms": 93.0897,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 2046,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 3,
+          "clear": 3
+        },
+        "application/first_minute": {
+          "clear": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 7,
+      "cell": [
+        "bank-account",
+        "steady",
+        102
+      ],
+      "screen": {
+        "p95_ms": 249.2609,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 2406,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 3,
+          "clear": 3
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "alarm": 2,
+          "clear": 13
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 8,
+      "cell": [
+        "bank-account",
+        "steady",
+        72
+      ],
+      "screen": {
+        "p95_ms": 266.3278,
+        "limit_ms": 250,
+        "within_review_limit": false
+      },
+      "requests": 2166,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": false,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 6
+        },
+        "application/first_minute": {
+          "alarm": 5,
+          "clear": 1
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "alarm": 4,
+          "clear": 11
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 9,
+      "cell": [
+        "bank-transfer",
+        "steady",
+        102
+      ],
+      "screen": {
+        "p95_ms": 104.2564,
+        "limit_ms": 600,
+        "within_review_limit": true
+      },
+      "requests": 3006,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 5,
+          "clear": 1
+        },
+        "application/first_minute": {
+          "clear": 5,
+          "alarm": 1
+        },
+        "calibrated_pressure/first_minute": {
+          "clear": 6
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 10,
+      "cell": [
+        "bank-account",
+        "stepped",
+        72
+      ],
+      "screen": {
+        "p95_ms": 93.5693,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 1866,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 5,
+          "clear": 1
+        },
+        "application/first_minute": {
+          "clear": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "clear": 15
+        }
+      }
+    },
+    {
+      "ordinal": 11,
+      "cell": [
+        "bank-account",
+        "stepped",
+        102
+      ],
+      "screen": {
+        "p95_ms": 94.5842,
+        "limit_ms": 250,
+        "within_review_limit": true
+      },
+      "requests": 2046,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 3,
+          "clear": 3
+        },
+        "application/first_minute": {
+          "clear": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "unknown": 1,
+          "clear": 5
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    },
+    {
+      "ordinal": 12,
+      "cell": [
+        "bank-transfer",
+        "stepped",
+        102
+      ],
+      "screen": {
+        "p95_ms": 119.807,
+        "limit_ms": 600,
+        "within_review_limit": true
+      },
+      "requests": 2286,
+      "sample_points": 525,
+      "read_errors": 0,
+      "calibration_cell_supported": true,
+      "counts": {
+        "r2/first_minute": {
+          "alarm": 2,
+          "clear": 4
+        },
+        "application/first_minute": {
+          "clear": 6
+        },
+        "calibrated_pressure/first_minute": {
+          "clear": 6
+        },
+        "r2/after_first_minute": {
+          "clear": 15
+        },
+        "application/after_first_minute": {
+          "clear": 15
+        },
+        "calibrated_pressure/after_first_minute": {
+          "unknown": 1,
+          "clear": 14
+        }
+      }
+    }
+  ]
+}

@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <Folder Include="Models\" />
+    <EmbeddedResource Include="Sql/operation_receipts.sql" />
   </ItemGroup>
 
   <!-- Fix: Copy wwwroot items to output directory without duplication -->

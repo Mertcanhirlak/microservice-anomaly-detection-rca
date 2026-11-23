@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikroservis Analizi</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; font: 15px/1.55 system-ui, sans-serif; color:#1c2b3a; background:#f3f6fa; }
+  * { box-sizing: border-box; } body { max-width:1100px; margin:36px auto; padding:0 24px; }
+  h1 { margin:4px 0; font-size:30px; } h2 { font-size:18px; margin:0 0 14px; }
+  .muted { color:#617286; } .tag { color:#486580; font-size:12px; text-transform:uppercase; letter-spacing:.13em; }
+  .panel { background:white; border:1px solid #dce4ed; border-radius:12px; padding:22px; margin:22px 0; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; }
+  .card { background:white; border:1px solid #dce4ed; border-radius:10px; padding:17px; } .card strong { display:block; margin-top:8px; font-size:19px; }
+  button { background:#1b527c; color:white; border:0; padding:11px 17px; border-radius:7px; font:inherit; cursor:pointer; }
+  button.secondary { background:#eaf0f6; color:#274563; } button:disabled { opacity:.5; cursor:wait; }
+  .actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  textarea { width:100%; min-height:250px; font:12px/1.5 ui-monospace, monospace; padding:12px; border:1px solid #cbd6e2; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; } td,th { padding:12px 10px; text-align:left; border-bottom:1px solid #e8edf3; white-space:nowrap; }
+  th { font-size:12px; text-transform:uppercase; color:#617286; letter-spacing:.04em; } .scroll { overflow-x:auto; }
+  .error { color:#a62828; white-space:pre-wrap; } .alert { color:#a13c14; } .clear { color:#287047; }
+  .pressure-layout { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px 32px; }
+  .pressure-layout h2 { margin:0 0 8px; }
+  .pressure-state { display:inline-block; background:#edf2f7; color:#354d62; padding:5px 10px; border-radius:6px; font-weight:650; }
+  .pressure-state[data-state="early"] { background:#e9f3fc; color:#1d557f; }
+  .pressure-state[data-state="confirmed"] { background:#dcecf9; color:#17466c; }
+  .pressure-readings { display:flex; flex-wrap:wrap; gap:10px 24px; margin:0; }
+  .pressure-readings dd { margin:2px 0 0; font-variant-numeric:tabular-nums; font-weight:650; }
+  summary { cursor:pointer; } #history li { margin:8px 0; } [hidden] { display:none!important; }
+  @media(max-width:750px) { body{margin:20px auto;padding:0 16px}.cards{grid-template-columns:repeat(2,1fr)} h1{font-size:25px} }
+</style>
+<header><div class="tag">Mezuniyet projesi · Deneysel</div><h1>Mikroservis Analizi</h1>
+<div class="muted">Uygulama ve ML alarmlarını, CPU ölçümlerini ve canlı HTTP çağrı izlerini incele.</div></header>
+<section class="panel">
+  <div class="actions"><button id="analyze">Pencereyi analiz et</button><button class="secondary" id="example">Örneği yükle</button>
+  <label>JSON dosyası <input type="file" id="file" accept="application/json,.json"></label></div>
+  <p id="model" class="muted">Model bilgisi yükleniyor…</p>
+  <details><summary>Pencere verisi (JSON)</summary><textarea id="payload" aria-label="Analiz edilecek pencere verisi" spellcheck="false"></textarea></details>
+  <p id="error" class="error" role="alert" hidden></p>
+</section>
+<section class="panel"><div class="actions"><h2 style="margin:0">Canlı izleme</h2>
+  <label><input type="checkbox" id="liveView" checked> Canlı sonuçları göster</label></div>
+  <p id="liveStatus" class="muted">İzleme durumu yükleniyor…</p></section>
+<section class="panel">
+  <h2>Kayıtlı demo</h2>
+  <div class="actions" id="demoActions">
+    <button class="secondary" data-demo="healthy">Sağlıklı pencere</button>
+    <button class="secondary" data-demo="risk-503">Risk · HTTP 503</button>
+    <button class="secondary" data-demo="missing-link">Eksik çağrı izi</button>
+    <button class="secondary" data-demo="r2-advisory">r2 uyarısının nedeni</button>
+  </div>
+  <p id="demoNote" class="muted" role="status">Örnekler kayıtlı teknik doğrulama pencerelerinden gelir.</p>
+</section>
+<div id="result" hidden>
+  <div class="muted" id="window"></div>
+  <div class="cards"><div class="card">Uygulama<strong id="app"></strong></div><div class="card">ML<strong id="ml"></strong></div>
+    <div class="card">CPU baskısı<strong id="cpu"></strong></div><div class="card">Kaynak adayı<strong id="source"></strong><span id="sourceBasis" class="muted"></span></div></div>
+  <section class="panel pressure-layout" aria-labelledby="accountPressureTitle">
+    <div>
+      <h2 id="accountPressureTitle">Account CPU baskısı</h2>
+      <strong id="accountPressureState" class="pressure-state" role="status"></strong>
+    </div>
+    <dl class="pressure-readings">
+      <div><dt class="muted">Kalıcı baskı</dt><dd id="accountPressureScore"></dd></div>
+      <div><dt class="muted">Teyit eşiği</dt><dd id="accountPressureThreshold"></dd></div>
+    </dl>
+  </section>
+  <section class="panel" id="httpEvidence" hidden>
+    <h2>HTTP çağrı zinciri</h2>
+    <p id="httpStatus"></p>
+    <p id="httpCounts" class="muted" hidden></p>
+    <p id="httpReasons" class="muted" hidden></p>
+  </section>
+  <section class="panel" id="r2Evidence" hidden>
+    <h2>r2 alarmının dayanağı</h2>
+    <p id="r2Decision"></p>
+    <ul id="r2Drivers"></ul>
+    <p class="muted">Aday karar kayıtlı pencere üzerinde çevrimdışı hesaplandı.</p>
+  </section>
+  <section class="panel"><h2>Servis kanıtları</h2>
+  <p id="httpStatusNote" class="muted"></p>
+  <div class="scroll"><table><thead><tr>
+    <th>Servis</th><th>ML</th><th>r2 puanı</th><th>r2 eşiği</th><th>Uygulama</th><th>CPU</th><th>p95</th>
+    <th>HTTP 4xx</th><th>HTTP 5xx</th><th>HTTP kod kapsamı</th>
+  </tr></thead><tbody id="services"></tbody></table></div></section>
+</div>
+<section class="panel" id="historyPanel"><h2>Son analizler</h2><ul id="history"><li class="muted" id="empty">Henüz pencere analiz edilmedi.</li></ul></section>
+<footer class="muted">Canlı sonuçlar 10 saniyelik pencereler ve 15 saniyelik geliş payıyla güncellenir. Kararlar geliştirme kapsamındadır.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const label = value => value === true ? 'Alarm' : value === false ? 'Alarm yok' : 'Veri yetersiz';
+function setSignal(id, value) { $(id).textContent=label(value); $(id).className=value === true?'alert':value===false?'clear':'muted'; }
+function showError(message) { $('error').hidden=!message; $('error').textContent=message; }
+async function loadExample() { const r=await fetch('/example'); if(!r.ok) throw Error('Örnek yüklenemedi.'); $('payload').value=await r.text(); }
+$('example').onclick=()=>loadExample().catch(e=>showError(e.message));
+$('file').onchange=async event=>{const file=event.target.files[0];if(file) $('payload').value=await file.text();};
+const httpStatuses = {
+  confirmed: 'Güvenilir çağrı izleri aynı kaynak adayını destekliyor.',
+  no_gateway_5xx: 'Bu pencerede Gateway HTTP 5xx izi görülmedi.',
+  conflicting_origins: 'Kararsız. İzler farklı kaynak adaylarını destekliyor.',
+  unresolved_traces: 'Kararsız. Bazı izlerden kaynak belirlenemedi.',
+  insufficient_support: 'Kararsız. Bir aday için en az 5 uyumlu iz gerekiyor.',
+  trace_buffer_limit: 'Kararsız. Çağrı izi belleği sınırına ulaşıldı.'
+};
+const traceReasons = {
+  missing_parent: 'Üst çağrı eksik',
+  invalid_tree: 'İz bağlantıları tutarsız',
+  invalid_gateway_root: 'Gateway giriş bağlantısı tutarsız',
+  missing_client_owner: 'İstemci kaydının bağlı olduğu servis çağrısı eksik',
+  ambiguous_downstream: 'Alt çağrının hata kanıtı belirsiz',
+  unconfirmed_downstream: 'Alt servisin yanıt kaydı eksik veya birden fazla',
+  inconsistent_downstream: 'Alt servis veya HTTP durum kodu uyuşmuyor',
+  no_cross_service_confirmation: 'Servisler arası hata bağlantısı yetersiz',
+  multiple_error_paths: 'Birden fazla hata yolu var',
+  multiple_gateway_errors: 'Aynı izde birden fazla Gateway hatası var',
+  conflicting_duplicate: 'Çelişkili çağrı kaydı nedeniyle kaynak değerlendirmesi dışında bırakıldı',
+  transfer_origin_unverified: 'Transfer’in 503 yanıtını kendi işleyicisinden önce verdiği doğrulanamadı'
+};
+function sourceSummary(http, cpuCandidate) {
+  if (http && http.status !== 'no_gateway_5xx') {
+    return {candidate: http.candidate || 'Kararsız', basis: 'HTTP çağrı zinciri'};
+  }
+  return {candidate: cpuCandidate || 'Belirlenemedi', basis: cpuCandidate ? 'CPU kanıtı' : ''};
+}
+function renderHttpEvidence(http) {
+  $('httpEvidence').hidden = !http;
+  if (!http) return;
+  $('httpStatus').textContent = httpStatuses[http.status] || 'HTTP zinciri için karar verilemedi.';
+  const support = Object.entries(http.support).map(([service, count]) => service + ' · ' + count + ' iz');
+  $('httpCounts').hidden = http.gateway_5xx_traces === null;
+  $('httpCounts').textContent = ['Gateway 5xx izi · ' + http.gateway_5xx_traces, ...support].join(' | ');
+  const reasons = Object.entries(http.trace_outcomes).filter(([reason]) => reason !== 'confirmed')
+    .map(([reason, count]) => (traceReasons[reason] || reason) + ' · ' + count + ' iz');
+  if (http.visible_candidate) reasons.unshift('Görünür zincirin sonu · ' + http.visible_candidate);
+  $('httpReasons').hidden = reasons.length === 0;
+  $('httpReasons').textContent = reasons.join(' | ');
+}
+const scoreFormat = new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 3});
+const formatScore = value => Number.isFinite(value) ? scoreFormat.format(value) : '—';
+// Verified with the frozen Account pressure-state registration on 22 November 2026.
+const accountCpuCalibration = '8572de496ab251cc28340ba292c24f0a7baa9b62a75f52a30dd2dc1d68ddf2a7';
+const accountPressureThreshold = 0.003467894305390963;
+const pressureFormat = new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 6});
+const pressureLabels = {
+  clear: 'Baskı belirtisi yok',
+  early: 'Erken baskı belirtisi',
+  confirmed: 'Baskı teyidi',
+  unknown: 'Veri yetersiz'
+};
+
+function accountCpuPressure(result) {
+  const unknown = {state: 'unknown', score: null, threshold: null};
+  if (result.identities?.cpu_calibration !== accountCpuCalibration) return unknown;
+  const cpu = result.services.find(service => service.service === 'bank-account')?.cpu;
+  if (!cpu || !['first_minute', 'after_first_minute'].includes(cpu.context)) return unknown;
+  const firstMinute = cpu.context === 'first_minute';
+  const threshold = firstMinute ? cpu.threshold : accountPressureThreshold;
+  const score = cpu.persistent_score;
+  if (!Number.isFinite(score) || score < 0) return {...unknown, threshold};
+  if (firstMinute) {
+    if (typeof cpu.alarm !== 'boolean') return {...unknown, threshold};
+    return {state: cpu.alarm ? 'confirmed' : 'clear', score, threshold};
+  }
+  return {state: score > threshold ? 'confirmed' : score > 0 ? 'early' : 'clear', score, threshold};
+}
+
+function formatPressure(value) {
+  if (!Number.isFinite(value) || value < 0) return '—';
+  const formatted = value > 0 && value < 0.000001 ? '<0,000001' : pressureFormat.format(value);
+  return formatted + ' sn/sn';
+}
+
+function renderAccountCpuPressure(result) {
+  const {state, score, threshold} = accountCpuPressure(result);
+  const badge = $('accountPressureState');
+  if (badge.dataset.state !== state) {
+    badge.dataset.state = state;
+    badge.textContent = pressureLabels[state];
+  }
+  $('accountPressureScore').textContent = formatPressure(score);
+  $('accountPressureThreshold').textContent = formatPressure(threshold);
+}
+
+const rateFormat = new Intl.NumberFormat('tr-TR', {style: 'percent', maximumFractionDigits: 2});
+function formatHttpRate(count, total) {
+  if (!total) return '—';
+  const rate = count / total;
+  const formatted = rate > 0 && rate < 0.0001 ? '<' + rateFormat.format(0.0001) : rateFormat.format(rate);
+  return formatted + ' (' + count + '/' + total + ')';
+}
+const r2FeatureNames = {
+  cpu_cores: 'CPU kullanımı',
+  memory_bytes: 'Bellek',
+  request_rate: 'İstek hızı',
+  trace_latency_p50_seconds: 'Pencere içi p50 gecikmesi',
+  trace_error_fraction: 'Toplam HTTP hata oranı',
+  history_cpu_cores: 'Önceki 60 sn CPU kullanımı',
+  history_trace_latency_p50_seconds: 'Önceki 60 sn p50 gecikmesi'
+};
+function renderR2Evidence(assessment) {
+  $('r2Evidence').hidden = !assessment;
+  $('r2Drivers').replaceChildren();
+  if (!assessment) return;
+  $('r2Decision').textContent = assessment.decision === 'advisory'
+    ? 'Ham r2 alarmı · Aday kural uyarısı'
+    : 'Ham r2 alarmı · Aday kural alarmı';
+  for (const [service, alarm] of Object.entries(assessment.alarms)) {
+    for (const [feature, score] of Object.entries(alarm.drivers)) {
+      const li = document.createElement('li');
+      li.textContent = service + ' · ' + (r2FeatureNames[feature] || feature)
+        + ' · Katkı ' + formatScore(score) + ' · Eşik ' + formatScore(alarm.threshold);
+      li.title = 'Katkı ' + score + ' · Eşik ' + alarm.threshold;
+      $('r2Drivers').append(li);
+    }
+  }
+}
+function renderResult(result, http, context, r2Assessment, httpCounts) {
+  const e=result.evidence; setSignal('app',e.signals.application);setSignal('ml',e.signals.r2);setSignal('cpu',e.signals.calibrated_pressure);
+  renderAccountCpuPressure(result);
+  const source = sourceSummary(http, e.application_source_candidate || e.ml_source_candidate);
+  $('source').textContent = source.candidate;
+  $('sourceBasis').textContent = source.basis;
+  renderHttpEvidence(http);
+  renderR2Evidence(r2Assessment);
+  $('httpStatusNote').textContent = httpCounts
+    ? '4xx ve 5xx oranları, durum kodu bilinen sunucu çağrılarından hesaplanır. Uygulama ve r2 kararları toplam HTTP hata oranını kullanır.'
+    : 'Bu görünümde 4xx ve 5xx ayrımı için durum kodu sayımları bulunmuyor.';
+  const heading = context ? context + ' · ' : '';
+  $('window').textContent=`${heading}Pencere ${result.window_index} · ${new Date(result.asof_utc).toLocaleString('tr-TR')} · ML kapsamı ${result.coverage.ml_decided_services}/5`;
+  $('services').replaceChildren();
+  for (const service of result.services) {
+    const r2 = service.ml.heads?.directional_robust;
+    const p95 = service.application.p95_seconds;
+    const counts = httpCounts?.[service.service];
+    const tr = document.createElement('tr');
+    const values = [service.service, label(service.ml.alarm), formatScore(r2?.score), formatScore(r2?.threshold),
+      label(service.application.alarm), label(service.cpu.alarm), Number.isFinite(p95) ? (p95 * 1000).toFixed(1) + ' ms' : '—',
+      formatHttpRate(counts?.client_errors, counts?.known_status), formatHttpRate(counts?.server_errors, counts?.known_status),
+      counts?.server_spans ? counts.known_status + '/' + counts.server_spans : '—'];
+    values.forEach((value, column) => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      if (column === 2 && Number.isFinite(r2?.score)) td.title = String(r2.score);
+      if (column === 3 && Number.isFinite(r2?.threshold)) td.title = String(r2.threshold);
+      tr.append(td);
+    });
+    $('services').append(tr);
+  }
+  $('result').hidden=false;
+}
+let viewRequest = 0;
+let historyMode = 'live';
+function showHistory(mode) {
+  $('historyPanel').hidden = mode === 'demo';
+  if (historyMode !== mode) $('history').replaceChildren();
+  historyMode = mode;
+}
+$('analyze').onclick=async()=>{
+  const request = ++viewRequest;
+  showError(''); $('analyze').disabled=true; $('liveView').checked=false;
+  try {
+    const r=await fetch('/analyze-window',{method:'POST',headers:{'Content-Type':'application/json'},body:$('payload').value});
+    const result=await r.json(); if(!r.ok) throw Error(result.error?.message || 'Analiz tamamlanamadı.');
+    if (request !== viewRequest) return;
+    renderResult(result, undefined, 'Elle analiz'); showHistory('manual'); const e=result.evidence;
+    $('empty')?.remove(); const li=document.createElement('li');li.textContent=`Örnek · Pencere ${result.window_index} · Uygulama: ${label(e.signals.application)} · Kaynak adayı: ${e.application_source_candidate || e.ml_source_candidate || 'belirsiz'}`;$('history').prepend(li);while($('history').children.length>8)$('history').lastElementChild.remove();
+  } catch(e){if (request === viewRequest) showError(e.message);} finally{$('analyze').disabled=false;}
+};
+let demoWindows;
+for (const button of $('demoActions').querySelectorAll('[data-demo]')) {
+  button.onclick = async () => {
+    const request = ++viewRequest;
+    $('liveView').checked = false;
+    $('demoNote').textContent = 'Kayıt yükleniyor…';
+    try {
+      if (!demoWindows) {
+        const response = await fetch('/demo-windows');
+        if (!response.ok) throw Error('Demo kayıtları yüklenemedi. ML API’yi yeniden başlatıp tekrar dene.');
+        demoWindows = await response.json();
+      }
+      if (request !== viewRequest || $('liveView').checked) return;
+      const sample = demoWindows.windows[button.dataset.demo];
+      renderResult(sample.response, sample.http_source, 'Kayıtlı demo', sample.r2_assessment, sample.http_status_counts);
+      showHistory('demo');
+      $('demoNote').textContent = sample.description;
+    } catch (error) {
+      if (request === viewRequest && !$('liveView').checked) $('demoNote').textContent = error.message;
+    }
+  };
+}
+Promise.all([fetch('/model-info').then(r=>r.json()).then(m=>{$('model').textContent=`Donmuş r2 · Model ${m.identities.model.slice(0,12)} · 10 saniyelik pencere, 60 saniyelik geçmiş`;}),loadExample()]).catch(e=>showError(e.message));
+let lastLiveKey='';
+async function pollLive(){
+  try {
+    const r=await fetch('/monitor/recent'); if(!r.ok) throw Error('Canlı durum okunamadı.'); const data=await r.json(); const s=data.status;
+    const state=s.active?(s.status==='warming'?'Geçmiş hazırlanıyor':'Çalışıyor'):'Kapalı / durdu';
+    $('liveStatus').textContent=`${state} · ${s.windows || 0} pencere${s.error?' · '+s.error:''}${s.active && s.counter_status && s.counter_status!=='available'?' · CPU sayacı bekleniyor':''}${s.status==='running' && data.latest && s.last_delivery_lag_seconds!==undefined?' · Son geliş gecikmesi '+s.last_delivery_lag_seconds.toFixed(1)+' sn':''}`;
+    if($('liveView').checked) showHistory('live');
+    if($('liveView').checked && !data.latest){lastLiveKey='';$('result').hidden=true;$('history').replaceChildren();const li=document.createElement('li');li.className='muted';li.textContent='Canlı pencere bekleniyor.';$('history').append(li);}
+    if($('liveView').checked && data.latest){
+      const liveLabel = s.active ? 'Canlı' : 'Son canlı kayıt';
+      const key=data.instance_id+':'+data.latest.epoch+':'+data.latest.response.asof_unix_ns+':'+Boolean(s.active);
+      if(key!==lastLiveKey){renderResult(data.latest.response,data.latest.http_source,liveLabel,undefined,data.latest.http_status_counts);lastLiveKey=key;}
+      $('history').replaceChildren();
+      for(const item of data.recent) {
+        const li=document.createElement('li');
+        const source = sourceSummary(item.http_source, item.source_candidate);
+        li.textContent=`${liveLabel} · ${new Date(item.asof_utc).toLocaleTimeString('tr-TR')} · Pencere ${item.window_index} · Uygulama: ${label(item.signals.application)} · Kaynak: ${source.candidate}${source.basis ? ' ('+source.basis+')' : ''}`;
+        $('history').append(li);
+      }
+    }
+  } catch(e){$('liveStatus').textContent=e.message;}
+}
+$('liveView').onchange=()=>{++viewRequest;lastLiveKey='';pollLive();}; pollLive(); setInterval(pollLive,3000);
+</script>
+</html>

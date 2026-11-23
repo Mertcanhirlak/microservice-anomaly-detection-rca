@@ -5,3 +5,27 @@
 /*.md -text
 # Markdown hard line breaks and imported source READMEs retain their spacing.
 *.md whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Exact bytes are part of the frozen ML deployment contract.
+/BankBackend-API/assets/ml-api-example.json -text
+/BankBackend-API/assets/ml-api/** -text
+/BankBackend-API/experiments/cpu_counter_pilot.py -text
+/BankBackend-API/ml_api/contract.json -text
+/BankBackend-API/ml_api/inference.py -text
+/BankBackend-API/ml_api/server.py -text
+/BankBackend-API/ml_data/feature_policy.json -text
+/BankBackend-API/ml_data/features.py -text
+/BankBackend-API/ml_data/windowing.py -text
+/BankBackend-API/ml_models/detectors.py -text
+/BankBackend-API/ml_models/evaluation.py -text
+/BankBackend-API/ml_models/evidence_fusion.py -text
+/BankBackend-API/ml_models/study.py -text
+/BankBackend-API/ml_models/two_day_inputs.py -text
+/BankBackend-API/ml_models/two_day_protocol.json -text
+/BankBackend-API/ml_models/two_day_study.py -text
+/BankBackend-API/ml_models/v2_detectors.py -text
+/BankBackend-API/ml_models/v2_development.json -text
+/BankBackend-API/ml_models/v2_training.py -text
+/BankBackend-API/requirements-ml.txt -text
+/BankBackend-API/scripts/train_anomaly_v2.py -text
+/BankBackend-API/scripts/two_day_study.py -text

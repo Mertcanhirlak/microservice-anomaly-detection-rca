@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using Bank.Infrastructure;
 using BankBackend.Data;
@@ -7,7 +5,6 @@ using BankBackend.DTOs;
 using BankBackend.Interfaces;
 using BankBackend.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 
 namespace BankBackend.Services;
 
@@ -17,7 +14,7 @@ public class TransferService(BankDbContext context) : ITransferService
         ExecuteAsync(request, null, null, true, CancellationToken.None);
 
     public async Task<TransferSonucDto> ExecuteAsync(TransferDto request, Guid? operationId,
-        int? customerId, bool isAdmin, CancellationToken cancellationToken = default)
+        int? customerId, bool isAdmin, CancellationToken cancellationToken = default, bool receiptOnly = false)
     {
         using var activity = ServiceTelemetry.Activities.StartActivity("accounts.atomic-transfer");
         static TransferSonucDto Reject(string message, int code = 400) =>
@@ -27,45 +24,32 @@ public class TransferService(BankDbContext context) : ITransferService
         if (request.Miktar <= 0 || request.Miktar >= 1000000 || decimal.Round(request.Miktar, 2) != request.Miktar)
             return Reject("Tutar pozitif, 1.000.000 altında ve en fazla iki ondalıklı olmalıdır.");
         if (request.Aciklama?.Length > 100) return Reject("Açıklama en fazla 100 karakter olabilir.");
-        if (operationId.HasValue && (!customerId.HasValue || operationId == Guid.Empty))
+        if ((operationId.HasValue && (!customerId.HasValue || operationId == Guid.Empty)) || (receiptOnly && !operationId.HasValue))
             return Reject("Geçersiz işlem kimliği.");
 
-        var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(request))));
+        var fingerprint = OperationReceipts.Fingerprint(JsonSerializer.Serialize(request));
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
         try
         {
             if (operationId.HasValue)
             {
-                // Serialize equal keys before a receipt exists; no automatic HTTP retry.
-                await context.Database.ExecuteSqlInterpolatedAsync(
-                    $"SELECT pg_advisory_xact_lock(hashtextextended({operationId.Value.ToString()}, 0))", cancellationToken);
-                await using var lookup = context.Database.GetDbConnection().CreateCommand();
-                lookup.Transaction = transaction.GetDbTransaction();
-                lookup.CommandText = "SELECT actor_id, fingerprint, response_json FROM transfer_requests WHERE operation_id = @id";
-                var id = lookup.CreateParameter(); id.ParameterName = "id"; id.Value = operationId.Value; lookup.Parameters.Add(id);
-                TransferSonucDto? replay = null;
-                await using (var reader = await lookup.ExecuteReaderAsync(cancellationToken))
+                var receipt = await OperationReceipts.LockAndFindAsync(context, transaction, operationId.Value, cancellationToken);
+                if (receipt is not null)
                 {
-                    if (await reader.ReadAsync(cancellationToken))
-                        replay = reader.GetInt32(0) != customerId ? Reject("İşlem anahtarı başka bir kullanıcıya ait.", 403)
-                            : reader.GetString(1) != fingerprint ? Reject("Aynı işlem anahtarı farklı içerikle kullanılamaz.", 409)
-                            : JsonSerializer.Deserialize<TransferSonucDto>(reader.GetString(2))!;
-                }
-                if (replay is not null)
-                {
+                    var replay = receipt.ActorId != customerId ? Reject("İşlem anahtarı başka bir kullanıcıya ait.", 403)
+                        : receipt.Fingerprint != fingerprint ? Reject("Aynı işlem anahtarı farklı içerikle kullanılamaz.", 409)
+                        : JsonSerializer.Deserialize<TransferSonucDto>(receipt.ResponseJson)!;
                     await transaction.CommitAsync(cancellationToken);
                     return replay;
                 }
             }
+            if (receiptOnly)
+                return Reject("Bu işlem anahtarı için kayıtlı transfer makbuzu bulunamadı.", 412);
 
             async Task<TransferSonucDto> Complete(TransferSonucDto result)
             {
                 if (operationId.HasValue)
-                {
-                    var json = JsonSerializer.Serialize(result);
-                    await context.Database.ExecuteSqlInterpolatedAsync(
-                        $"INSERT INTO transfer_requests (operation_id, actor_id, fingerprint, response_json) VALUES ({operationId.Value}, {customerId!.Value}, {fingerprint}, CAST({json} AS jsonb))", cancellationToken);
-                }
+                    await OperationReceipts.WriteAsync(context, operationId.Value, customerId!.Value, fingerprint, result, cancellationToken);
                 await transaction.CommitAsync(cancellationToken);
                 return result;
             }

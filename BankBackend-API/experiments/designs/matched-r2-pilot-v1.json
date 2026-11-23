@@ -1,0 +1,24 @@
+{
+  "schema": "bank-matched-r2-pilot-design/1.0",
+  "purpose": "Technical and exploratory development pilot for the frozen two-day r2 joint bundle",
+  "partition": "development_only",
+  "warmup_seconds": 90,
+  "measurement_seconds": 120,
+  "comparison_window": {"start_seconds": 30, "duration_seconds": 30},
+  "recovery_seconds": 60,
+  "max_in_flight": 32,
+  "max_dispatch_lag_ms": 250,
+  "cases": [
+    {"id": "account-delay-250-10-balanced", "scenario": "account-delay-250", "rps": 10, "mix": "balanced", "fault": {"kind": "delay", "target": "bank-account", "delay_ms": 250}},
+    {"id": "transfer-error-10-write", "scenario": "transfer-error", "rps": 10, "mix": "write-heavy", "fault": {"kind": "error", "target": "bank-transfer"}},
+    {"id": "transfer-delay-700-4-write", "scenario": "transfer-delay-700", "rps": 4, "mix": "write-heavy", "fault": {"kind": "delay", "target": "bank-transfer", "delay_ms": 700}}
+  ],
+  "independent_repetitions_per_case": 1,
+  "pair_policy": "Same scheduled requests, randomized pair order, fresh five-application processes before EVERY capture; distinct accounts/run IDs",
+  "stop_policy": "Finish the current complete pair; failure stops immediately with all attempts retained and no automatic retry",
+  "model_policy": "No fitting, threshold, feature or method changes; score only after all six captures are complete",
+  "evaluation_policy": "All controls plus treatment prefixes are negative, injection-overlap windows positive, recovery unknown/excluded; unknown decisions retained",
+  "candidate_selection": "none; technical pilot and descriptive model diagnostics only",
+  "final_blind_test": false,
+  "research_sufficiency_claimed": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "bank-ml-deployment/1.0",
+  "method": "directional_robust",
+  "model_bundle": "models/runs/20261102-v2-two-day-r2",
+  "model_manifest_sha256": "d36320af3f7602c2d179edffe494f725c1a650d44e2ef14895123b6136edb930",
+  "trace_policy": "../validation/trace-guards-20261104/results.json",
+  "trace_policy_sha256": "f0ee28817507ddacb9de1f5b0305e9cf1101526ace19a4e5fa3883d43afd7a87",
+  "cpu_calibration": "../validation/healthy-quota-20261104/day1-calibration.json",
+  "cpu_calibration_sha256": "8572de496ab251cc28340ba292c24f0a7baa9b62a75f52a30dd2dc1d68ddf2a7",
+  "fusion_sha256": "b9ff4cebb2886484843618daa3ab7aecf46c43263f33a8689843d9142443c7a5",
+  "window_seconds": 10,
+  "history_seconds": 60,
+  "minimum_quantile_observations": 5,
+  "cpu_context_boundary_window": 6,
+  "scope": "development",
+  "live_ingestion": false
+}

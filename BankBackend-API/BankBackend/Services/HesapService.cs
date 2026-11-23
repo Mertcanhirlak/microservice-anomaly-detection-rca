@@ -1,3 +1,4 @@
+using Bank.Infrastructure;
 using BankBackend.Data;
 using BankBackend.Interfaces;
 using BankBackend.Models;
@@ -17,31 +18,40 @@ namespace BankBackend.Services
 
         public async Task<IEnumerable<Hesaplar>> TumHesaplariGetirAsync()
         {
-            return await _context.Hesaplars.Include(h => h.Musteri).ToListAsync();
+            return await ReadAccountsAsync(_context.Hesaplars);
         }
 
         public async Task<Hesaplar?> IdIleHesapGetirAsync(int id)
         {
-            return await _context.Hesaplars.Include(h => h.Musteri).FirstOrDefaultAsync(h => h.HesapId == id);
+            return (await ReadAccountsAsync(_context.Hesaplars.Where(h => h.HesapId == id))).SingleOrDefault();
         }
 
         public async Task<IEnumerable<Hesaplar>> MusteriHesaplariniGetirAsync(int musteriId)
         {
-            return await _context.Hesaplars
-                                 .Include(h => h.Musteri)
-                                 .Where(h => h.MusteriId == musteriId)
-                                 .OrderBy(h => h.HesapId)
-                                 .ToListAsync();
+            return await ReadAccountsAsync(_context.Hesaplars.Where(h => h.MusteriId == musteriId)
+                .OrderBy(h => h.HesapId));
         }
 
         public async Task<IEnumerable<Hesaplar>> MusteriVadesizHesaplariniGetirAsync(int musteriId)
         {
             // "VADESIZ" veya null olanları getir (geriye dönük uyumluluk için null kontrolü)
-            return await _context.Hesaplars
-                                 .Include(h => h.Musteri)
-                                 .Where(h => h.MusteriId == musteriId && (h.HesapTuru == "VADESIZ" || h.HesapTuru == null))
-                                 .OrderBy(h => h.HesapId)
-                                 .ToListAsync();
+            return await ReadAccountsAsync(_context.Hesaplars
+                .Where(h => h.MusteriId == musteriId && (h.HesapTuru == "VADESIZ" || h.HesapTuru == null))
+                .OrderBy(h => h.HesapId));
+        }
+
+        private static async Task<List<Hesaplar>> ReadAccountsAsync(IQueryable<Hesaplar> query)
+        {
+            var accounts = await query.AsNoTracking().Include(account => account.Musteri).ToListAsync();
+            foreach (var account in accounts)
+            {
+                if (account.Musteri is { } customer)
+                {
+                    customer.Sifre = null!;
+                    customer.TcKimlikNo = "";
+                }
+            }
+            return accounts;
         }
 
         public async Task<Hesaplar> HesapOlusturAsync(Hesaplar hesap)
@@ -68,18 +78,21 @@ namespace BankBackend.Services
         {
             if (id != hesap.HesapId) return false;
 
-            _context.Entry(hesap).State = EntityState.Modified;
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            var existing = (await _context.Hesaplars
+                .FromSqlInterpolated($"SELECT * FROM hesaplar WHERE hesap_id = {id} FOR UPDATE")
+                .ToListAsync()).SingleOrDefault();
+            if (existing is null) return false;
+            if (existing.MusteriId != hesap.MusteriId || existing.Bakiye != hesap.Bakiye)
+                throw new DependencyException(409, "Hesap sahibi ve bakiye bu uçtan değiştirilemez.");
 
-            try
-            {
-                await _context.SaveChangesAsync();
-                return true;
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!HesapExists(id)) return false;
-                throw;
-            }
+            existing.HesapNo = hesap.HesapNo;
+            existing.HesapTuru = hesap.HesapTuru;
+            existing.AktifMi = hesap.AktifMi;
+            existing.OlusturmaTarihi = hesap.OlusturmaTarihi;
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return true;
         }
 
         public async Task<bool> HesapSilAsync(int id)
@@ -110,59 +123,6 @@ namespace BankBackend.Services
             _context.Hesaplars.Remove(hesap);
             await _context.SaveChangesAsync();
             return true;
-        }
-
-        public async Task<bool> ParaYatirAsync(int hesapId, decimal miktar)
-        {
-            if (miktar <= 0) return false;
-
-            var hesap = await _context.Hesaplars.FindAsync(hesapId);
-            if (hesap == null) return false;
-
-            hesap.Bakiye = (hesap.Bakiye ?? 0) + miktar;
-
-            var islem = new IslemHareketleri
-            {
-                AliciHesapId = hesapId,
-                GonderenHesapId = null,
-                Miktar = miktar,
-                IslemTarihi = DateTime.UtcNow,
-                Aciklama = "ATM Para Yatırma"
-            };
-
-            _context.IslemHareketleris.Add(islem);
-            await _context.SaveChangesAsync();
-            return true;
-        }
-
-        public async Task<bool> ParaCekAsync(int hesapId, decimal miktar)
-        {
-            if (miktar <= 0) return false;
-
-            var hesap = await _context.Hesaplars.FindAsync(hesapId);
-            if (hesap == null) return false;
-
-            if (hesap.Bakiye < miktar) return false;
-
-            hesap.Bakiye -= miktar;
-
-            var islem = new IslemHareketleri
-            {
-                AliciHesapId = null,
-                GonderenHesapId = hesapId,
-                Miktar = miktar,
-                IslemTarihi = DateTime.UtcNow,
-                Aciklama = "ATM Para Çekme"
-            };
-
-            _context.IslemHareketleris.Add(islem);
-            await _context.SaveChangesAsync();
-            return true;
-        }
-
-        private bool HesapExists(int id)
-        {
-            return _context.Hesaplars.Any(e => e.HesapId == id);
         }
 
         private string HesapNoUret()

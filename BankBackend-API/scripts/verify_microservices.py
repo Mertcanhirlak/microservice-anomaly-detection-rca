@@ -11,8 +11,10 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from jaeger_acceptance import wait_for_trace
+
 REPO = Path(__file__).resolve().parents[1]
-if (REPO / "experiments/control/experiment.lock").exists():
+if any((REPO / "experiments/control" / name).exists() for name in ("experiment.lock", "fault-study.lock")):
     raise SystemExit("An experiment owns the environment; acceptance checks cannot run now.")
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", type=Path, default=REPO.parent / "validation/service-split")
@@ -20,7 +22,7 @@ args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 BASE = "http://127.0.0.1:18081"
 checks, accounts, keys, events, trace_ids = [], [], [], [], {}
-report = {"started_at_utc": datetime.now(timezone.utc).isoformat(), "checks": checks, "fault_events": events}
+report = {"started_at_utc": datetime.now(timezone.utc).isoformat(), "checks": checks, "fault_events": events, "trace_polls": {}}
 
 
 def check(name, condition, detail=None):
@@ -29,7 +31,7 @@ def check(name, condition, detail=None):
         raise AssertionError(f"{name}: {detail}")
 
 
-def http(path, token=None, data=None, key=None, base=BASE):
+def http(path, token=None, data=None, key=None, base=BASE, *, timeout=20):
     headers = {}
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -41,7 +43,7 @@ def http(path, token=None, data=None, key=None, base=BASE):
     request = Request(base + path, data=payload, headers=headers)
     start = time.monotonic()
     try:
-        response = urlopen(request, timeout=20)
+        response = urlopen(request, timeout=timeout)
     except HTTPError as error:
         response = error
     with response:
@@ -89,40 +91,20 @@ def control(delay=0, fail=False, seconds=25):
     events.append({"recorded_at_utc": datetime.now(timezone.utc).isoformat(), "target": "bank-account", **document})
 
 
-def get_trace(trace_id):
-    deadline = time.monotonic() + 30
-    while time.monotonic() < deadline:
-        result = http("/api/traces/" + trace_id, base="http://127.0.0.1:16686")
-        if result[0] == 200 and result[1].get("data") and len(result[1]["data"][0].get("processes", {})) >= 5:
-            return result[1]
-        time.sleep(1)
-    raise AssertionError("Trace export did not complete: " + trace_id)
-
-
 def trace_checks(name, minimum_account_seconds=0):
-    document = get_trace(trace_ids[name])
+    trace_id = trace_ids[name]
+
+    def read_trace(timeout):
+        status, body, _, _ = http("/api/traces/" + trace_id, base="http://127.0.0.1:16686", timeout=timeout)
+        return body if status == 200 else None
+
+    document, results, polls = wait_for_trace(read_trace, minimum_account_seconds)
+    report["trace_polls"][name] = polls
+    if document is None:
+        raise AssertionError(f"{name} trace export returned no spans for {trace_id} after {polls} polls")
     (args.output / (name + "-trace.json")).write_text(json.dumps(document, indent=2), encoding="utf-8")
-    trace = document["data"][0]
-    spans = {span["spanID"]: span for span in trace["spans"]}
-    services = {pid: process["serviceName"] for pid, process in trace["processes"].items()}
-    check(name + " five services", set(services.values()) >= {"bank-gateway", "bank-transfer", "bank-account", "bank-customer", "bank-risk"})
-    account_servers = [span for span in spans.values() if services[span["processID"]] == "bank-account"
-                       and any(tag["key"] == "span.kind" and tag["value"] == "server" for tag in span["tags"])]
-    check(name + " account server span", bool(account_servers))
-    server = max(account_servers, key=lambda span: span["duration"])
-    ancestors, cursor = set(), server
-    seen = set()
-    while cursor["spanID"] not in seen:
-        seen.add(cursor["spanID"])
-        ancestors.add(services[cursor["processID"]])
-        parent = next((ref["spanID"] for ref in cursor.get("references", []) if ref["refType"] == "CHILD_OF"), None)
-        if parent not in spans:
-            break
-        cursor = spans[parent]
-    check(name + " cross-service ancestry", ancestors >= {"bank-gateway", "bank-transfer", "bank-account"}, sorted(ancestors))
-    if minimum_account_seconds:
-        check(name + " account delay in trace", server["duration"] >= minimum_account_seconds * 1_000_000,
-              {"account_duration_microseconds": server["duration"]})
+    for suffix, passed, detail in results:
+        check(name + " " + suffix, passed, detail)
 
 
 try:
@@ -141,6 +123,27 @@ try:
                                                 "hesapTuru": "VADESIZ", "aktifMi": True})
         check("fixture account creation", result[0] == 201)
         accounts.append((int(result[1]["hesapId"]), number))
+    number = "MS" + uuid.uuid4().hex[:16]
+    new_account = {"musteriId": 2, "hesapNo": number, "bakiye": 0}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        creations = list(pool.map(lambda _: http("/api/Hesaplars", customer, new_account), range(4)))
+    accounts.extend((int(result[1]["hesapId"]), number) for result in creations if result[0] == 201)
+    check("concurrent duplicate account creation returns one success and three conflicts",
+          sorted(result[0] for result in creations) == [201, 409, 409, 409])
+    check("duplicate account conflicts have a stable code and generic message",
+          all(result[1] == {"code": "account_number_conflict", "error": "Bu hesap numarası zaten kullanılıyor."}
+              for result in creations if result[0] == 409))
+    check("concurrent account requests persist exactly one row",
+          sql(f"SELECT COUNT(*) FROM hesaplar WHERE hesap_no = '{number}'") == "1")
+    check("customer can read own history", http("/api/IslemHareketleri/Musteri/2", customer)[0] == 200)
+    check("anonymous history is rejected", http("/api/IslemHareketleri/Musteri/2")[0] == 401)
+    for name, path in [
+        ("another account", f"/api/Hesaplars/{accounts[1][0]}"),
+        ("another history", "/api/IslemHareketleri/Musteri/3"),
+        ("all accounts", "/api/Hesaplars"),
+        ("global transaction volume", "/api/IslemHareketleri/GunlukIslemHacmi"),
+    ]:
+        check("customer cannot read " + name, http(path, customer)[0] == 403)
     body = {"gonderenId": accounts[0][0], "aliciId": accounts[1][0], "miktar": 123.45, "aciklama": "Microservice acceptance"}
     check("transfer requires JWT", http("/api/Transfer/execute", data=body, key=new_key())[0] == 401)
     check("transfer requires operation key", http("/api/Transfer/execute", customer, body)[0] == 400)

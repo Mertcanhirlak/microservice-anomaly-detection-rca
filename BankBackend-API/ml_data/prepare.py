@@ -90,6 +90,22 @@ class MetricAudit:
             if name not in {"seen", "previous", "previous_record"}}} for key, info in self.series.items()]
 
 
+def bank_incident(run, document, fault):
+    start, end = document.get("fault_start_unix_ns"), document.get("fault_end_unix_ns")
+    source = "bank_control_and_separate_receipt"
+    if fault and fault["kind"] == "cpu_quota":
+        receipt = json.loads((run / "labels/fault-receipt.json").read_text(encoding="utf-8"))
+        if receipt["service"] != fault["target"] or receipt["kind"] != "cpu_quota":
+            raise ValueError("CPU receipt does not match the recorded target")
+        start, end = receipt["active"]["observed_unix_ns"], receipt["release_started_unix_ns"]
+        if not document["measurement_start_unix_ns"] < start < end < document["measurement_end_unix_ns"]:
+            raise ValueError("CPU receipt interval is outside the measurement")
+        source = "bank_cgroup_cpu_receipt"
+    return {"root_service": fault["target"] if fault else None, "fault_type": fault["kind"] if fault else None,
+        "inject_start_unix_ns": start, "inject_end_unix_ns": end, "impact_start_unix_ns": None,
+        "impact_end_unix_ns": None, "source": source, "healthy_control": not bool(fault)}
+
+
 def build(output, research, selected_bank=None, include_rcaeval=True):
     output, research = Path(output).resolve(), Path(research).resolve()
     # Never overwrite a prepared dataset or any source directory.
@@ -110,27 +126,32 @@ def build(output, research, selected_bank=None, include_rcaeval=True):
     connection.execute("CREATE TABLE spans(session TEXT, trace TEXT, span TEXT, parent TEXT, service TEXT, start INTEGER, end INTEGER)")
     metric_audit, labels, summaries = MetricAudit(), [], []
     try:
-        proof_path = research / "evidence/rcaeval_sample_verification.json"
-        proof = json.loads(proof_path.read_text(encoding="utf-8"))
-        catalog_path = research / "evidence/rcaeval_cases.json"
-        index_path = research / "samples/rcaeval/cases.parquet"
-        index_evidence_path = research / "evidence/rcaeval_hf_root.json"
-        index_evidence = json.loads(index_evidence_path.read_text(encoding="utf-8"))["data"]
-        expected_index = next(row for row in index_evidence if row["path"] == "cases.parquet")["lfs"]["oid"]
-        if sha256(index_path) != expected_index:
-            raise ValueError("Publisher index hash mismatch")
-        indexed = pq.read_table(index_path).to_pylist()
-        recorded = json.loads(catalog_path.read_text(encoding="utf-8"))
-        if sorted(indexed, key=lambda row: row["case"]) != sorted(recorded, key=lambda row: row["case"]):
-            raise ValueError("JSON catalog differs from verified publisher index")
-        catalog = partition_catalog(indexed)
-        index_by_case = {row["case"]: row for row in indexed}
-        roles = {row["session_id"]: row for row in catalog}
-        atomic_json(output / "split-catalog.json", {"schema": "telemetry-splits/1.0", "catalog_only": True,
-            "revision": proof["revision"], "policy": "RE2-OB repetitions 1/2/3: train/validation/test; TT external pending; others development only; overlap components never split",
-            "roles": dict(Counter(row["role"] for row in catalog)), "sessions": catalog})
-        manifest["sources"] += [{"path": str(proof_path), "sha256": sha256(proof_path)}, {"path": str(catalog_path), "sha256": sha256(catalog_path)}]
-        manifest["sources"] += [{"path": str(path), "sha256": sha256(path)} for path in (index_path, index_evidence_path)]
+        proof, roles, index_by_case = {"cases": []}, {}, {}
+        if include_rcaeval:
+            proof_path = research / "evidence/rcaeval_sample_verification.json"
+            proof = json.loads(proof_path.read_text(encoding="utf-8"))
+            catalog_path = research / "evidence/rcaeval_cases.json"
+            index_path = research / "samples/rcaeval/cases.parquet"
+            index_evidence_path = research / "evidence/rcaeval_hf_root.json"
+            index_evidence = json.loads(index_evidence_path.read_text(encoding="utf-8"))["data"]
+            expected_index = next(row for row in index_evidence if row["path"] == "cases.parquet")["lfs"]["oid"]
+            if sha256(index_path) != expected_index:
+                raise ValueError("Publisher index hash mismatch")
+            indexed = pq.read_table(index_path).to_pylist()
+            recorded = json.loads(catalog_path.read_text(encoding="utf-8"))
+            if sorted(indexed, key=lambda row: row["case"]) != sorted(recorded, key=lambda row: row["case"]):
+                raise ValueError("JSON catalog differs from verified publisher index")
+            catalog = partition_catalog(indexed)
+            index_by_case = {row["case"]: row for row in indexed}
+            roles = {row["session_id"]: row for row in catalog}
+            atomic_json(output / "split-catalog.json", {"schema": "telemetry-splits/1.0", "catalog_only": True,
+                "revision": proof["revision"], "policy": "RE2-OB repetitions 1/2/3: train/validation/test; TT external pending; others development only; overlap components never split",
+                "roles": dict(Counter(row["role"] for row in catalog)), "sessions": catalog})
+            manifest["sources"] += [{"path": str(proof_path), "sha256": sha256(proof_path)}, {"path": str(catalog_path), "sha256": sha256(catalog_path)}]
+            manifest["sources"] += [{"path": str(path), "sha256": sha256(path)} for path in (index_path, index_evidence_path)]
+        else:
+            atomic_json(output / "split-catalog.json", {"schema": "telemetry-splits/1.0", "catalog_only": True,
+                "policy": "Explicit Bank selection; no external dataset or publisher catalog read", "roles": {}, "sessions": []})
 
         def ingest(info, metrics, spans, incident):
             common = {key: info[key] for key in ("session_id", "source", "dataset")}
@@ -214,10 +235,7 @@ def build(output, research, selected_bank=None, include_rcaeval=True):
                 "source_path": str(run), "start_unix_ns": document["measurement_start_unix_ns"],
                 "end_unix_ns": document["measurement_end_unix_ns"], "sampling_probability": 1.0,
                 "config": document["config"], "source_fingerprint": document["source"]["fingerprint"]},
-                bank_metrics(run), bank_spans(run), {"root_service": fault["target"] if fault else None,
-                    "fault_type": fault["kind"] if fault else None, "inject_start_unix_ns": document.get("fault_start_unix_ns"),
-                    "inject_end_unix_ns": document.get("fault_end_unix_ns"), "impact_start_unix_ns": None,
-                    "impact_end_unix_ns": None, "source": "bank_control_and_separate_receipt", "healthy_control": not bool(fault)})
+                bank_metrics(run), bank_spans(run), bank_incident(run, document, fault))
 
         for writer in writers:
             writer.close()
