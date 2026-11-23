@@ -42,3 +42,11 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Live
 ```
 
 Bu yerleşimde [temiz kopyanın paneli](http://127.0.0.1:28101/) kullanılır. Aynı portları kullanan bir doğrulama projesi zaten açıksa önce proje adını ve portları kontrol et.
+
+## 23 Kasım doğrulaması
+
+Yeni PostgreSQL birimlerinde servis ayrımı göçü tamamlandı. Beş servis sağlık kontrolü HTTP 200 döndü. İzleyicinin CPU sayaçları aynı yalıtılmış projedeki beş konteynere karşılaştırıldı. Python ortamı temiz kopyada yeniden kuruldu. Chrome’da Risk 503 kayıtlı örneği ve yeni hesap okuması içeren iki canlı pencere doğrulandı. [Temiz kopya kabul kaydı](../validation/release-20261123/clean-checkout.json)
+
+İlk canlı pencerede HTTP sunucu hatası görülmedi ve Account p95 yaklaşık 3,57 saniyeydi. Uygulama kanalı gecikme alarmı verdi. Sonraki ölçümde Account p95 yaklaşık 92 ms oldu. Hesap okuması Risk ve Transfer çağrısı üretmediği için genel uygulama kartında **Veri yetersiz** gösterildi.
+
+**115 taşınabilir regresyon testi** geçti. Tam canlı deney test serisindeki dokuz tarihsel test, bu çalışma paketinin dışında bulunan mühürlü araştırma girdilerini gerektiriyor.

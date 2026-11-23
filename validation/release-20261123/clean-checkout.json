@@ -1,0 +1,103 @@
+{
+  "tested_commit": "671c91c027bdc132454e925d57c384876882dc1e",
+  "checkout_clean": true,
+  "startup": {
+    "compose_project": "mikroservis-ml-release-20261123",
+    "services_http_200": [
+      "bank-account",
+      "bank-customer",
+      "bank-gateway",
+      "bank-risk",
+      "bank-transfer"
+    ],
+    "cpu_worker_matched_project": true,
+    "database_fresh_fixture": true,
+    "service_split_migration": 2,
+    "python_virtualenv_installed_in_checkout": true,
+    "python_runtime": {
+      "python": "3.12.14",
+      "packages": {
+        "numpy": "2.3.5",
+        "pyarrow": "26.0.0",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0",
+        "narwhals": "2.28.0",
+        "threadpoolctl": "3.7.0",
+        "cloudpickle": "3.1.2"
+      }
+    }
+  },
+  "runtime_archive_sha256": "13c5cbd8473994e5116aea888c657751501a14bb745834af116f83d1cddd1368",
+  "verified_repository_files": 28,
+  "verified_external_inputs": 45,
+  "browser": {
+    "risk_http503_demo": {
+      "application": "Alarm",
+      "source": "bank-risk"
+    },
+    "panel_sha256": "078bc8cf9a2de571e262d1858650c19a7ce241aa0bd00b8d23066c05a5484b0d",
+    "identities": {
+      "model": "d36320af3f7602c2d179edffe494f725c1a650d44e2ef14895123b6136edb930",
+      "application_policy": "f0ee28817507ddacb9de1f5b0305e9cf1101526ace19a4e5fa3883d43afd7a87",
+      "cpu_calibration": "8572de496ab251cc28340ba292c24f0a7baa9b62a75f52a30dd2dc1d68ddf2a7",
+      "fusion": "b9ff4cebb2886484843618daa3ab7aecf46c43263f33a8689843d9142443c7a5",
+      "deployment": "f444425c1d4e5efbdad94f936bf8babfa54af613a7295e9356ab13042374615e",
+      "implementation": "961020699c4bb51c34a99bee011b4a60861787cc3f1ed16e42b3a7f2580ccb2a"
+    },
+    "initial_live": {
+      "window_index": 0,
+      "asof_utc": "2026-11-23T07:14:20+00:00",
+      "monitor": "20261123T071355Z-live-73d761e8",
+      "first_seen_counter_status": "available",
+      "cpu_coverage": 5,
+      "account_http_known_status": 6,
+      "browser_state": "clear",
+      "application": "Alarm",
+      "signals": {
+        "r2": null,
+        "application": true,
+        "calibrated_pressure": false,
+        "cpu_supported_application": false,
+        "cpu_supported_r2": false
+      },
+      "service_p95_seconds": {
+        "bank-account": 3.5661579,
+        "bank-customer": 0.3899349,
+        "bank-gateway": 3.5394744
+      },
+      "server_errors": 0,
+      "read_http200_count": 46
+    },
+    "steady_live": {
+      "window_index": 25,
+      "asof_utc": "2026-11-23T07:18:30+00:00",
+      "monitor": "20261123T071355Z-live-73d761e8",
+      "first_seen_counter_status": "available",
+      "cpu_coverage": 5,
+      "account_http_known_status": 14,
+      "browser_state": "clear",
+      "application": "Veri yetersiz",
+      "signals": {
+        "r2": null,
+        "application": null,
+        "calibrated_pressure": false,
+        "cpu_supported_application": false,
+        "cpu_supported_r2": false
+      },
+      "service_p95_seconds": {
+        "bank-account": 0.0923757,
+        "bank-customer": 0.0186335,
+        "bank-gateway": 0.1268055
+      },
+      "server_errors": 0,
+      "read_http200_count": 51
+    }
+  },
+  "portable_regression_tests_passed": {
+    "ml_api": 25,
+    "ml_live_runtime": 42,
+    "scripts": 48
+  },
+  "additional_historical_tests_missing_archive_inputs": 9
+}
