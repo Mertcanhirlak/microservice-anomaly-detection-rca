@@ -1,11 +1,25 @@
 from http.client import IncompleteRead
+import json
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 from ml_live import docker_source
 
 
 class DockerTransportTests(unittest.TestCase):
+    def test_counter_reader_uses_the_selected_compose_project(self):
+        for environment, expected in (
+            ({}, "mikroservis-ml-services"),
+            ({"COMPOSE_PROJECT_NAME": "isolated-bank-test"}, "isolated-bank-test"),
+        ):
+            with self.subTest(project=expected), patch.dict(docker_source.os.environ, environment, clear=True), \
+                    patch.object(docker_source, "docker_get", return_value=[]) as read:
+                with self.assertRaisesRegex(ValueError, "Five running Bank services"):
+                    docker_source.snapshot_once()
+                query = parse_qs(urlsplit(read.call_args.args[0]).query)
+                self.assertEqual({"label": ["com.docker.compose.project=" + expected]}, json.loads(query["filters"][0]))
+
     def test_incomplete_local_http_response_is_retried_with_fresh_data(self):
         complete = {"samples": [{"actual": "observation"}], "generations": {"account": "one"}}
         with patch.object(docker_source, "snapshot_once", side_effect=[IncompleteRead(b""), complete]) as read, \

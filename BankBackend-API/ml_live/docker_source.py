@@ -13,7 +13,8 @@ from experiments.protocol import SERVICES
 
 
 def snapshot_once():
-    query = urlencode({"filters": json.dumps({"label": ["com.docker.compose.project=mikroservis-ml-services"]})})
+    project = os.environ.get("COMPOSE_PROJECT_NAME") or "mikroservis-ml-services"
+    query = urlencode({"filters": json.dumps({"label": [f"com.docker.compose.project={project}"]})})
     containers = docker_get("/containers/json?" + query)
     selected = {r["Labels"].get("com.docker.compose.service"): r["Id"] for r in containers
                 if r.get("Labels", {}).get("com.docker.compose.service") in SERVICES and r.get("State") == "running"}
