@@ -33,11 +33,11 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Live
 
 ## Mevcut yerel kurulumla yan yana doğrulama
 
-Temiz kopya doğrulamasında [Compose port ve imaj ayarları](compose.reproduction.yml) kullanılır. Compose proje adı `mikroservis-ml-release-20261123`, Gateway portu 28081 ve ML API portu 28101’dir. Yalıtılmış veritabanları yeni oluşturulan adlandırılmış birimlerde başlar. İzleyicinin aynı konteynerleri bulması için `COMPOSE_PROJECT_NAME` değeri ilgili PowerShell oturumunda açıkça ayarlanır.
+Temiz kopya doğrulamasında başlatıcı [Compose port ve imaj ayarlarını](compose.reproduction.yml) kullanır ve boş veritabanlarına servis ayrımı göçünü uygular. Compose proje adı `mikroservis-ml-release-20261123`, Gateway portu 28081 ve ML API portu 28101’dir. İzleyicinin aynı konteynerleri bulması için `COMPOSE_PROJECT_NAME` değeri ilgili PowerShell oturumunda açıkça ayarlanır.
 
 ```powershell
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Microservices.ps1 -Reproduction
 $env:COMPOSE_PROJECT_NAME = 'mikroservis-ml-release-20261123'
-rtk proxy docker compose -f compose.microservices.yml -f compose.reproduction.yml up -d --build --wait
 rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-LiveMonitor.ps1 -Port 28101 -Background
 ```
 
