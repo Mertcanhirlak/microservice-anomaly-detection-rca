@@ -4,8 +4,16 @@ $ErrorActionPreference = "Stop"
 $taskRoot = Split-Path $PSScriptRoot -Parent
 $taskOldEncoding = $OutputEncoding
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$taskHasRtk = [bool](Get-Command rtk -ErrorAction SilentlyContinue)
+function Invoke-Docker([string[]]$DockerArgs) {
+    if ($taskHasRtk) { & rtk proxy docker @DockerArgs } else { & docker @DockerArgs }
+}
 function Invoke-BankSql([string]$Service, [string]$Database, [string]$Sql) {
-    $taskLines = $Sql | & rtk proxy docker compose -f compose.microservices.yml exec -T $Service psql -U postgres -d $Database -X -v ON_ERROR_STOP=1 -q -t -A
+    $taskLines = if ($taskHasRtk) {
+        $Sql | & rtk proxy docker compose -f compose.microservices.yml exec -T $Service psql -U postgres -d $Database -X -v ON_ERROR_STOP=1 -q -t -A
+    } else {
+        $Sql | & docker compose -f compose.microservices.yml exec -T $Service psql -U postgres -d $Database -X -v ON_ERROR_STOP=1 -q -t -A
+    }
     if ($LASTEXITCODE -ne 0) { throw "$Service SQL adimi basarisiz." }
     return ($taskLines -join "`n").Trim()
 }
@@ -24,17 +32,17 @@ try {
             return
         }
     }
-    & rtk proxy docker compose -f compose.microservices.yml stop bank-gateway bank-transfer bank-account bank-customer bank-risk
+    Invoke-Docker @("compose", "-f", "compose.microservices.yml", "stop", "bank-gateway", "bank-transfer", "bank-account", "bank-customer", "bank-risk")
     if ($LASTEXITCODE -ne 0) { throw "Yazar servisler durdurulamadi." }
     $taskEvidence = if ($EvidenceDirectory) { [System.IO.Path]::GetFullPath($EvidenceDirectory) } else { Join-Path (Split-Path $taskRoot -Parent) "validation/service-split" }
     $taskBackups = Join-Path $taskEvidence "backups"
     [System.IO.Directory]::CreateDirectory($taskBackups) | Out-Null
     $taskStamp = [DateTime]::UtcNow.ToString("yyyyMMdd-HHmmss")
-    & rtk proxy docker compose -f compose.microservices.yml exec -T account-db pg_dump -U postgres -d bank_accounts -Fc -f /tmp/before-service-split.dump
+    Invoke-Docker @("compose", "-f", "compose.microservices.yml", "exec", "-T", "account-db", "pg_dump", "-U", "postgres", "-d", "bank_accounts", "-Fc", "-f", "/tmp/before-service-split.dump")
     if ($LASTEXITCODE -ne 0) { throw "Gecis oncesi yedek alinamadi." }
-    $taskContainer = (& rtk proxy docker compose -f compose.microservices.yml ps -q account-db).Trim()
+    $taskContainer = (Invoke-Docker @("compose", "-f", "compose.microservices.yml", "ps", "-q", "account-db")).Trim()
     $taskBackup = Join-Path $taskBackups ("account-before-v2-" + $taskStamp + ".dump")
-    & rtk proxy docker cp ($taskContainer + ":/tmp/before-service-split.dump") $taskBackup
+    Invoke-Docker @("cp", ($taskContainer + ":/tmp/before-service-split.dump"), $taskBackup)
     if ($LASTEXITCODE -ne 0) { throw "Yedek yerel klasore kopyalanamadi." }
     $taskSourceCustomers = Invoke-BankSql "account-db" "bank_accounts" "SELECT COALESCE(to_regclass('public.musteriler')::text,'');"
     $taskCustomerCount = 0; $taskRiskCount = 0
@@ -71,7 +79,7 @@ ON CONFLICT(risk_id) DO NOTHING;
         $taskTable = $taskTarget[2]; $taskId = $taskTarget[3]
         Invoke-BankSql $taskTarget[0] $taskTarget[1] "SELECT setval(pg_get_serial_sequence('$taskTable','$taskId'),GREATEST(COALESCE((SELECT MAX($taskId) FROM $taskTable),0)+1,1),false); INSERT INTO service_split_migrations(version) VALUES(2) ON CONFLICT DO NOTHING;" | Out-Null
     }
-    & rtk proxy docker compose -f compose.microservices.yml exec -T account-db psql -U postgres -d bank_accounts -X -v ON_ERROR_STOP=1 -f /migrations/05-account-split.sql
+    Invoke-Docker @("compose", "-f", "compose.microservices.yml", "exec", "-T", "account-db", "psql", "-U", "postgres", "-d", "bank_accounts", "-X", "-v", "ON_ERROR_STOP=1", "-f", "/migrations/05-account-split.sql")
     if ($LASTEXITCODE -ne 0) { throw "Hesap semasi ayrilamadi. Yedek: $taskBackup" }
     @{ version=2; completedAtUtc=[DateTime]::UtcNow.ToString("o"); backup=$taskBackup; customers=$taskCustomerCount; risks=$taskRiskCount; legacyTables="legacy_archive" } |
         ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $taskEvidence "migration.json")

@@ -4,16 +4,16 @@ Bu servis, hazırlanmış zaman pencerelerinden ML, uygulama ve CPU kararların�
 
 ## Açma ve kapatma
 
-Projenin Python ortamı ve sabit model/kalibrasyon dosyaları mevcut olmalı. Yeni paket kurulumu gerekmez.
+Projenin Python ortamı ve sabit model/kalibrasyon dosyaları mevcut olmalı. Yeni paket kurulumu gerekmez. Komutları `BankBackend-API` dizininden çalıştır.
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Start-MLApi.ps1" -Background
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-MLApi.ps1 -Background
 ```
 
-[Analiz ekranı](http://127.0.0.1:18100/). Örnek hazır gelir. **Pencereyi analiz et** uygulama, ML, CPU ve kaynak adayı kartlarını doldurur. Kendi pencere JSON dosyan da yüklenebilir. Son sekiz analiz tarayıcı sayfasında tutulur.
+[Analiz ekranındaki](http://127.0.0.1:18100/) **Tek JSON penceresini incele** bölümünde hazır örneği veya kendi pencere JSON dosyanı kullanabilirsin. **Pencereyi analiz et** uygulama, ML, CPU ve kaynak adayı kartlarını doldurur. Son sekiz elle analiz tarayıcı sayfasında tutulur.
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Stop-MLApi.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Stop-MLApi.ps1
 ```
 
 Arka plan başlatıcısı PID, başlangıç zamanı ve örnek kimliğini `../tmp/ml-api` altında kaydeder. Durdurucu bu süreç kimliğini doğrular. Banka/Docker servislerini durdurmaz. Günlükler aynı klasörde yerel `.log` dosyalarıdır. `-Background` verilmezse API o PowerShell penceresinde çalışır ve Ctrl+C ile durur. Varsayılan port `-Port` ile değişebilir.
@@ -29,7 +29,8 @@ Kod değişikliğinden sonra eski süreci durdurup yeniden başlat. Başlatıcı
 | `GET /example` | Etiketsiz örnek pencere isteği |
 | `POST /analyze-window` | Beş servis için model puanları, uygulama/CPU kararları ve birleşik kaynak kanıtı |
 | `GET /monitor/status` | Canlı adaptör süreci, heartbeat ve bağlantı |
-| `GET /monitor/recent` | Son canlı yanıt ve 30 özet |
+| `GET /monitor/recent` | Son canlı yanıt, en fazla 30 özet ve varsa canlı pencerenin `latest.request_json` girdisi |
+| `GET /monitor/window/{izleyici}/{dönem}/{bitiş_ns}` | Son 30 kayıttan seçilen pencerenin sonucu, çağrı kanıtı ve analiz girdisi. Kayıt artık erişilemiyorsa 404 döner. |
 | `GET /` | Basit analiz ekranı |
 
 `POST` için `Content-Type: application/json`, en fazla 64 KiB gövde gerekir. Hatalı alan/JSON/zaman `400`, büyük gövde `413`, yanlış içerik türü `415` döndürür. Mevcut geliştirme tekrar üretimi veri toplama kilidi varken `503 experiment_active` döndürür. Böylece elle tekrar üretim ölçümle yarışmaz.

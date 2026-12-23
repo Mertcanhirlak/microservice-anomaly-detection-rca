@@ -115,8 +115,10 @@ def run(url="http://127.0.0.1:18100", max_minutes=60, grace_seconds=15, instance
                 "session_binding": {k: v for k, v in binding.items() if k != "token"} if binding else None,
                 "grace_seconds": grace_seconds, "max_minutes": max_minutes})
     recent = deque(maxlen=30)
+    windows = deque(maxlen=recent.maxlen)
     latest = None
     atomic_json(STATE / "recent.json", {"instance_id": identity, "run": str(directory), "latest": None, "recent": []})
+    atomic_json(STATE / "windows.json", {"instance_id": identity, "windows": []})
     worker = None
     clock_start, wall_start = time.monotonic(), time.time_ns()
     previous_tick = clock_start
@@ -258,11 +260,15 @@ def run(url="http://127.0.0.1:18100", max_minutes=60, grace_seconds=15, instance
                         "http_status_counts": engine.http_status_counts}
                     with (directory / "responses.jsonl").open("a", encoding="utf-8") as file:
                         file.write(json.dumps(envelope, allow_nan=False) + "\n")
-                    latest = envelope
+                    latest = {**envelope, "request_json": json.dumps(payload, allow_nan=False)}
+                    windows.appendleft(latest)
                     recent.appendleft({"epoch": status["epoch"], "window_index": response["window_index"], "asof_utc": response["asof_utc"],
+                        "asof_unix_ns": response["asof_unix_ns"],
                         "signals": response["evidence"]["signals"], "source_candidate": response["evidence"]["application_source_candidate"]
                             or response["evidence"]["ml_source_candidate"], "coverage": response["coverage"],
                         "http_source": envelope["http_source"]})
+                    # Make the window available before its summary can be selected.
+                    atomic_json(STATE / "windows.json", {"instance_id": identity, "windows": list(windows)})
                     atomic_json(STATE / "recent.json", {"instance_id": identity, "run": str(directory), "latest": latest, "recent": list(recent)})
                     status.update(windows=status["windows"] + 1, status="running", last_asof_unix_ns=response["asof_unix_ns"],
                                   ml_decided_services=response["coverage"]["ml_decided_services"],

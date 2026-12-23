@@ -4,9 +4,13 @@ $ErrorActionPreference = "Stop"
 $taskRepoRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $taskRepoRoot
 try {
-    $taskComposeArgs = @("proxy", "docker", "compose", "-f", "compose.baseline.yml", "up", "-d")
+    $taskComposeArgs = @("compose", "-f", "compose.baseline.yml", "up", "-d")
     if (-not $NoBuild) { $taskComposeArgs += "--build" }
-    & rtk @taskComposeArgs
+    if (Get-Command rtk -ErrorAction SilentlyContinue) {
+        & rtk proxy docker @taskComposeArgs
+    } else {
+        & docker @taskComposeArgs
+    }
     if ($LASTEXITCODE -ne 0) { throw "Docker kurulumu basarisiz. Docker Desktop'in calistigini kontrol edin." }
 
     $taskReady = $false

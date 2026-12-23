@@ -9,23 +9,60 @@ with per-service Isolation Forest models using metrics and distributed traces.
 The original application's financial risk features are separate from this
 telemetry anomaly-detection research.
 
-## Current state
+## Güncel sürüm ve demo
 
-**19 November 2026.** Both local application modes support keyed transfers and
-ATM retries. The live panel shows HTTP 4xx, HTTP 5xx and trace evidence separately.
-The independent Account and Risk study completed 12 matched pairs, 24 sessions
-and 504 ten-second windows. The frozen directional detector caught 12 of 12
-events and Isolation Forest caught one. Both raised alerts in healthy windows.
-The HTTP chain identified all 12 sources with complete traces and abstained on
-all 120 repetitions in each trace-loss condition. See the [sealed results and
-work log](calisma_plani_2026-11-18.md#bağımsız-veri-setinin-teknik-kapanışı) and
-the [replay instructions](BankBackend-API/LIVE_VALIDATION.md#bağımsız-account-ve-risk-http-503-çalışması).
+**24 Kasım 2026.** Canlı izleme ve kayıtlı demolar panelin ilk alanında. Tek pencere
+JSON girişi açılır bir bölümde. Canlı pencerenin analiz girdisini pencerenin
+yanındaki **Bu pencereyi JSON olarak indir** düğmesiyle kaydedebilirsin.
+**Son analizler** listesinden son 30 pencereyi açıp aynı şekilde indirebilirsin.
+Kaynak kartı, destek sayısını veya kararsızlığın kısa gerekçesini gösterir.
+Uygulama kararı için veri yetersizse panel,
+HTTP çağrısı gözlenmeyen servisleri eldeki çağrı sayımlarından gösterir.
+[Kurulum ve demo rehberi](BankBackend-API/REPRODUCTION.md)
 
-**23 November 2026.** The local release includes the Account CPU diagnostic and
-the recorded Risk HTTP 503 demo. The [clean-checkout guide](BankBackend-API/REPRODUCTION.md)
-identifies the frozen runtime archive, the pinned Python environment and the
-commands to start the live panel. The [project inventory](proje_guncel_durum_2026-11-18.md)
-links to the research results.
+- Doğrulanmış temel sürüm `codex/2026-11-23-reproducible-release` dalındaki `b2bc7dd`.
+  Temiz kopya kurulumunda beş servis, kayıtlı Risk 503 demosu ve yeni canlı
+  pencereler doğrulandı. [Temel sürümün kabul kaydı](validation/release-20261123/clean-checkout.json)
+- Donmuş model ve kalibrasyon dosyaları yaklaşık 7,9 MB’lık çalışma paketinde
+  (`bank-ml-runtime-20261123.zip`, depo/teslim paketiyle ayrı paylaşılır).
+  Kurulum rehberi paketle eşleşen SHA-256 değerini ve bağımlılıkları içerir.
+  [Dosya ve SHA-256 envanteri](validation/release-20261123/runtime-inputs.json)
+- Demo sırası **Sağlıklı pencere → Risk · HTTP 503 → Eksik çağrı izi** (+ isteğe
+  bağlı **r2 uyarısının nedeni**). İkinci örnekte kaynak adayı `bank-risk`.
+  Üçüncüde uygulama alarmı sürer ve çağrı zinciri eksik olduğu için kaynak
+  kararı **Kararsız** olur. Dördüncü örnekte `bank-gateway` geçmiş p50
+  gecikmesinin r2 uyarısını nasıl tetiklediği gösterilir.
+  [Kayıtlı demo](BankBackend-API/LIVE_MONITOR.md#kayıtlı-demo)
+
+### Bağımsız HTTP 503 deneyi
+
+Account ve Risk’te iki trafik profiliyle 12 sağlıklı/müdahaleli çift, 24 oturum ve
+504 on saniyelik pencere değerlendirildi.
+
+| Tespit yöntemi | Yakalanan olay | Sağlıklı pencerede alarm |
+| --- | ---: | ---: |
+| Uygulama kuralı | 12/12 | 3/324 |
+| Yönlü istatistiksel model (r2) | 12/12 | 43/324 |
+| Isolation Forest | 1/12 | 50/324 |
+
+Tam HTTP çağrı zinciri 12 olayda da doğru kaynak servisi gösterdi. Rastgele ve
+ardışık iz kaybının her birinde aynı 12 olay on farklı maskeyle yeniden
+ölçüldü. Her kayıp biçimindeki 120 tekrarın tamamında kaynak kararı kararsız
+kaldı. Sonuçlar yerel Account ve Risk HTTP 503 deneyine ait.
+[Mühürlü sonuçların özeti](calisma_plani_2026-11-18.md#bağımsız-veri-setinin-teknik-kapanışı) ·
+[Deneyin yeniden oynatma yönergesi](BankBackend-API/LIVE_VALIDATION.md#bağımsız-account-ve-risk-http-503-çalışması)
+
+### Öğrenci katkısı
+
+| Başlangıç projesinden gelen | Mezuniyet projesinde yapılan |
+| --- | --- |
+| Bankacılık iş akışları ve web arayüzü | Bu iş akışlarının beş servisli deney ortamına ayrılması, servis ve veri sahipliğinin tanımlanması |
+| Hesap, müşteri, transfer ve finansal risk işlemleri | Kontrollü trafik ve arıza deneyleri, OpenTelemetry toplama ve zaman pencereleri |
+| MIT lisanslı BankBackend-API kodu | Normal trafik kalibrasyonu, model ve kural karşılaştırmaları, HTTP kaynak kararı ve canlı analiz paneli |
+
+Bir transferin yolunu ve teşhis sırasında hangi ölçümün nasıl kullanıldığını
+[teknik dokümandaki mimari ve kaynak kararı](proje_teknik_dokumani.md) üzerinden takip edebilirsin.
+[Mezuniyet değerlendirmesi](final1.md) · [Başlangıç projesinin lisansı](BankBackend-API/LICENSE)
 
 ### Earlier development results
 
@@ -208,11 +245,10 @@ The Git root is this project directory; application commands run from
 
 ## Run the application
 
-Install .NET 8, Docker Desktop with Linux containers, PowerShell and
-[RTK](https://github.com/rtk-ai/rtk). From `BankBackend-API/`:
+Install .NET 8, Docker Desktop with Linux containers and PowerShell ([RTK](https://github.com/rtk-ai/rtk) is optional; scripts automatically fall back to direct `docker`/`python` calls when RTK is absent). From `BankBackend-API/`:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Microservices.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Microservices.ps1
 ```
 
 The application opens at `http://localhost:18081`, Prometheus at

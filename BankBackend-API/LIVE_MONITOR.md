@@ -4,15 +4,23 @@
 
 ## Başlatma ve durdurma
 
-Docker ve banka servisleri hazırken kendi PowerShell pencerende çalıştır.
+Docker ve banka servisleri hazırken `BankBackend-API` dizininden kendi PowerShell pencerende çalıştır.
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Start-LiveMonitor.ps1" -Background -MaxMinutes 60
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-LiveMonitor.ps1 -Background -MaxMinutes 60
 ```
 
 Başlatıcı ML API'sini de açar ve panel adresini yazar. Varsayılan port 18100. Güncel API başka bir portta çalışıyorsa başlatma komutuna örneğin `-Port 18101` ekle ve aynı adresteki paneli aç. Başlatıcı, bu adreste kayıtlı demo ucunu kontrol eder. Panelde **Canlı sonuçları göster** açıkken sonuçlar üç saniyede bir güncellenir. Örnek pencereyi elle analiz etmek canlı görünümü kapatır. Seçeneği açarak canlıya dönebilirsin.
 
+Uygulama kartında **Veri yetersiz** çıktığında, tamamlanan sunucu çağrısı sayımı sıfır olan servisler kartların altında görünür. Çağrı sayımı eksik olan veya mevcut ölçümü uygulama kararına yetmeyen servisler ölçüm yetersizliğiyle gösterilir. Yalnız hesap sorgulandığında Risk ve Transfer bu pencerenin çağrı listesinde yer almayabilir.
+
+Yeni bir canlı pencere göründüğünde tarih ve pencere numarasının yanındaki **Bu pencereyi JSON olarak indir** düğmesi o pencerenin analiz girdisini kaydeder. Dosya adında UTC pencere bitişi ve pencere numarası bulunur. Dosyayı **Tek JSON penceresini incele** bölümünden tekrar yükleyebilirsin. Elle analiz, dosyadaki ölçümler üzerinden uygulama, model ve CPU kararlarını hesaplar. HTTP çağrı zincirini canlı görünümden veya kayıtlı demodan inceleyebilirsin.
+
+**Son analizler** listesinden mevcut izleyicinin son 30 penceresinden birini açabilirsin. **Geçmiş kayıt** görünümü o pencerenin servis ölçümlerini, çağrı zincirini ve JSON indirme düğmesini gösterir. Yeni pencereleri ekranda görmek için **Canlı sonuçları göster** kutusunu yeniden işaretle. İzleyici yeni bir oturum açtığında liste yeni oturumun pencereleriyle dolar.
+
 Canlı görünümde **HTTP çağrı zinciri** bölümü, kapanış anında görülen Gateway 5xx izlerini, servis adaylarına verilen desteği ve varsa kararsızlık nedenlerini gösterir. Bir aday için en az beş güvenilir ve uyumlu iz gerekir. Görünür zincir Transfer’de bitiyorsa canlı izleyici, 503 yanıtının Transfer işleyicisinden önce üretildiğini gösteren sunucu span kaydını da arar. Bu kanıt yoksa panel kararsızlığı ve görünür zincirin sonunu gösterir. Gateway 5xx izi görülmeyen pencerelerde mevcut CPU kaynak adayı görüntülenebilir.
+
+**Kaynak adayı** kartında HTTP kararının kısa gerekçesi bulunur. Örneğin Risk demosunda uyumlu hata izi sayısı, eksik iz demosunda ise eksik servis bağlantısı gösterilir.
 
 `transfer-response-stage-v2` kuralında aynı iz ve span kimliğiyle gelen kayıtlar çelişirse ilgili iz HTTP kaynak hesabından çıkarılır. Gözlenen Gateway 5xx iz sayısı ile çıkarılan iz sayısı panelde görünür. Kalan güvenilir izler tek bir adayı destekliyorsa ve en az beş tane varsa kaynak gösterilir. Çelişki geç ulaşırsa önceki pencerenin kararı kendi kapanışındaki kanıtı yansıtır. Eski canlı kayıtların yeniden oynatılması, kaydın üzerindeki kural sürümünü kullanır.
 
@@ -27,7 +35,7 @@ Transfer’in yeni sunucu span alanını görmek için Transfer imajını günce
 Docker Desktop Linux motoru açıkken aşağıdaki komut Transfer imajını günceller, çalışan imaj kimliklerini kaydeder ve Account, Risk ile Transfer için birer sağlıklı–503 çifti çalıştırır. Her çift aynı istek planını kullanır. Altı oturum için yaklaşık 45–70 dakika ayır.
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Start-GuardedHttpCheck.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-GuardedHttpCheck.ps1
 ```
 
 Varsayılan profil 10 istek/sn ve yazma ağırlıklı. Yeni koşuda 8 istek/sn dengeli trafik için komuta `-Balanced` ekle. Başlatıcı paketin klasörünü ve canlı panel adresini yazar. `guarded-http-source-evaluation.json` dosyası ilk tam uygulama alarmında canlı kaynak adayını, Transfer’in sunucu izindeki yanıt aşamasını ve tek veya iki bağlantı ucu çıkarıldığında iki kuralın kararını kaydeder. Teknik kabul ve kaynak kuralının başarı sonucu ayrı raporlanır. Duraklatılan paketi sürdürmek veya tamamlanmış paketin kalan değerlendirmesini üretmek için aynı komuta `-StudyPath` ile ekranda yazan paket yolunu ver.
@@ -51,14 +59,14 @@ Her pencere kendi gözlemiyle değerlendirilir. Toparlanma penceresinde kalıcı
 
 ## Kayıtlı demo
 
-ML API açıkken panelde **Sağlıklı pencere**, **Risk · HTTP 503** ve **Eksik çağrı izi** seçenekleriyle 14 Kasım Risk pilotunun örneklerini açabilirsin. 503 penceresinde zinciri 77 iz destekler. Eksik iz örneğinde aynı pencerenin alarm kartları gösterilir ve Transfer sunucu kayıtları çıkarılmış çevrimdışı HTTP kanıtı kullanılır. Demo seçimi canlı görünümü kapatır. Canlı izlemeye dönmek için kutuyu yeniden işaretle.
+ML API açıkken panelde **Sağlıklı pencere**, **Risk · HTTP 503** ve **Eksik çağrı izi** seçenekleriyle 14 Kasım Risk pilotunun örneklerini; **r2 uyarısının nedeni** seçeneğiyle de 15 Kasım sağlıklı kontrol penceresinde `bank-gateway` geçmiş p50 gecikmesinin r2 uyarısını nasıl tetiklediğini açabilirsin. 503 penceresinde zinciri 77 iz destekler. Eksik iz örneğinde aynı pencerenin alarm kartları gösterilir ve Transfer sunucu kayıtları çıkarılmış çevrimdışı HTTP kanıtı kullanılır. Demo seçimi canlı görünümü kapatır. Canlı izlemeye dönmek için kutuyu yeniden işaretle.
 
 Kayıtlı demo, ML API tarafından panelin yanındaki sabit JSON dosyasından sunulur. 503 örneğini göstermek için Docker, izleyici veya yeni trafik gerekmiyor. Açık API eski sürümse [API başlatma rehberindeki](ML_API.md) durdurma ve başlatma komutlarını kullan.
 
 ## İzleyiciyi durdurma
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Stop-LiveMonitor.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Stop-LiveMonitor.ps1
 ```
 
 Durdurucu izleyiciyi ve CPU okuyucusunu kapatır. ML API ve banka servisleri açık kalır. Yeniden başlatma yeni çalışma ve geçmiş oluşturur. Süre bütçesi 1–300 dakika, varsayılan 60. Bütçe sonunda temiz durur. Uyku, önemli saat kayması veya uzun poll boşluğunda gerekçesi durum dosyasına yazılır. Ön planda çalıştırmak için `-Background` verme.
@@ -83,7 +91,8 @@ Normal toplama/deney kilidi görülürse izleyici durur. API'nin `experiment_act
 | Yer | İçerik |
 | --- | --- |
 | `GET /monitor/status` | Süreç, heartbeat, akış dönemi ve bağlantı |
-| `GET /monitor/recent` | Son tam yanıt ve 30 özet |
+| `GET /monitor/recent` | Son tam yanıt, en fazla 30 özet ve varsa son pencerenin `latest.request_json` analiz girdisi |
+| `GET /monitor/window/{izleyici}/{dönem}/{bitiş_ns}` | Seçili son pencerenin sonuç, çağrı zinciri ve analiz girdisi |
 | `../tmp/ml-live` | Sahiplik, durdurma isteği, önbellek ve günlük |
 | `observability/runs/<çalışma>` | Manifest, durum, istek/yanıt ve olay JSONL dosyaları |
 

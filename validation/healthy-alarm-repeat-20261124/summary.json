@@ -1,0 +1,122 @@
+{
+  "schema": "bank-healthy-alarm-repeat/1.0",
+  "scope": "development-only, healthy synthetic traffic",
+  "replay_sha256": "2177765fe5a5b4ec6185b80f890eaa0f33350ed7fb17ad4356263dcda44d5e71",
+  "previous_repeat_sha256": "ff3b89efe1e2800ed8c2bdd6563f1b1787efcd8be8ec133074b46107de23b266",
+  "identities": {
+    "model": "d36320af3f7602c2d179edffe494f725c1a650d44e2ef14895123b6136edb930",
+    "application_policy": "f0ee28817507ddacb9de1f5b0305e9cf1101526ace19a4e5fa3883d43afd7a87",
+    "cpu_calibration": "8572de496ab251cc28340ba292c24f0a7baa9b62a75f52a30dd2dc1d68ddf2a7",
+    "fusion": "b9ff4cebb2886484843618daa3ab7aecf46c43263f33a8689843d9142443c7a5",
+    "deployment": "f444425c1d4e5efbdad94f936bf8babfa54af613a7295e9356ab13042374615e",
+    "implementation": "4343aa06d980bdc95b2c7db9ec0ccb222238053e62daa6ade61d56fa161201f7"
+  },
+  "sessions": [
+    {
+      "run": "20261124T101629Z-r2-healthy-dev-balanced-replacement-59d6199c",
+      "profile": "balanced",
+      "seed": 577338874,
+      "requests": 2406,
+      "capture_seal_sha256": "9a41ae4e8bfbd708915bbc692477d6784cb0ba364dcd938b6c566092ca962ebb",
+      "plan_sha256": "02177c4ec04d2f5f1fa4dd72214c1f5b874c99c99f6426c90a05d6aec786bda4",
+      "results": {
+        "directional_r2": {
+          "windows": 21,
+          "decided": 21,
+          "alarms": 0,
+          "episodes": 0,
+          "unknown": 0,
+          "alarm_fraction": 0.0,
+          "episodes_per_hour": 0.0
+        },
+        "application": {
+          "windows": 21,
+          "decided": 21,
+          "alarms": 0,
+          "episodes": 0,
+          "unknown": 0,
+          "alarm_fraction": 0.0,
+          "episodes_per_hour": 0.0
+        }
+      }
+    },
+    {
+      "run": "20261124T102224Z-r2-healthy-dev-write-heavy-repeat-be9661db",
+      "profile": "write-heavy",
+      "seed": 325923680,
+      "requests": 3006,
+      "capture_seal_sha256": "73f1e9d25dde54fc7e5cca8915319b776f9cbc48faf999138be0e4c19f8b214f",
+      "plan_sha256": "36344e2fd92b6eebec51dd6723bb36d384a4f369e7b01664226f637eca3d460e",
+      "results": {
+        "directional_r2": {
+          "windows": 21,
+          "decided": 21,
+          "alarms": 0,
+          "episodes": 0,
+          "unknown": 0,
+          "alarm_fraction": 0.0,
+          "episodes_per_hour": 0.0
+        },
+        "application": {
+          "windows": 21,
+          "decided": 21,
+          "alarms": 2,
+          "episodes": 2,
+          "unknown": 0,
+          "alarm_fraction": 0.09523809523809523,
+          "episodes_per_hour": 34.285714285714285
+        }
+      }
+    }
+  ],
+  "combined": {
+    "directional_r2": {
+      "windows": 42,
+      "decided": 42,
+      "alarms": 0,
+      "episodes": 0,
+      "unknown": 0,
+      "alarm_fraction": 0.0,
+      "episodes_per_hour": 0.0
+    },
+    "application": {
+      "windows": 42,
+      "decided": 42,
+      "alarms": 2,
+      "episodes": 2,
+      "unknown": 0,
+      "alarm_fraction": 0.047619047619047616,
+      "episodes_per_hour": 17.142857142857142
+    }
+  },
+  "previous_repeat": {
+    "directional_r2": {
+      "windows": 84,
+      "decided": 84,
+      "alarms": 0,
+      "episodes": 0,
+      "unknown": 0,
+      "alarm_fraction": 0.0,
+      "episodes_per_hour": 0.0
+    },
+    "application": {
+      "windows": 84,
+      "decided": 84,
+      "alarms": 0,
+      "episodes": 0,
+      "unknown": 0,
+      "alarm_fraction": 0.0,
+      "episodes_per_hour": 0.0
+    }
+  },
+  "independent_http_503_healthy_windows": {
+    "directional_r2": [
+      43,
+      324
+    ],
+    "application": [
+      3,
+      324
+    ]
+  }
+}

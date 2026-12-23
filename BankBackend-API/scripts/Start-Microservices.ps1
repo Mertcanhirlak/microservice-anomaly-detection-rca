@@ -3,7 +3,11 @@ $ErrorActionPreference = "Stop"
 & "$PSScriptRoot/Assert-ExperimentIdle.ps1"
 $taskRoot = Split-Path $PSScriptRoot -Parent
 $taskPriorProject = $env:COMPOSE_PROJECT_NAME
-$taskCompose = @("proxy", "docker", "compose", "-f", "compose.microservices.yml")
+$taskHasRtk = [bool](Get-Command rtk -ErrorAction SilentlyContinue)
+$taskCompose = @("compose", "-f", "compose.microservices.yml")
+function Invoke-Docker([string[]]$DockerArgs) {
+    if ($taskHasRtk) { & rtk proxy docker @DockerArgs } else { & docker @DockerArgs }
+}
 $taskGatewayPort = 18081
 $taskPrometheusPort = 19090
 $taskJaegerPort = 16686
@@ -23,14 +27,14 @@ try {
     foreach ($taskService in @("gateway", "transfer", "customer", "risk")) {
         [System.IO.File]::WriteAllText((Join-Path $taskRoot ("experiments/control/" + $taskService + "-fault.json")), '{"delayMs":0,"fail":false,"expiresAtUtc":"2000-01-01T00:00:00Z"}')
     }
-    & rtk @taskCompose up -d --wait account-db customer-db risk-db redis
+    Invoke-Docker ($taskCompose + @("up", "-d", "--wait", "account-db", "customer-db", "risk-db", "redis"))
     if ($LASTEXITCODE -ne 0) { throw "Veritabanlari baslatilamadi." }
     $taskMigrationArgs = @{}
     if ($Reproduction) { $taskMigrationArgs.EvidenceDirectory = (Join-Path $taskRoot "../tmp/reproduction-migration") }
     & "$PSScriptRoot/Migrate-ServiceData.ps1" @taskMigrationArgs
     $taskArgs = $taskCompose + @("up", "-d")
     if (-not $NoBuild) { $taskArgs += "--build" }
-    & rtk @taskArgs
+    Invoke-Docker $taskArgs
     if ($LASTEXITCODE -ne 0) { throw "Mikroservisler baslatilamadi." }
     $taskReady = $false
     $taskDeadline = [DateTime]::UtcNow.AddSeconds(90)
@@ -49,7 +53,7 @@ try {
         Start-Sleep -Seconds 1
     }
     if (-not $taskReady) { throw "Servisler 90 saniye icinde hazir olmadi; Compose loglarini kontrol edin." }
-    & rtk @taskCompose kill -s SIGHUP prometheus
+    Invoke-Docker ($taskCompose + @("kill", "-s", "SIGHUP", "prometheus"))
     if ($LASTEXITCODE -ne 0) { throw "Prometheus ayarlari yeniden yuklenemedi." }
     Write-Host "Banka: $taskGateway"
     Write-Host "Izler: $taskJaegerUrl"

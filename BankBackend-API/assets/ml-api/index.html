@@ -8,12 +8,24 @@
   :root { color-scheme: light; font: 15px/1.55 system-ui, sans-serif; color:#1c2b3a; background:#f3f6fa; }
   * { box-sizing: border-box; } body { max-width:1100px; margin:36px auto; padding:0 24px; }
   h1 { margin:4px 0; font-size:30px; } h2 { font-size:18px; margin:0 0 14px; }
-  .muted { color:#617286; } .tag { color:#486580; font-size:12px; text-transform:uppercase; letter-spacing:.13em; }
+  .muted { color:#617286; }
   .panel { background:white; border:1px solid #dce4ed; border-radius:12px; padding:22px; margin:22px 0; }
+  .view-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr); gap:24px; }
+  .demo-controls { border-inline-start:1px solid #dce4ed; padding-inline-start:24px; }
+  .view-controls p { margin:10px 0 0; }
+  .window-heading { justify-content:space-between; }
+  .source-reason { display:block; margin-top:6px; }
+  #history button { padding:5px 9px; text-align:start; }
+  .manual-panel { padding:14px 22px; } .manual-panel summary { font-weight:650; }
+  .manual-panel input[type="file"] { max-width:100%; }
+  .manual-panel textarea { display:block; margin:12px 0; }
+  #applicationCoverage { margin:10px 0 0; }
+  #applicationCoverage p { margin:4px 0; }
   .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; }
   .card { background:white; border:1px solid #dce4ed; border-radius:10px; padding:17px; } .card strong { display:block; margin-top:8px; font-size:19px; }
   button { background:#1b527c; color:white; border:0; padding:11px 17px; border-radius:7px; font:inherit; cursor:pointer; }
   button.secondary { background:#eaf0f6; color:#274563; } button:disabled { opacity:.5; cursor:wait; }
+  button[aria-pressed="true"] { background:#1b527c; color:white; }
   .actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   textarea { width:100%; min-height:250px; font:12px/1.5 ui-monospace, monospace; padding:12px; border:1px solid #cbd6e2; margin-top:12px; }
   table { width:100%; border-collapse:collapse; } td,th { padding:12px 10px; text-align:left; border-bottom:1px solid #e8edf3; white-space:nowrap; }
@@ -27,34 +39,56 @@
   .pressure-readings { display:flex; flex-wrap:wrap; gap:10px 24px; margin:0; }
   .pressure-readings dd { margin:2px 0 0; font-variant-numeric:tabular-nums; font-weight:650; }
   summary { cursor:pointer; } #history li { margin:8px 0; } [hidden] { display:none!important; }
-  @media(max-width:750px) { body{margin:20px auto;padding:0 16px}.cards{grid-template-columns:repeat(2,1fr)} h1{font-size:25px} }
+  @media(max-width:750px) {
+    body{margin:20px auto;padding:0 16px}.cards{grid-template-columns:repeat(2,1fr)} h1{font-size:25px}
+    .view-controls{grid-template-columns:1fr;gap:16px}
+    .demo-controls{border-inline-start:0;border-block-start:1px solid #dce4ed;padding:16px 0 0}
+  }
 </style>
-<header><div class="tag">Mezuniyet projesi · Deneysel</div><h1>Mikroservis Analizi</h1>
-<div class="muted">Uygulama ve ML alarmlarını, CPU ölçümlerini ve canlı HTTP çağrı izlerini incele.</div></header>
-<section class="panel">
-  <div class="actions"><button id="analyze">Pencereyi analiz et</button><button class="secondary" id="example">Örneği yükle</button>
-  <label>JSON dosyası <input type="file" id="file" accept="application/json,.json"></label></div>
-  <p id="model" class="muted">Model bilgisi yükleniyor…</p>
-  <details><summary>Pencere verisi (JSON)</summary><textarea id="payload" aria-label="Analiz edilecek pencere verisi" spellcheck="false"></textarea></details>
-  <p id="error" class="error" role="alert" hidden></p>
-</section>
-<section class="panel"><div class="actions"><h2 style="margin:0">Canlı izleme</h2>
-  <label><input type="checkbox" id="liveView" checked> Canlı sonuçları göster</label></div>
-  <p id="liveStatus" class="muted">İzleme durumu yükleniyor…</p></section>
-<section class="panel">
-  <h2>Kayıtlı demo</h2>
-  <div class="actions" id="demoActions">
-    <button class="secondary" data-demo="healthy">Sağlıklı pencere</button>
-    <button class="secondary" data-demo="risk-503">Risk · HTTP 503</button>
-    <button class="secondary" data-demo="missing-link">Eksik çağrı izi</button>
-    <button class="secondary" data-demo="r2-advisory">r2 uyarısının nedeni</button>
+<header>
+  <h1>Mikroservis Analizi</h1>
+  <div class="muted">Uygulama alarmını, olası kaynak servisi ve kararı destekleyen ölçümleri incele.</div>
+</header>
+<div class="panel view-controls">
+  <section aria-labelledby="liveTitle">
+    <h2 id="liveTitle">Canlı izleme</h2>
+    <label><input type="checkbox" id="liveView" checked> Canlı sonuçları göster</label>
+    <p id="liveStatus" class="muted">İzleme durumu yükleniyor…</p>
+  </section>
+  <section class="demo-controls" aria-labelledby="demoTitle">
+    <h2 id="demoTitle">Kayıtlı demo</h2>
+    <div class="actions" id="demoActions">
+      <button class="secondary" data-demo="healthy" aria-pressed="false">Sağlıklı pencere</button>
+      <button class="secondary" data-demo="risk-503" aria-pressed="false">Risk · HTTP 503</button>
+      <button class="secondary" data-demo="missing-link" aria-pressed="false">Eksik çağrı izi</button>
+      <button class="secondary" data-demo="r2-advisory" aria-pressed="false">r2 uyarısının nedeni</button>
+    </div>
+    <p id="demoNote" class="muted" role="status">Bir kayıt seçerek sonucu hemen incele.</p>
+  </section>
+</div>
+<details class="panel manual-panel">
+  <summary>Tek JSON penceresini incele</summary>
+  <p class="muted">Hazır örneği kullan veya <code>bank-ml-window/1.0</code> biçiminde bir ölçüm penceresi yükle.</p>
+  <div class="actions">
+    <button class="secondary" id="example">Örneği yükle</button>
+    <label>JSON dosyası <input type="file" id="file" accept="application/json,.json"></label>
   </div>
-  <p id="demoNote" class="muted" role="status">Örnekler kayıtlı teknik doğrulama pencerelerinden gelir.</p>
-</section>
+  <textarea id="payload" aria-label="Analiz edilecek pencere verisi" spellcheck="false"></textarea>
+  <button id="analyze">Pencereyi analiz et</button>
+  <p id="model" class="muted">Model bilgisi yükleniyor…</p>
+  <p id="error" class="error" role="alert" hidden></p>
+</details>
 <div id="result" hidden>
-  <div class="muted" id="window"></div>
+  <div class="actions window-heading">
+    <div class="muted" id="window" tabindex="-1"></div>
+    <button class="secondary" id="downloadWindow" hidden>Bu pencereyi JSON olarak indir</button>
+  </div>
   <div class="cards"><div class="card">Uygulama<strong id="app"></strong></div><div class="card">ML<strong id="ml"></strong></div>
-    <div class="card">CPU baskısı<strong id="cpu"></strong></div><div class="card">Kaynak adayı<strong id="source"></strong><span id="sourceBasis" class="muted"></span></div></div>
+    <div class="card">CPU baskısı<strong id="cpu"></strong></div><div class="card">Kaynak adayı<strong id="source"></strong><span id="sourceBasis" class="muted"></span><span id="sourceReason" class="muted source-reason" hidden></span></div></div>
+  <div id="applicationCoverage" class="muted" hidden>
+    <p id="noHttpCalls" hidden></p>
+    <p id="insufficientApplicationData" hidden></p>
+  </div>
   <section class="panel pressure-layout" aria-labelledby="accountPressureTitle">
     <div>
       <h2 id="accountPressureTitle">Account CPU baskısı</h2>
@@ -84,16 +118,39 @@
     <th>HTTP 4xx</th><th>HTTP 5xx</th><th>HTTP kod kapsamı</th>
   </tr></thead><tbody id="services"></tbody></table></div></section>
 </div>
-<section class="panel" id="historyPanel"><h2>Son analizler</h2><ul id="history"><li class="muted" id="empty">Henüz pencere analiz edilmedi.</li></ul></section>
+<section class="panel" id="historyPanel"><h2>Son analizler</h2><p id="historyStatus" class="muted" role="status" hidden></p><ul id="history"><li class="muted" id="empty">Henüz pencere analiz edilmedi.</li></ul></section>
 <footer class="muted">Canlı sonuçlar 10 saniyelik pencereler ve 15 saniyelik geliş payıyla güncellenir. Kararlar geliştirme kapsamındadır.</footer>
 <script>
 const $ = id => document.getElementById(id);
 const label = value => value === true ? 'Alarm' : value === false ? 'Alarm yok' : 'Veri yetersiz';
 function setSignal(id, value) { $(id).textContent=label(value); $(id).className=value === true?'alert':value===false?'clear':'muted'; }
 function showError(message) { $('error').hidden=!message; $('error').textContent=message; }
-async function loadExample() { const r=await fetch('/example'); if(!r.ok) throw Error('Örnek yüklenemedi.'); $('payload').value=await r.text(); }
-$('example').onclick=()=>loadExample().catch(e=>showError(e.message));
-$('file').onchange=async event=>{const file=event.target.files[0];if(file) $('payload').value=await file.text();};
+let inputRequest = 0;
+async function loadInput(read, clearFile = false) {
+  const request = ++inputRequest;
+  showError('');
+  try {
+    const value = await read();
+    if (request !== inputRequest) return;
+    $('payload').value = value;
+    if (clearFile) $('file').value = '';
+  } catch (error) {
+    if (request === inputRequest) showError(error.message);
+  }
+}
+function loadExample() {
+  return loadInput(async () => {
+    const response = await fetch('/example');
+    if (!response.ok) throw Error('Örnek yüklenemedi.');
+    return response.text();
+  }, true);
+}
+$('example').onclick = loadExample;
+$('file').onchange = event => {
+  const file = event.target.files[0];
+  if (file) loadInput(() => file.text());
+};
+$('payload').oninput = () => { ++inputRequest; };
 const httpStatuses = {
   confirmed: 'Güvenilir çağrı izleri aynı kaynak adayını destekliyor.',
   no_gateway_5xx: 'Bu pencerede Gateway HTTP 5xx izi görülmedi.',
@@ -121,6 +178,24 @@ function sourceSummary(http, cpuCandidate) {
     return {candidate: http.candidate || 'Kararsız', basis: 'HTTP çağrı zinciri'};
   }
   return {candidate: cpuCandidate || 'Belirlenemedi', basis: cpuCandidate ? 'CPU kanıtı' : ''};
+}
+function sourceReason(http, cpuCandidate) {
+  if (!http) return '';
+  if (http.status === 'no_gateway_5xx' && cpuCandidate) return '';
+  if (http.status === 'confirmed') {
+    const count = http.support[http.candidate];
+    return count ? count + ' uyumlu hata izi bu servisi işaret ediyor.' : httpStatuses.confirmed;
+  }
+  if (http.status === 'unresolved_traces') {
+    const reasons = http.trace_outcomes;
+    if (reasons.missing_parent || reasons.missing_client_owner || reasons.unconfirmed_downstream) {
+      return 'Bazı hata izlerinde servis bağlantısı veya yanıt kaydı eksik.';
+    }
+    if (reasons.inconsistent_downstream || reasons.conflicting_duplicate) {
+      return 'Çağrı kayıtları kaynak konusunda birbiriyle uyuşmuyor.';
+    }
+  }
+  return (httpStatuses[http.status] || 'Kaynak için çağrı kanıtı yetersiz.').replace(/^Kararsız\. /, '');
 }
 function renderHttpEvidence(http) {
   $('httpEvidence').hidden = !http;
@@ -214,12 +289,33 @@ function renderR2Evidence(assessment) {
     }
   }
 }
+function renderApplicationCoverage(services, alarm, httpCounts) {
+  const noCalls = [];
+  const insufficient = [];
+  if (alarm == null) {
+    for (const service of services) {
+      if (service.application.alarm != null) continue;
+      const names = httpCounts?.[service.service]?.server_spans === 0 ? noCalls : insufficient;
+      names.push(service.service);
+    }
+  }
+  $('applicationCoverage').hidden = !noCalls.length && !insufficient.length;
+  $('noHttpCalls').hidden = !noCalls.length;
+  $('noHttpCalls').textContent = 'Bu pencerede HTTP çağrısı gözlenmedi · ' + noCalls.join(', ');
+  $('insufficientApplicationData').hidden = !insufficient.length;
+  $('insufficientApplicationData').textContent = 'Uygulama kararı için ölçüm yetersiz · ' + insufficient.join(', ');
+}
 function renderResult(result, http, context, r2Assessment, httpCounts) {
   const e=result.evidence; setSignal('app',e.signals.application);setSignal('ml',e.signals.r2);setSignal('cpu',e.signals.calibrated_pressure);
+  renderApplicationCoverage(result.services, e.signals.application, httpCounts);
   renderAccountCpuPressure(result);
-  const source = sourceSummary(http, e.application_source_candidate || e.ml_source_candidate);
+  const cpuCandidate = e.application_source_candidate || e.ml_source_candidate;
+  const source = sourceSummary(http, cpuCandidate);
   $('source').textContent = source.candidate;
   $('sourceBasis').textContent = source.basis;
+  const reason = sourceReason(http, cpuCandidate);
+  $('sourceReason').textContent = reason;
+  $('sourceReason').hidden = !reason;
   renderHttpEvidence(http);
   renderR2Evidence(r2Assessment);
   $('httpStatusNote').textContent = httpCounts
@@ -250,14 +346,104 @@ function renderResult(result, http, context, r2Assessment, httpCounts) {
 }
 let viewRequest = 0;
 let historyMode = 'live';
+let lastHistoryKey = '';
+let downloadableWindow = null;
+function setDownloadWindow(requestJson, response) {
+  downloadableWindow = typeof requestJson === 'string' && requestJson.length
+    ? {json: requestJson, filename: 'bank-pencere-' + response.asof_utc.slice(0, 19).replace(/[:T]/g, '-') + '-UTC-p' + response.window_index + '.json'}
+    : null;
+  $('downloadWindow').hidden = !downloadableWindow;
+}
+$('downloadWindow').onclick = () => {
+  const download = downloadableWindow;
+  if (!download) return;
+  const url = URL.createObjectURL(new Blob([download.json], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = download.filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const demoButtons = $('demoActions').querySelectorAll('[data-demo]');
+const demoPrompt = $('demoNote').textContent;
+function selectDemo(selected) {
+  for (const button of demoButtons) button.setAttribute('aria-pressed', String(button === selected));
+}
+function clearDemo() {
+  selectDemo(null);
+  $('demoNote').textContent = demoPrompt;
+}
 function showHistory(mode) {
   $('historyPanel').hidden = mode === 'demo';
-  if (historyMode !== mode) $('history').replaceChildren();
+  if (historyMode !== mode) {
+    $('history').replaceChildren();
+    lastHistoryKey = '';
+    showHistoryStatus('');
+  }
   historyMode = mode;
+}
+function showHistoryStatus(message) {
+  $('historyStatus').textContent = message;
+  $('historyStatus').hidden = !message;
+}
+async function openHistory(path) {
+  const request = ++viewRequest;
+  $('liveView').checked = false;
+  setDownloadWindow();
+  showHistoryStatus('Pencere açılıyor…');
+  try {
+    const response = await fetch(path);
+    if (response.status === 404) throw Error('Pencere artık son 30 kayıt arasında bulunmuyor.');
+    if (!response.ok) throw Error('Geçmiş pencere okunamadı.');
+    const saved = await response.json();
+    if (request !== viewRequest) return;
+    renderResult(saved.response, saved.http_source, 'Geçmiş kayıt', undefined, saved.http_status_counts);
+    setDownloadWindow(saved.request_json, saved.response);
+    showHistoryStatus('Geçmiş pencere açık. En yeni pencereye dönmek için canlı görünümü aç.');
+    $('window').focus();
+  } catch (error) {
+    if (request === viewRequest) showHistoryStatus(error.message);
+  }
+}
+function renderHistory(data, liveLabel) {
+  const first = data.recent[0];
+  const key = [data.instance_id, first?.asof_utc, data.recent.length, liveLabel, data.status.active].join(':');
+  if (lastHistoryKey === key) return;
+  lastHistoryKey = key;
+  const focusedPath = document.activeElement?.dataset.windowPath;
+  let nextFocus;
+  $('history').replaceChildren();
+  if (!first) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = data.status.active ? 'Canlı pencere bekleniyor.' : 'Canlı pencere bulunamadı. Kayıtlı demoyu açabilirsin.';
+    $('history').append(li);
+  }
+  for (const item of data.recent) {
+    const li = document.createElement('li');
+    const source = sourceSummary(item.http_source, item.source_candidate);
+    const summary = `${new Date(item.asof_utc).toLocaleTimeString('tr-TR')} · Pencere ${item.window_index} · Uygulama ${label(item.signals.application)} · Kaynak ${source.candidate}`;
+    if (data.instance_id && item.asof_unix_ns) {
+      const button = document.createElement('button');
+      button.className = 'secondary';
+      button.textContent = summary;
+      const path = '/monitor/window/' + encodeURIComponent(data.instance_id) + '/' + item.epoch + '/' + item.asof_unix_ns;
+      button.dataset.windowPath = path;
+      button.onclick = () => openHistory(path);
+      if (path === focusedPath) nextFocus = button;
+      li.append(button);
+    } else {
+      li.textContent = summary;
+    }
+    $('history').append(li);
+  }
+  nextFocus?.focus({preventScroll: true});
 }
 $('analyze').onclick=async()=>{
   const request = ++viewRequest;
   showError(''); $('analyze').disabled=true; $('liveView').checked=false;
+  setDownloadWindow();
+  clearDemo();
   try {
     const r=await fetch('/analyze-window',{method:'POST',headers:{'Content-Type':'application/json'},body:$('payload').value});
     const result=await r.json(); if(!r.ok) throw Error(result.error?.message || 'Analiz tamamlanamadı.');
@@ -267,10 +453,11 @@ $('analyze').onclick=async()=>{
   } catch(e){if (request === viewRequest) showError(e.message);} finally{$('analyze').disabled=false;}
 };
 let demoWindows;
-for (const button of $('demoActions').querySelectorAll('[data-demo]')) {
+for (const button of demoButtons) {
   button.onclick = async () => {
     const request = ++viewRequest;
     $('liveView').checked = false;
+    setDownloadWindow();
     $('demoNote').textContent = 'Kayıt yükleniyor…';
     try {
       if (!demoWindows) {
@@ -282,35 +469,50 @@ for (const button of $('demoActions').querySelectorAll('[data-demo]')) {
       const sample = demoWindows.windows[button.dataset.demo];
       renderResult(sample.response, sample.http_source, 'Kayıtlı demo', sample.r2_assessment, sample.http_status_counts);
       showHistory('demo');
+      selectDemo(button);
       $('demoNote').textContent = sample.description;
     } catch (error) {
       if (request === viewRequest && !$('liveView').checked) $('demoNote').textContent = error.message;
     }
   };
 }
-Promise.all([fetch('/model-info').then(r=>r.json()).then(m=>{$('model').textContent=`Donmuş r2 · Model ${m.identities.model.slice(0,12)} · 10 saniyelik pencere, 60 saniyelik geçmiş`;}),loadExample()]).catch(e=>showError(e.message));
+fetch('/model-info').then(r=>r.json()).then(m=>{$('model').textContent=`Donmuş r2 · Model ${m.identities.model.slice(0,12)} · 10 saniyelik pencere, 60 saniyelik geçmiş`;})
+  .catch(() => { $('model').textContent = 'Model bilgisi alınamadı.'; });
+loadExample();
 let lastLiveKey='';
 async function pollLive(){
   try {
     const r=await fetch('/monitor/recent'); if(!r.ok) throw Error('Canlı durum okunamadı.'); const data=await r.json(); const s=data.status;
     const state=s.active?(s.status==='warming'?'Geçmiş hazırlanıyor':'Çalışıyor'):'Kapalı / durdu';
     $('liveStatus').textContent=`${state} · ${s.windows || 0} pencere${s.error?' · '+s.error:''}${s.active && s.counter_status && s.counter_status!=='available'?' · CPU sayacı bekleniyor':''}${s.status==='running' && data.latest && s.last_delivery_lag_seconds!==undefined?' · Son geliş gecikmesi '+s.last_delivery_lag_seconds.toFixed(1)+' sn':''}`;
-    if($('liveView').checked) showHistory('live');
-    if($('liveView').checked && !data.latest){lastLiveKey='';$('result').hidden=true;$('history').replaceChildren();const li=document.createElement('li');li.className='muted';li.textContent='Canlı pencere bekleniyor.';$('history').append(li);}
-    if($('liveView').checked && data.latest){
-      const liveLabel = s.active ? 'Canlı' : 'Son canlı kayıt';
+    if (!$('liveView').checked) return;
+    showHistory('live');
+    const liveLabel = s.active ? 'Canlı' : 'Son canlı kayıt';
+    if (!data.latest) {
+      lastLiveKey = '';
+      $('result').hidden = true;
+      setDownloadWindow();
+    } else {
       const key=data.instance_id+':'+data.latest.epoch+':'+data.latest.response.asof_unix_ns+':'+Boolean(s.active);
-      if(key!==lastLiveKey){renderResult(data.latest.response,data.latest.http_source,liveLabel,undefined,data.latest.http_status_counts);lastLiveKey=key;}
-      $('history').replaceChildren();
-      for(const item of data.recent) {
-        const li=document.createElement('li');
-        const source = sourceSummary(item.http_source, item.source_candidate);
-        li.textContent=`${liveLabel} · ${new Date(item.asof_utc).toLocaleTimeString('tr-TR')} · Pencere ${item.window_index} · Uygulama: ${label(item.signals.application)} · Kaynak: ${source.candidate}${source.basis ? ' ('+source.basis+')' : ''}`;
-        $('history').append(li);
+      if (key !== lastLiveKey) {
+        const latest = data.latest;
+        renderResult(latest.response, latest.http_source, liveLabel, undefined, latest.http_status_counts);
+        setDownloadWindow(latest.request_json, latest.response);
+        lastLiveKey = key;
       }
     }
+    renderHistory(data, liveLabel);
   } catch(e){$('liveStatus').textContent=e.message;}
 }
-$('liveView').onchange=()=>{++viewRequest;lastLiveKey='';pollLive();}; pollLive(); setInterval(pollLive,3000);
+$('liveView').onchange = () => {
+  ++viewRequest;
+  lastLiveKey = '';
+  setDownloadWindow();
+  showHistoryStatus('');
+  if ($('liveView').checked) clearDemo();
+  pollLive();
+};
+pollLive();
+setInterval(pollLive, 3000);
 </script>
 </html>

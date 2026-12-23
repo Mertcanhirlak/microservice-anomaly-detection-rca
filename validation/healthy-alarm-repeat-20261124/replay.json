@@ -1,0 +1,1849 @@
+{
+  "scope": "development; event-time replay with arrivals before close; kernel CPU evidence unavailable",
+  "identities": {
+    "model": "d36320af3f7602c2d179edffe494f725c1a650d44e2ef14895123b6136edb930",
+    "application_policy": "f0ee28817507ddacb9de1f5b0305e9cf1101526ace19a4e5fa3883d43afd7a87",
+    "cpu_calibration": "8572de496ab251cc28340ba292c24f0a7baa9b62a75f52a30dd2dc1d68ddf2a7",
+    "fusion": "b9ff4cebb2886484843618daa3ab7aecf46c43263f33a8689843d9142443c7a5",
+    "deployment": "f444425c1d4e5efbdad94f936bf8babfa54af613a7295e9356ab13042374615e",
+    "implementation": "4343aa06d980bdc95b2c7db9ec0ccb222238053e62daa6ade61d56fa161201f7"
+  },
+  "implementation_sha256": "287e19d01deda571ce4c6ba19e12d3bf2cde639bbb915f48f42664e93629e169",
+  "policy_implementation_sha256": "087166608cb28df466a4a4f3e02db98b9ceb650dbe6fb8032ac16ba124f4720f",
+  "sessions": [
+    {
+      "run": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261124T101629Z-r2-healthy-dev-balanced-replacement-59d6199c",
+      "profile": "balanced",
+      "seed": 577338874,
+      "request_count": 2406,
+      "capture_seal_sha256": "9a41ae4e8bfbd708915bbc692477d6784cb0ba364dcd938b6c566092ca962ebb",
+      "plan_sha256": "02177c4ec04d2f5f1fa4dd72214c1f5b874c99c99f6426c90a05d6aec786bda4",
+      "application_generation": {
+        "bank-account": "2026-11-24T09:41:31.796880013Z",
+        "bank-customer": "2026-11-24T09:41:32.157270289Z",
+        "bank-gateway": "2026-11-24T09:41:34.605982376Z",
+        "bank-risk": "2026-11-24T09:41:31.339951233Z",
+        "bank-transfer": "2026-11-24T09:41:33.604916455Z"
+      },
+      "windows": [
+        {
+          "index": 0,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 1,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 2,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 3,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 4,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 5,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 6,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 7,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 8,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 9,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 10,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 11,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 12,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 13,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 14,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 15,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 16,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 17,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 18,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 19,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 20,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        }
+      ],
+      "summary": {
+        "raw_r2": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        },
+        "same_service_application": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        },
+        "current_feature_or_service_confirmation": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        }
+      },
+      "feature_triggers": {},
+      "application_alarms_by_service": {},
+      "stream_statistics": {
+        "metrics_records": 19937,
+        "traces_records": 32387
+      }
+    },
+    {
+      "run": "C:\\Users\\ramze\\OneDrive\\Desktop\\mikroservis_ml\\BankBackend-API\\experiments\\runs\\20261124T102224Z-r2-healthy-dev-write-heavy-repeat-be9661db",
+      "profile": "write-heavy",
+      "seed": 325923680,
+      "request_count": 3006,
+      "capture_seal_sha256": "73f1e9d25dde54fc7e5cca8915319b776f9cbc48faf999138be0e4c19f8b214f",
+      "plan_sha256": "36344e2fd92b6eebec51dd6723bb36d384a4f369e7b01664226f637eca3d460e",
+      "application_generation": {
+        "bank-account": "2026-11-24T09:41:31.796880013Z",
+        "bank-customer": "2026-11-24T09:41:32.157270289Z",
+        "bank-gateway": "2026-11-24T09:41:34.605982376Z",
+        "bank-risk": "2026-11-24T09:41:31.339951233Z",
+        "bank-transfer": "2026-11-24T09:41:33.604916455Z"
+      },
+      "windows": [
+        {
+          "index": 0,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 1,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 2,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 3,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 4,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 5,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": true
+        },
+        {
+          "index": 6,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 7,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 8,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": true
+        },
+        {
+          "index": 9,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 10,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 11,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 12,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 13,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 14,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 15,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 16,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 17,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 18,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 19,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        },
+        {
+          "index": 20,
+          "phase": "healthy",
+          "decisions": {
+            "raw_r2": false,
+            "same_service_application": false,
+            "current_feature_or_service_confirmation": false
+          },
+          "services": {
+            "bank-account": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-customer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-gateway": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-risk": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            },
+            "bank-transfer": {
+              "raw_r2": false,
+              "same_service_application": false,
+              "current_feature_or_service_confirmation": false
+            }
+          },
+          "features_over_threshold": {},
+          "application": false
+        }
+      ],
+      "summary": {
+        "raw_r2": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        },
+        "same_service_application": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        },
+        "current_feature_or_service_confirmation": {
+          "phases": {
+            "healthy": {
+              "windows": 21,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "intervention": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "boundary": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            },
+            "recovery": {
+              "windows": 0,
+              "alarm": 0,
+              "unknown": 0
+            }
+          },
+          "healthy_episodes": 0,
+          "healthy_episodes_per_hour": 0.0,
+          "events": 0,
+          "detected": 0,
+          "missed_raw_events": 0,
+          "delayed_raw_events": 0,
+          "outcomes": []
+        }
+      },
+      "feature_triggers": {},
+      "application_alarms_by_service": {
+        "bank-customer": 2
+      },
+      "stream_statistics": {
+        "metrics_records": 20637,
+        "traces_records": 45633
+      }
+    }
+  ]
+}

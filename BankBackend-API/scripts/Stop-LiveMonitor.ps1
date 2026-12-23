@@ -2,7 +2,13 @@ $ErrorActionPreference = "Stop"
 $taskRoot = Split-Path $PSScriptRoot -Parent
 $taskPython = (Resolve-Path -LiteralPath (Join-Path $taskRoot "../tmp/ml_venv/Scripts/python.exe")).Path
 Push-Location $taskRoot
-try { & rtk proxy $taskPython -X utf8 -B scripts/live_monitor.py stop }
+try {
+    if (Get-Command rtk -ErrorAction SilentlyContinue) {
+        & rtk proxy $taskPython -X utf8 -B scripts/live_monitor.py stop
+    } else {
+        & $taskPython -X utf8 -B scripts/live_monitor.py stop
+    }
+}
 finally { Pop-Location }
 if ($LASTEXITCODE -ne 0) { throw "Durdurma istegi yazilamadi." }
 $taskOwnerPath = Join-Path $taskRoot "../tmp/ml-live/owner.json"

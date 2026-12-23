@@ -5,7 +5,9 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 import socket
+from urllib.parse import unquote
 import uuid
 
 from experiments.protocol import CONTROL, REPO
@@ -14,6 +16,7 @@ from ml_api import live_store
 from ml_live import session_binding
 
 MAX_BODY = 65536
+MONITOR_WINDOW = re.compile(r"/monitor/window/([^/]{1,384})/([0-9]{1,9})/([0-9]{1,20})")
 
 
 def unique_object(pairs):
@@ -59,6 +62,12 @@ def make_handler(engine, instance_id=None):
                 return self.send(200, live_store.status(instance_id))
             if self.path == "/monitor/recent":
                 return self.send(200, live_store.recent(instance_id))
+            if match := MONITOR_WINDOW.fullmatch(self.path):
+                monitor_id, epoch, asof = match.groups()
+                window = live_store.window(instance_id, unquote(monitor_id), int(epoch), asof)
+                if window is not None:
+                    return self.send(200, window)
+                return self.send(404, {"error": {"code": "window_unavailable", "message": "Live window is no longer available"}})
             assets = {"/": "assets/ml-api/index.html", "/example": "assets/ml-api-example.json",
                       "/demo-windows": "assets/ml-api/demo-windows.json"}
             if self.path in assets:

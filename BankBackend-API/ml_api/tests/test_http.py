@@ -99,3 +99,18 @@ class HttpTests(unittest.TestCase):
                 self.assertEqual(200, response.status)
                 self.assertFalse(result["live_ingestion"])
                 self.assertEqual(self.engine.identities, result["identities"])
+
+    def test_history_route_serves_the_requested_snapshot_and_reports_expiry(self):
+        snapshot = {"epoch": 2, "response": {"asof_unix_ns": "1700000000000000000"},
+                    "request_json": json.dumps(self.example)}
+        path = self.url + "/monitor/window/live%20test/2/1700000000000000000"
+        with patch("ml_api.server.live_store.window", return_value=snapshot) as lookup:
+            with urlopen(path, timeout=5) as response:
+                self.assertEqual(snapshot, json.load(response))
+            lookup.assert_called_once_with("http-test", "live test", 2, "1700000000000000000")
+        with patch("ml_api.server.live_store.window", return_value=None):
+            with self.assertRaises(HTTPError) as error:
+                urlopen(path, timeout=5)
+            with error.exception as response:
+                self.assertEqual(404, response.code)
+                self.assertEqual("window_unavailable", json.load(response)["error"]["code"])

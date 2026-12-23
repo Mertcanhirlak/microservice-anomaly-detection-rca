@@ -29,3 +29,18 @@ class LiveStoreTests(unittest.TestCase):
     def test_damaged_heartbeat_is_handled(self):
         with patch.object(live_store, "read_cache", return_value=self.status(heartbeat_unix_ns="broken")):
             self.assertEqual("invalid_cache", live_store.status("api")["status"])
+
+    def test_history_selects_exact_window_from_current_monitor(self):
+        earlier = {"epoch": 1, "response": {"asof_unix_ns": "10000000000", "window_index": 0}}
+        later = {"epoch": 2, "response": {"asof_unix_ns": "30000000000", "window_index": 0}}
+
+        def cache(name, **_):
+            if name == "status.json":
+                return self.status(status="completed_budget")
+            return {"instance_id": "monitor", "windows": [later, earlier]}
+
+        with patch.object(live_store, "read_cache", side_effect=cache):
+            self.assertEqual(earlier, live_store.window("api", "monitor", 1, "10000000000"))
+            self.assertIsNone(live_store.window("api", "monitor", 2, "10000000000"))
+            self.assertIsNone(live_store.window("api", "old-monitor", 1, "10000000000"))
+            self.assertIsNone(live_store.window("another-api", "monitor", 1, "10000000000"))

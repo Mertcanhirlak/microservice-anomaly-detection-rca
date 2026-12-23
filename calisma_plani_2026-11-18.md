@@ -485,3 +485,25 @@ Canlı doğrulamada dengeli 8 istek/sn altında 60.000 µs normal kota ile 30.00
 İkinci çiftle birlikte dört ölçüm oturumu teknik kabulden geçti ve tarayıcıdaki **80 gerçek canlı pencere** API ile eşleşti. İkinci düşük kota koşusunda 7. pencere **0,003435 sn/sn** ile erken belirti, bir sonraki pencere **0,003840 sn/sn** ile teyit gösterdi. Kısıtlama sırasında dört erken belirti ve dört teyit penceresi vardı. Her iki düşük kota koşusunun toplam sekiz tarayıcı toparlanma penceresi temizdi. Dört oturumun izlenen canlı pencerelerinde uygulama alarmı oluşmadı. [İkinci canlı çift](tmp/account-panel-proof-20261122/live-second.json)
 
 **Mevcut üç adımlı teknik plan tamamlandı.** Dört oturum ve başlangıç kontrolünün arşiv mühürleri doğrulandı. Account kotası ve veritabanı başlangıç durumuna döndü, deney kilitleri temizlendi. Olağan izleyici yeniden açıldı ve Chrome’da yeni bir canlı pencere doğrulandı. **133 regresyon testi** geçti. Bunun 25’i ML API, 60’ı canlı izleme, 48’i analiz betiği testiydi. [Teknik inceleme](BankBackend-API/experiments/studies/20261122T153046Z-live-account-cpu-30000-ea4cf650/review.json) · [Ortam ve mühür denetimi](tmp/account-panel-proof-20261122/environment.json) · [Olağan canlı pencere](tmp/account-panel-proof-20261122/ordinary.json)
+
+## 24 Kasım · Mezuniyet demosu ve teslim hazırlığı
+
+[Mezuniyet değerlendirmesindeki](final1.md) bulgularla üç iş planlandı ve uygulandı.
+
+1. **Canlı izleme ve demo.** İkisi panelin ilk alanına alındı. JSON yükleme ve hazır örnek açılır bölümde toplandı. “Veri yetersiz” durumunda sıfır gözlenen HTTP çağrısı ile eksik veya yetersiz ölçüm ayrı gösteriliyor. [Panel](BankBackend-API/assets/ml-api/index.html)
+2. **Teslim belgeleri.** Ana sayfaya sürüm, kurulum, birincil deney tablosu, kaynak çalışmanın atfı ve öğrencinin katkısı eklendi. Teknik doküman canlı HTTP teşhisini ve 19 Kasım bağımsız deneyini kapsıyor. [README](README.md) · [Teknik doküman](proje_teknik_dokumani.md) · [Kurulum ve demo rehberi](BankBackend-API/REPRODUCTION.md)
+3. **Prova.** Chrome’da sağlıklı pencere, Risk 503 ve eksik iz beklenen uygulama ve kaynak kararlarını gösterdi. Hazır örnek ve gerçek JSON dosyası analiz edildi. Hatalı JSON isteği uyarı üretti. Mobil genişlik de kontrol edildi. Sentetik müşteri hesabına yapılan gerçek okumaların canlı penceresinde Account için 18 çağrının HTTP durumu biliniyordu. Risk ve Transfer için panel çağrı gözlenmediğini gösterdi. 25 API ve 48 analiz betiği testi geçti. [Tarayıcı doğrulaması](tmp/panel-browser-20261124.json)
+
+Bölümün teslim şablonu ve jüri takvimi doğrulandığında teknik doküman ilgili biçime aktarılabilir. Sunum farklı bilgisayarda yapılacaksa kurulum ve demo o bilgisayarda prova edilmeli.
+
+### Canlı pencerenin JSON olarak indirilmesi
+
+Panel, tarih ve pencere numarasının yanından ekrandaki canlı sonucun analiz girdisini indiriyor. İzleyici, sonucu ve aynı pencerenin JSON girdisini tek önbellek kaydında yayımlıyor. Dosya adı pencerenin UTC bitiş zamanını ve numarasını içeriyor. Dosya, mevcut tek pencere analizinde doğrudan açılıyor. [Canlı izleme rehberi](BankBackend-API/LIVE_MONITOR.md)
+
+Chrome’da Account için 13 çağrı içeren canlı pencere indirildi. Dosya, ekrandaki pencereye ve izleyicinin `requests.jsonl` girdisine eşleşti. Dosya seçiciden tekrar yüklenince uygulama kararı eşleşti. Kayıtlı demo ve elle analiz görünümünden canlıya dönme adımları 390 piksel genişlikte doğrulandı. ML API, canlı izleme ve analiz betiklerinde toplam 114 regresyon testi geçti. [Tarayıcı doğrulaması](tmp/panel-download-proof-20261124.json)
+
+### Geçmiş pencere, kaynak gerekçesi ve sağlıklı trafik tekrarı
+
+Son 30 canlı pencerenin ayrıntısına ve JSON girdisine **Son analizler** listesinden erişilebiliyor. Kaynak kartı çağrı zincirindeki destek sayısını veya kararsızlığın gerekçesini gösteriyor. Chrome’da geçmiş kayıt açma, indirme, yeniden analiz ve canlıya dönüş tamamlandı. 116 regresyon testi geçti. [Geliştirme planı ve tarayıcı kontrolü](gelistirme_plani_gecmis_ve_yanlis_alarm_2026-11-24.md#panel-doğrulaması)
+
+İki sağlıklı koşuda 5.412 istek HTTP 200 döndü. Yönlü r2, 42 ölçüm penceresinin hiçbirinde alarm vermedi. Uygulama kuralı yazma ağırlıklı koşuda iki Customer gecikmesini işaretledi. Model ve uygulama politikası kimlikleri önceki geliştirme tekrarıyla eşleşti. [Sonuç ve kapsam](gelistirme_plani_gecmis_ve_yanlis_alarm_2026-11-24.md#sağlıklı-trafik-tekrarının-sonucu)

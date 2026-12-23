@@ -1,5 +1,6 @@
 # Local runtimes, caches and credentials
 /tmp/
+/output/
 .venv/
 venv/
 __pycache__/

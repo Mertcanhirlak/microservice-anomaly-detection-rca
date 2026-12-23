@@ -20,7 +20,13 @@ try {
 } catch { }
 if (-not $Background) {
     Push-Location $taskRoot
-    try { & rtk proxy $taskPython -X utf8 -B scripts/live_monitor.py run --url $taskUrl --max-minutes $MaxMinutes }
+    try {
+        if (Get-Command rtk -ErrorAction SilentlyContinue) {
+            & rtk proxy $taskPython -X utf8 -B scripts/live_monitor.py run --url $taskUrl --max-minutes $MaxMinutes
+        } else {
+            & $taskPython -X utf8 -B scripts/live_monitor.py run --url $taskUrl --max-minutes $MaxMinutes
+        }
+    }
     finally { Pop-Location }
     exit $LASTEXITCODE
 }

@@ -16,7 +16,13 @@ try {
 }
 if (-not $Background) {
     Push-Location $taskRoot
-    try { & rtk proxy $taskPython -X utf8 -B scripts/ml_api.py serve --port $Port }
+    try {
+        if (Get-Command rtk -ErrorAction SilentlyContinue) {
+            & rtk proxy $taskPython -X utf8 -B scripts/ml_api.py serve --port $Port
+        } else {
+            & $taskPython -X utf8 -B scripts/ml_api.py serve --port $Port
+        }
+    }
     finally { Pop-Location }
     exit $LASTEXITCODE
 }

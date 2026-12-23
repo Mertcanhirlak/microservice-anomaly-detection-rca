@@ -9,10 +9,10 @@ from ml_models.v2_training import process_alive
 STATE = REPO.parent / "tmp/ml-live"
 
 
-def read_cache(name):
+def read_cache(name, max_bytes=1024 * 1024):
     path = STATE / name
     try:
-        if path.stat().st_size > 1024 * 1024:
+        if path.stat().st_size > max_bytes:
             return {}
         value = json.loads(path.read_text(encoding="utf-8"))
         return value if type(value) is dict else {}
@@ -40,3 +40,15 @@ def recent(instance_id):
     if not current.get("connected_to_this_api") or value.get("instance_id") != current.get("instance_id"):
         return {"status": current, "latest": None, "recent": []}
     return {**value, "status": current}
+
+
+def window(instance_id, monitor_id, epoch, asof):
+    current = status(instance_id)
+    if not current.get("connected_to_this_api") or current.get("instance_id") != monitor_id:
+        return None
+    cache = read_cache("windows.json", max_bytes=4 * 1024 * 1024)
+    windows = cache.get("windows")
+    if cache.get("instance_id") != monitor_id or not isinstance(windows, list):
+        return None
+    return next((item for item in windows
+                 if item["epoch"] == epoch and item["response"]["asof_unix_ns"] == asof), None)
