@@ -9,8 +9,8 @@ süreç atamaları doğrulandı. Yeni r2 eğitim ve ayrı günler arası deneme 
 tamamlandı; sırada hedefli kontrol/arıza pilotu var.
 Tamamlanmış paketleri `Start`/`Run` ile yeniden çalıştırmayın; üçüncü aynı
 sağlıklı paket şu anda önerilmiyor. Deney kilitleri yok.
-[İki günlük kabul raporu](../dengeli_veri_ikinci_gun_asama20_2026-11-02.md).
-[Yeni eğitim sonuçları](../iki_gun_egitim_asama21_2026-11-02.md).
+İki günlük kabul raporu.
+Yeni eğitim sonuçları.
 
 1 Kasım 2026. Bu paket, önceki geliştirme deneylerinde görülen normal trafik
 kapsamı eksiklerini tamamlar. Yapay zekâ/API açık olmadan bağımsız çalışır.
@@ -23,7 +23,7 @@ sonuçları korunur. Eski tarif 1/2 planları kendi kurallarıyla doğrulanır.
 paketin durumunu herhangi bir PowerShell penceresinden görmek için:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-BalancedData.ps1" -Action Status -CampaignPath "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\experiments\studies\20261102T064638Z-collection-balanced-healthy-c85c882e"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-BalancedData.ps1" -Action Status -CampaignPath "experiments\studies\20261102T064638Z-collection-balanced-healthy-c85c882e"
 ```
 
 Beklenen durum `completed`, kabul edilen oturum 24'tür. Önceki
@@ -115,9 +115,9 @@ Başta yazılan `Kampanya:` yolunu saklayın. Başka PowerShell penceresinde,
 `PAKET_KLASORU` yerine bu tam yolu kullanın:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-BalancedData.ps1" -Action Status -CampaignPath "PAKET_KLASORU"
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-BalancedData.ps1" -Action Stop -CampaignPath "PAKET_KLASORU"
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-BalancedData.ps1" -Action Run -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-BalancedData.ps1" -Action Status -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-BalancedData.ps1" -Action Stop -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-BalancedData.ps1" -Action Run -CampaignPath "PAKET_KLASORU"
 ```
 
 Duraklatma, **mevcut iki oturumluk süreç grubu bitince** uygulanır. Böylece

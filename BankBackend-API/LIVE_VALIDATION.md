@@ -1,10 +1,10 @@
 # Canlı hat için eşlenmiş teknik pilot
 
-**8 Kasım durumu.** Yeni pilot dört ana oturumu ve kısa kontrolü geçti. 94 pencere ham arşivden yeniden üretildi. Kalan çalışma yeni tohumlu performans tekrarları. [Sonuç ve güncel komutlar](../canli_performans_asama44_2026-11-08.md).
+**8 Kasım durumu.** Yeni pilot dört ana oturumu ve kısa kontrolü geçti. 94 pencere ham arşivden yeniden üretildi. Kalan çalışma yeni tohumlu performans tekrarları. Sonuç ve güncel komutlar.
 
-**7 Kasım, 11.23 durumu.** Aşağıdaki devam komutu `failed` durumunda kaldı. İkinci oturumda Account 0,20 çekirdek kotasındayken 413 HTTP 504 ve 54 istemci zaman aşımı oluştu. Mevcut kabul kuralı 54 isteği reddetti. Canlı 21 pencere ham arşivle eşleşti. Kotalar geri alındı, veritabanı temiz ve kilitler kapalı. Geçmiş komutun yerine önerilen sonraki adım, iki koşulu aynı güç ayarında tutarak 0,24 çekirdekte kısa bir ön pilot. Hata anındaki işlemci frekansı ölçülmedi. [Deneme kaydı](experiments/studies/20261107T080814Z-live-cont-7bc3238d/state.json) · [Önceki doz pilotu](../account_doz_pilotu_sonuclari_asama38_2026-11-06.md).
+**7 Kasım, 11.23 durumu.** Aşağıdaki devam komutu `failed` durumunda kaldı. İkinci oturumda Account 0,20 çekirdek kotasındayken 413 HTTP 504 ve 54 istemci zaman aşımı oluştu. Mevcut kabul kuralı 54 isteği reddetti. Canlı 21 pencere ham arşivle eşleşti. Kotalar geri alındı, veritabanı temiz ve kilitler kapalı. Geçmiş komutun yerine önerilen sonraki adım, iki koşulu aynı güç ayarında tutarak 0,24 çekirdekte kısa bir ön pilot. Hata anındaki işlemci frekansı ölçülmedi. [Deneme kaydı](experiments/studies/20261107T080814Z-live-cont-7bc3238d/state.json) · Önceki doz pilotu.
 
-**7 Kasım güncel durum.** Başlangıç kontrolü ve birinci ana oturum geçti. İkinci oturumda izleyicinin ilk Docker örneği 21,7 saniyede geldi ve 12 saniyelik sınır aşıldı. Devam paketi geçmiş kayıtları yeniden denetleyerek korur ve 2. oturumdan başlar. Yeni izleyici ayrılmış Collector arşivini baştan okur ve ölçümden en az 10 saniye önce hazır olmalıdır. Pencere zamanları ve ham veri eşleşme şartı korunur. [İlk başlangıç hazırlığı](../canli_pilot_baslangic_duzeltmesi_2026-11-06.md).
+**7 Kasım güncel durum.** Başlangıç kontrolü ve birinci ana oturum geçti. İkinci oturumda izleyicinin ilk Docker örneği 21,7 saniyede geldi ve 12 saniyelik sınır aşıldı. Devam paketi geçmiş kayıtları yeniden denetleyerek korur ve 2. oturumdan başlar. Yeni izleyici ayrılmış Collector arşivini baştan okur ve ölçümden en az 10 saniye önce hazır olmalıdır. Pencere zamanları ve ham veri eşleşme şartı korunur. İlk başlangıç hazırlığı.
 
 Bu paket canlı izleyiciyle araştırma oturumunu aynı zaman referansında çalıştırır. Model/eşik değiştirmez. Geliştirme pilotudur; nihai kör test değildir.
 
@@ -30,7 +30,7 @@ Her çift yeni tohumlu, çift içindeki zamanlama/işlem/tutar planı aynıdır.
 Kalan üç oturum için yaklaşık **25–35 dakika** ayır. Docker ve PowerShell açık kalsın. Bilgisayarı aynı güç ayarında, tercihen şarjda kullan.
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-LiveValidation.ps1" -Action Run -StudyPath "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\experiments\studies\20261107T080814Z-live-cont-7bc3238d" -MaxMinutes 90
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-LiveValidation.ps1" -Action Run -StudyPath "experiments\studies\20261107T080814Z-live-cont-7bc3238d" -MaxMinutes 90
 ```
 
 Başlatıcı sıradan canlı izleyiciyi durdurur, API'yi açar ve kaynak/model/ortam/saat/veritabanı/kota kontrollerini tekrar yapar. Görüntüler yeniden oluşturulmaz. Eski araştırma paketleri yeni moda kendiliğinden alınmaz. Durum çıktısında kabul edilen/denenen oturumlar ve `active_phase` ayrı gösterilir.
@@ -115,7 +115,7 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Collect-Li
 
 ### Tamamlanan 19 Kasım paketi
 
-Son devam paketinde 12 çift ve 24 ölçümün teknik incelemesi tamamlandı. `review.json`, `application-fault-evaluation.json`, `detector-replay.json` ve `window-trace-loss.json` kendi SHA-256 mühürleriyle aynı dizinde saklanır. Önceki iki denemenin geçersiz müdahale ve eşsiz kontrol kayıtlarına protokoldeki devam zincirinden ulaşılır. Tamamlanan paketin sonuçlarını açmak veya kesintiden sonra değerlendirmeye devam etmek için `-Action Evaluate` ve bu paketin yolu kullanılır. [Son paket](experiments/studies/retry-018-301e8923/20261119T084555Z-independent-http503-301e8923/protocol.json) · [Sonuç özeti](../calisma_plani_2026-11-18.md#bağımsız-veri-setinin-teknik-kapanışı)
+Son devam paketinde 12 çift ve 24 ölçümün teknik incelemesi tamamlandı. `review.json`, `application-fault-evaluation.json`, `detector-replay.json` ve `window-trace-loss.json` kendi SHA-256 mühürleriyle aynı dizinde saklanır. Önceki iki denemenin geçersiz müdahale ve eşsiz kontrol kayıtlarına protokoldeki devam zincirinden ulaşılır. Tamamlanan paketin sonuçlarını açmak veya kesintiden sonra değerlendirmeye devam etmek için `-Action Evaluate` ve bu paketin yolu kullanılır. [Son paket](experiments/studies/retry-018-301e8923/20261119T084555Z-independent-http503-301e8923/protocol.json) · Sonuç özeti
 
 ## Mühürlü geliştirme arşivlerinde tanı
 
@@ -132,7 +132,7 @@ rtk proxy ..\tmp\ml_venv\Scripts\python.exe -B -X utf8 scripts/evaluate_r2_confi
 rtk proxy ..\tmp\ml_venv\Scripts\python.exe -B -X utf8 scripts/evaluate_partial_http_source.py --study $http --output ../tmp/partial-http-development-example.json
 ```
 
-Karar kapsamı, olay sayısı ve kaynak atfı sonuçlarını birlikte değerlendir. Bir olay üzerindeki on maske tekrar ölçümüdür. Dedektör karşılaştırmasındaki gecikme, arşivdeki teslim saatine göre hesaplanır. [19 Kasım teknik pilot çıktıları](../calisma_plani_2026-11-18.md)
+Karar kapsamı, olay sayısı ve kaynak atfı sonuçlarını birlikte değerlendir. Bir olay üzerindeki on maske tekrar ölçümüdür. Dedektör karşılaştırmasındaki gecikme, arşivdeki teslim saatine göre hesaplanır. 19 Kasım teknik pilot çıktıları
 
 ### Account CPU kotası tekrarı
 

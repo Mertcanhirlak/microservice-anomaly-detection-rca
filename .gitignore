@@ -38,3 +38,10 @@ Thumbs.db
 
 # Small, explicitly selected frozen model/evaluation snapshots are added
 # separately; this does not include raw telemetry or generated datasets.
+
+# Local graduation thesis files and internal stage-tracking / planning notes
+/mexuniyetprojesitezi.docx
+/mezuniyet_teslim/
+/*.md
+!/README.md
+!/proje_teknik_dokumani.md

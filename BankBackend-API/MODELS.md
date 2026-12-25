@@ -4,13 +4,13 @@
 pencereler otomatik API'ye gidiyor. 40 test, ham 84 pencere eşdeğerliği ve
 canlı HTTP hata alarmı kontrolü geçti. Model/eşikler aynı. Bunlar mühendislik
 kontrolleri, yeni model başarısı değil. [Canlı rehber](LIVE_MONITOR.md) ve
-[Aşama 42](../canli_telemetri_asama42_2026-11-06.md).
+Aşama 42.
 
 **6 Kasım / ML pencere API'si hazır:** Yerel HTTP servisi sabit model ve
 kurallardan karar üretiyor. 20 test ve 798 pencere/3.990 servis tahmininde
 HTTP eşdeğerlik kontrolü geçti. Basit ekran ve PowerShell süreç yönetimi
 eklendi. Canlı telemetri adaptörü sırada. [API rehberi](ML_API.md) ve
-[Aşama 41](../ml_api_asama41_2026-11-06.md).
+Aşama 41.
 
 **6 Kasım / kanıt adaptörü tamamlandı:** Yeni Account doğrulamasında r2 2/4
 olay, sabit uygulama kuralı 4/4 olay yakaladı. CPU destekli uygulama çıktısı
@@ -19,7 +19,7 @@ aynı dört olayda Account'u kaynak adayı gösterdi. Model ve eşikler sabit.
 adayını sunar. Sekiz test geçti. Eski koşullardaki yanlış alarmlar ve CPU
 desteğinin kaçırdığı Account olayları sürüyor. Bu geliştirme adaptörü canlı
 API veya nihai başarı kanıtı değildir. [Adaptör rehberi](EVIDENCE_FUSION.md)
-ve [Aşama 40](../account_dogrulama_ve_kanit_birlestirme_asama40_2026-11-06.md).
+ve Aşama 40.
 
 **2 Kasım / r2 tamamlandı:** İki günlük ana paket 20 modelle
 `models/runs/20261102-v2-two-day-r2` altında; 3.432 eğitim/3.567 kalibrasyon
@@ -27,7 +27,7 @@ vektörü kullanıldı. Ayrı `20261102-v2-cross-day-r2` yalnız gün 1'den öğ
 Gün 2 doğrulamasında istatistiksel/yönlü 1/360 (%0,28), IF/birleşik 92/360
 (%25,56) sağlıklı sistem alarmı verdi; kapsam %100. Ana paketin bağımsız
 arıza/kontrol değerlendirmesi ve nihai aday seçimi bekliyor. 97 test geçti;
-önceki modeller aynı. [Aşama 21](../iki_gun_egitim_asama21_2026-11-02.md) ve
+önceki modeller aynı. Aşama 21 ve
 [yeni çalıştırıcı rehberi](TWO_DAY_TRAINING.md) güncel başlangıç noktasıdır.
 
 **V2 geliştirme değerlendirmesi tamamlandı:** Dört kontrol/arıza çiftinde
@@ -35,7 +35,7 @@ arıza/kontrol değerlendirmesi ve nihai aday seçimi bekliyor. 97 test geçti;
 6/136 (%4,41) yanlış alarm ve üç temiz olay tespitiyle kayıtlı hedefleri geçti;
 istatistiksel referansla aynı sistem kararlarını verdi. IF 11/17 pozitif,
 7/133 yanlış alarm; birleşik 17/17 pozitif fakat 21/136 (%15,44) yanlış alarm.
-45 model/değerlendirme testi geçti. [Aşama 16 raporu](../v2_degerlendirme_asama16_2026-10-31.md).
+45 model/değerlendirme testi geçti. Aşama 16 raporu.
 Sonuç `models/runs/20261031-v2-development-evaluation-r1`; model/eşikler aynı.
 Bu, nihai test veya referansa üstünlük kanıtı değildir. Sonraki iş eksik 1/sn
 sağlıklı eğitim ve bağımsız tekrarlar, ardından yeni revizyonda ML/kalibrasyon
@@ -46,7 +46,7 @@ geliştirmesidir.
 417 eğitim/582 tam doğrulama vektörü; iki güncel başlık için 598'er geçerli
 doğrulama gözlemi kullanıldı. Yeni 12 test dahil 36 model testi geçti.
 O aşamada arıza geliştirme seçkisi henüz puanlanmamıştı; nihai V2 dondurulmadı.
-[Eğitim raporu](../v2_egitim_asama15_2026-10-31.md),
+Eğitim raporu,
 [V2 planı](V2_DEVELOPMENT.md). V2 için `scripts/train_anomaly_v2.py` kullanılır;
 aşağıdaki komutlar önceki V1 arayüzüne aittir. V1 paketi ve eşikleri korunur.
 
@@ -98,7 +98,7 @@ Testte tüm Bank servis-pencere satırları muhasebeleştirilir. Özelliği/geç
 
 Karşılaştırma hedefi **sistem alarmı ile enjeksiyon zaman örtüşmesidir**. Arızanın kaynağı olmayan çağıran servislerde de gerçek belirtiler yayılabilir; bu yüzden `service != root_service` yanlış alarm etiketi yapılmaz. Arızanın gözlenen etki başlangıcı/bitişi ayrıca ölçülmüş değildir.
 
-Pencere `(a,b]`, enjeksiyon `[s,e)` ise `b > s ve a < e` pozitif örtüşmedir. Sağlıklı kontrol ve enjeksiyon öncesi negatif referanstır. Enjeksiyon bittikten sonraki pencereler `recovery_unknown` olur; ikili başarı/yanlış alarm hesabından çıkarılır, tahminler dosyada kalır. Önceki 60 saniyelik bağlam arıza sonrası iz taşıyabilir; bunları doğrudan sağlıklı etiketlemek yanıltıcıdır.
+Pencere `(a,b]`, enjeksiyon `s,e)` ise `b > s ve a < e` pozitif örtüşmedir. Sağlıklı kontrol ve enjeksiyon öncesi negatif referanstır. Enjeksiyon bittikten sonraki pencereler `recovery_unknown` olur; ikili başarı/yanlış alarm hesabından çıkarılır, tahminler dosyada kalır. Önceki 60 saniyelik bağlam arıza sonrası iz taşıyabilir; bunları doğrudan sağlıklı etiketlemek yanıltıcıdır.
 
 Yanlış alarm hesabının paydası karar verilebilen negatif pencerelerle birlikte kapsam sayısını da gösterir. Pozitif alarm oranının paydası karar verilmeyen pozitifleri de içerir. İlk alarm gecikmesi enjeksiyon başlangıcı ile olay zamanı pencere bitişi arasındadır; ilk skorlama fırsatı da ayrı yazılır. Bu çevrimiçi teslim gecikmesi değildir. İlk geçmişi tamamlanmamış pencereler görünür kalır.
 
@@ -106,7 +106,7 @@ Her oturum ayrı raporlanır. Komşu pencereler ve geçmişler ilişkili olduğu
 
 ## Çıktılar
 
-Model klasöründe `models.joblib`, `fit-provenance.json`, `policy.json`, `model-sources.zip`, `manifest.json`; ayrı test klasöründe `predictions.json`, `evaluation.json`, `manifest.json` bulunur. Önceki ortak/özellik/ham dosyalar değişmez. Tam yollar ve gerçek sonuçlar [altıncı aşama raporunda](../model_asama6_2026-10-28.md) kaydedilir.
+Model klasöründe `models.joblib`, `fit-provenance.json`, `policy.json`, `model-sources.zip`, `manifest.json`; ayrı test klasöründe `predictions.json`, `evaluation.json`, `manifest.json` bulunur. Önceki ortak/özellik/ham dosyalar değişmez. Tam yollar ve gerçek sonuçlar [altıncı aşama raporunda kaydedilir.
 
 29 Ekim [sağlıklı tekrarları](HEALTHY_REPEATS.md) tamamlandı. Yeni `models/runs/20261029-bank-repeats-v1` paketi aynı politikayla, her serviste 102 eğitim/108 doğrulama penceresinden donduruldu. Bu paketin bağlı olduğu `datasets/features/20261029-repeats-v1` yalnız eğitim/doğrulama içerir. Sonraki [sağlıklı kör testler](HEALTHY_HOLDOUT.md) ayrı `datasets/features/20261029-holdout-v1` girdisiyle değerlendirildi; paket/eşikler değişmedi. IF 108 sistem penceresinde 0, temel yöntem 16 yanlış alarm üretti; arıza yakalama bu aşamada ölçülmedi.
 
@@ -122,7 +122,7 @@ yanlış alarm. Risk'in 35 servis-penceresinde eksik iz/geçmiş özellikleri
 korundu. 1.440 tahminin 1.370'i skorlandı, 70'i `null`; 72 toparlanma
 penceresi/yöntem ikili metriklerden dışlandı. Hesap gecikmesi altında IF
 puanlarının donmuş eşiği aşmadığı doğrudan gözlendi. Teknik kabul geçti,
-model başarımı yeterli kabul edilmedi. [Aşama 10 raporu](../ariza_test_sonuclari_asama10_2026-10-29.md)
+model başarımı yeterli kabul edilmedi. Aşama 10 raporu
 tanı ve sınırları içerir. Bu testler artık açılmış kanıttır; V2 için ayrı
 geliştirme/doğrulama politikası ve yeni kör testler gerekir. Eşik/model
 test sonucuna göre değiştirilmedi.

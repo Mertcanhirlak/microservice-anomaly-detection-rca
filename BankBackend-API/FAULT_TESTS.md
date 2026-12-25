@@ -4,7 +4,7 @@
 7.200 ölçüm isteği, 550 planlı HTTP 503, sıfır gönderici kaybı. Temel yöntem
 36/36 pozitif pencerede alarm ve 12/36 sağlıklı yanlış alarm; IF 0 pozitif
 alarm, 19 negatif karar/17 kararsız pozitif ve 1/36 sağlıklı yanlış alarm.
-Sonuç ve sınırlar [aşama 10 raporundadır](../ariza_test_sonuclari_asama10_2026-10-29.md).
+Sonuç ve sınırlar aşama 10 raporundadır.
 **Bu ön kaydı tekrar çalıştırmayın veya yeni yöntem için kör test saymayın.** Makinece okunur tasarım
 [fault-forward-v1.json](experiments/designs/fault-forward-v1.json) dosyasındadır.
 Model paketi `models/runs/20261029-bank-repeats-v1` sabit kalır.

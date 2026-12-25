@@ -24,4 +24,4 @@ Başarılı çalıştırma paket klasörünü ve model değerlendirmesi klasör�
 
 ## Hazır paket
 
-3 Kasım 2026'da `20261103T110118Z-matched-r2-followup-1b4ed904` arşiv ön koşusunu ve altı geliştirme oturumunu tamamladı. Otomatik model değerlendirmesinin mühürleri doğrulandı. [Aşama 23 sonuçları](../r2_takip_sonuclari_asama23_2026-11-03.md).
+3 Kasım 2026'da `20261103T110118Z-matched-r2-followup-1b4ed904` arşiv ön koşusunu ve altı geliştirme oturumunu tamamladı. Otomatik model değerlendirmesinin mühürleri doğrulandı. Aşama 23 sonuçları.

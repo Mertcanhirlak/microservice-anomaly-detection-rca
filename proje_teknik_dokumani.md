@@ -40,7 +40,7 @@ Collector telemetriyi toplar. Jaeger çağrı zincirlerini, Prometheus ölçüm 
 
 ## Veri ve anomali tespiti
 
-Eğitim ve kalibrasyon verisi, yerel banka ortamında sentetik hesaplar ve isteklerle üretildi. İstek üreteci transfer, bakiye sorgulama ve hareket geçmişi işlemlerini farklı hız, trafik biçimi ve işlem karışımlarında çalıştırır. İki ayrı günde toplanan sağlıklı paket 48 oturum ve 71.250 başarılı ölçüm isteği içerir. Oturumların 24’ü eğitim, 24’ü sağlıklı kalibrasyon için ayrıldı. Aynı uygulama süreç grubuna ait oturumlar tek rolde tutuldu. [Veri toplama sonuçları](dengeli_veri_ikinci_gun_asama20_2026-11-02.md) · [Eğitim düzeni](BankBackend-API/TWO_DAY_TRAINING.md)
+Eğitim ve kalibrasyon verisi, yerel banka ortamında sentetik hesaplar ve isteklerle üretildi. İstek üreteci transfer, bakiye sorgulama ve hareket geçmişi işlemlerini farklı hız, trafik biçimi ve işlem karışımlarında çalıştırır. İki ayrı günde toplanan sağlıklı paket 48 oturum ve 71.250 başarılı ölçüm isteği içerir. Oturumların 24’ü eğitim, 24’ü sağlıklı kalibrasyon için ayrıldı. Aynı uygulama süreç grubuna ait oturumlar tek rolde tutuldu. Veri toplama sonuçları · [Eğitim düzeni](BankBackend-API/TWO_DAY_TRAINING.md)
 
 Her servis için 10 saniyelik pencerede CPU kullanımı, bellek, istek hızı, medyan iz gecikmesi ve izlerdeki hata oranı hesaplanır. Önceki 60 saniyeden gelen CPU ve gecikme bağlamı ile toplam yedi özellik elde edilir. Karara yalnız olay zamanı pencere sonunu aşmayan ve kapanışa kadar ulaşan ölçümler girer. Geç telemetri için 15 saniyelik geliş payı vardır. Geçmişi veya gerekli ölçümü eksik olan servisler veri kalitesi kurallarına göre değerlendirme dışında kalabilir.
 
@@ -54,7 +54,7 @@ Anomali tespiti ve kaynak yerelleştirme ayrı çıktılardır. Uygulama gecikme
 - **HTTP 5xx.** Gateway’in hata yanıtından başlanır. Aynı HTTP kodunu taşıyan istemci ve sunucu span’ları ebeveyn ilişkileriyle eşleştirilir. Tek bir doğrulanmış zincirin sonunda kalan servis kaynak adayıdır. Uygulanan kural, bir pencerede en az beş hata izinin aynı adayı desteklemesini ve gözlenen hata izlerinin bu adayla tutarlı olmasını ister.
 - **Yetersiz kanıt.** Gecikme sıralamasında eksik servis görünürlüğü, HTTP zincirinde kopuk bağlantı veya çelişen kaynaklar tek aday verilmesini engelleyebilir. CPU sayaçlarının eksikliği, uygulama ve model kanallarından gelen geçerli alarmları tek başına kapatmaz.
 
-Örneğin Gateway’in Transfer’den bir 503 alması tek başına Transfer’i kaynak yapmaz. Transfer’in Account’a yaptığı çağrı ve Account’un sunucu span’ı da aynı 503 ile bağlıysa Account aday olur. Aday, gözlenen hata yanıtının kaynağını ifade eder. Daha derin altyapı nedenlerini belirlemek için ek kanıt gerekir. [Gecikme sıralaması](canli_iz_kaynak_siralamasi_asama46_2026-11-08.md) · [HTTP hata zinciri](canli_http_hata_kaynagi_asama48_2026-11-08.md)
+Örneğin Gateway’in Transfer’den bir 503 alması tek başına Transfer’i kaynak yapmaz. Transfer’in Account’a yaptığı çağrı ve Account’un sunucu span’ı da aynı 503 ile bağlıysa Account aday olur. Aday, gözlenen hata yanıtının kaynağını ifade eder. Daha derin altyapı nedenlerini belirlemek için ek kanıt gerekir. Gecikme sıralaması · HTTP hata zinciri
 
 ## Deney ve değerlendirme
 
@@ -62,7 +62,7 @@ Her kontrollü arıza oturumu, aynı tohum ve istek planını kullanan sağlıkl
 
 Değerlendirmede olay tespiti, sağlıklı pencerelerde yanlış alarm, ilk alarmın teslim süresi, kaynak sıralamasının birinci adayı ve aday verilemeyen olaylar ayrı sayılır. Geçiş ve toparlanma pencereleri ayrıca raporlanır. Komşu pencereler aynı oturuma ait olduğundan olay sayısı ve pencere sayısı ayrı yorumlanır. Deney manifestleri, sürüm ve SHA-256 kayıtları sonuçların yeniden üretilebilmesini sağlar.
 
-19 Kasım’daki bağımsız Account ve Risk HTTP 503 çalışması 12 çift ve 24 oturumda tamamlandı. Uygulama kuralı ve yönlü r2 12/12 olayı, Isolation Forest 1/12 olayı yakaladı. 324 sağlıklı pencerede sırasıyla 3, 43 ve 50 alarm gözlendi. Tam çağrı zinciri 12/12 doğru aday verdi. Rastgele ve ardışık iz kaybında aynı olaylar için her koşuldaki 120 tekrar da kararsız kaldı. [Bağımsız sonuçlar ve deney sınırları](calisma_plani_2026-11-18.md#bağımsız-veri-setinin-teknik-kapanışı)
+19 Kasım’daki bağımsız Account ve Risk HTTP 503 çalışması 12 çift ve 24 oturumda tamamlandı. Uygulama kuralı ve yönlü r2 12/12 olayı, Isolation Forest 1/12 olayı yakaladı. 324 sağlıklı pencerede sırasıyla 3, 43 ve 50 alarm gözlendi. Tam çağrı zinciri 12/12 doğru aday verdi. Rastgele ve ardışık iz kaybında aynı olaylar için her koşuldaki 120 tekrar da kararsız kaldı. Bağımsız sonuçlar ve deney sınırları
 
 | Önceki geliştirme çalışması | Gözlenen sonuç |
 |---|---|
@@ -70,7 +70,7 @@ Değerlendirmede olay tespiti, sağlıklı pencerelerde yanlış alarm, ilk alar
 | Canlı gecikme ve HTTP 503, dört müdahale | Uygulama kuralı ve yönlü model ayrı ayrı 4/4 olayı yakaladı. 108 sağlıklı pencerede alarm oluşmadı. İlk tam alarm yaklaşık 35 saniyede teslim edildi. |
 | Aynı gecikme ve 503 kayıtlarında çevrimdışı kaynak sıralaması | Gecikme dalı iki Account olayında, HTTP dalı iki Transfer olayında doğru kaynak verdi. Birlikte 4/4 doğru aday oluştu. Gateway istemci veya Transfer sunucu span’ları çıkarıldığında HTTP dalı aday vermedi. |
 
-Bu sayılar yerel kontrollü deneyleri ve ilgili geliştirme kayıtlarını kapsar. Trafik profili, arıza şiddeti, eksik iz kapsamı ve karar verilemeyen pencereler yorumda önem taşır. [CPU sonuçları](canli_tekrar_ve_eksik_telemetri_asama45_2026-11-08.md) · [Canlı uygulama arızaları](canli_uygulama_arizasi_asama47_2026-11-08.md) · [Çevrimdışı kaynak sonuçları](canli_http_hata_kaynagi_asama48_2026-11-08.md)
+Bu sayılar yerel kontrollü deneyleri ve ilgili geliştirme kayıtlarını kapsar. Trafik profili, arıza şiddeti, eksik iz kapsamı ve karar verilemeyen pencereler yorumda önem taşır. CPU sonuçları · Canlı uygulama arızaları · Çevrimdışı kaynak sonuçları
 
 ## Gösterim ve yeniden kurulum
 

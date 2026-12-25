@@ -120,7 +120,7 @@ For each of the 12 fault episodes, attribution was evaluated on the first full a
 | **Directional Robust Statistical (`r2`)** | **0 / 42** | Zero false alarms across balanced and write-heavy repeats |
 | **Application Rule** | **2 / 42** | Both alarms occurred in the write-heavy profile due to `bank-customer` `p95` latency crossing the 31.90 ms threshold with HTTP `200` |
 
-> **Scope & Limitations:** Results reflect controlled synthetic banking workloads and HTTP `503` / CPU-pressure experiments on a single local Docker workstation (Windows 11, 8 Docker vCPUs, 7.70 GiB RAM). The HTTP attribution rule identifies the deepest verified failing service in the call chain; diagnosing underlying database/infrastructure faults requires additional signals. Full sealed logs and replay commands are documented in [calisma_plani_2026-11-18.md](calisma_plani_2026-11-18.md) and [BankBackend-API/LIVE_VALIDATION.md](BankBackend-API/LIVE_VALIDATION.md).
+> **Scope & Limitations:** Results reflect controlled synthetic banking workloads and HTTP `503` / CPU-pressure experiments on a single local Docker workstation (Windows 11, 8 Docker vCPUs, 7.70 GiB RAM). The HTTP attribution rule identifies the deepest verified failing service in the call chain; diagnosing underlying database/infrastructure faults requires additional signals. Full sealed protocols, replay commands, and repeat summaries are documented in [BankBackend-API/LIVE_VALIDATION.md](BankBackend-API/LIVE_VALIDATION.md) and [validation/healthy-alarm-repeat-20261124/summary.json](validation/healthy-alarm-repeat-20261124/summary.json).
 
 ---
 
@@ -186,8 +186,6 @@ Full step-by-step clean-checkout instructions are in [BankBackend-API/REPRODUCTI
 | [BankBackend-API/LIVE_VALIDATION.md](BankBackend-API/LIVE_VALIDATION.md) | Independent HTTP `503` protocol, trace-loss masking, and sealed archive replay commands |
 | [BankBackend-API/TWO_DAY_TRAINING.md](BankBackend-API/TWO_DAY_TRAINING.md) | Two-day balanced healthy training/calibration protocol (`20261102-r2`) |
 | [proje_teknik_dokumani.md](proje_teknik_dokumani.md) | Full technical architecture & methodology overview *(Turkish)* |
-| [calisma_plani_2026-11-18.md](calisma_plani_2026-11-18.md) | Sealed independent study results, banking fixes, and trace-loss verification *(Turkish)* |
-| [gelistirme_plani_gecmis_ve_yanlis_alarm_2026-11-24.md](gelistirme_plani_gecmis_ve_yanlis_alarm_2026-11-24.md) | Panel history, JSON replay, and 24 Nov healthy repeat evaluation *(Turkish)* |
 | [validation/](validation/) | Compact sealed validation manifests, clean-checkout records, and 24 Nov repeat summaries |
 | [docs/screenshots/](docs/screenshots/) | High-resolution Mikroİz web UI screenshots used in this README |
 | [research/](research/) | Related microservice RCA literature notes and dataset evaluation tools |

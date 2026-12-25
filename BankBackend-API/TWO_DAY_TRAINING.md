@@ -3,7 +3,7 @@
 **Tamamlandı:** Ana 20 model ve ayrı günler arası 20 model kaydedildi.
 Gün 2 sağlıklı doğrulamada istatistiksel/yönlü 1/360, IF/birleşik 92/360
 sistem alarmı; karar kapsamı %100. 97 test ve gerçek kayıtlarda 40 tek-satır
-kontrolü geçti. [Aşama 21 sonuçları](../iki_gun_egitim_asama21_2026-11-02.md).
+kontrolü geçti. Aşama 21 sonuçları.
 Çıktıları yeniden üretmek yerine doğrulayın; sırada ana paket için yeni
 kontrol/arıza geliştirme pilotu var.
 
@@ -54,7 +54,7 @@ kendi gözlem seçimleri de hash ile bağlanır. Sonradan kod veya veri değişi
 kontrol için `verify` kullanın. Örnek:
 
 ```powershell
-rtk proxy "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\tmp\ml_venv\Scripts\python.exe" -X utf8 scripts/two_day_study.py verify --kind model --path models/runs/20261102-v2-two-day-r2
+rtk proxy "..\tmp\ml_venv\Scripts\python.exe" -X utf8 scripts/two_day_study.py verify --kind model --path models/runs/20261102-v2-two-day-r2
 ```
 
 Bu örnek `BankBackend-API` klasöründe çalıştırılır. Kısmi çıktı yeniden

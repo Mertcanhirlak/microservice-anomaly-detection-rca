@@ -18,6 +18,6 @@ API katmanı doğrudan bu hazır kararları güvenilir gerçek gibi kabul etmek 
 rtk proxy "..\tmp\ml_venv\Scripts\python.exe" -X utf8 -B -m unittest discover -s ml_models/tests -p test_evidence_fusion.py
 ```
 
-Sekiz test geçti. [Aşama 40](../account_dogrulama_ve_kanit_birlestirme_asama40_2026-11-06.md) veri ve yöntem sonuçlarını, yanlış alarmları, kaçırılan eski Account olaylarını ve bir sonraki API adımını içerir. CPU desteği uygulama alarmını susturmak için kullanılmaz.
+Sekiz test geçti. Aşama 40 veri ve yöntem sonuçlarını, yanlış alarmları, kaçırılan eski Account olaylarını ve bir sonraki API adımını içerir. CPU desteği uygulama alarmını susturmak için kullanılmaz.
 
 `../validation/evidence-fusion-20261106/build_evidence.py` yeni Account/doz/zayıf müdahale ve eski enjeksiyonsuz gün verilerinde tekrar üretir. Önceki çıktılar korunur. Yeniden çalıştırmak için yeni bir `--output` klasörü gerekir. `review_evidence.py` eski Transfer/Account pilotuna sabit eşikleri uygular ve başarısız denemeleri sayar. Var olan mühürlü çıktı klasörleri yeniden kullanılmaz.

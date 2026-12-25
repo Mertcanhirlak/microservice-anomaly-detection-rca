@@ -55,7 +55,7 @@ Panel, **Account CPU baskısı** bölümünde son pencerenin kalıcı baskı sko
 | Baskı teyidi | Kalıcı skor teyit eşiğini aşıyor. |
 | Veri yetersiz | Kalıcı skor hesaplanamıyor veya sonuç bu göstergeyle uyumlu CPU kalibrasyonunu tanımlamıyor. |
 
-Her pencere kendi gözlemiyle değerlendirilir. Toparlanma penceresinde kalıcı skor sıfıra inerse gösterge **Baskı belirtisi yok** durumuna döner. Nominal trafikte de baskı teyidi görülebildiği için müşteri etkisi **Uygulama** kartından ve servis kanıtlarından değerlendirilir. Model, genel kalibre CPU kararı ve HTTP kaynak adayı kendi kartlarında okunur. [Eşik ve yeni koşular](../calisma_plani_2026-11-18.md#22-kasım--erken-cpu-belirtisi-ve-teyidin-yeni-koşularda-doğrulanması)
+Her pencere kendi gözlemiyle değerlendirilir. Toparlanma penceresinde kalıcı skor sıfıra inerse gösterge **Baskı belirtisi yok** durumuna döner. Nominal trafikte de baskı teyidi görülebildiği için müşteri etkisi **Uygulama** kartından ve servis kanıtlarından değerlendirilir. Model, genel kalibre CPU kararı ve HTTP kaynak adayı kendi kartlarında okunur. Eşik ve yeni koşular
 
 ## Kayıtlı demo
 
@@ -98,4 +98,4 @@ Normal toplama/deney kilidi görülürse izleyici durur. API'nin `experiment_act
 
 Çıkarım çekirdeği hazırlanmış pencere kabul ettiği için API'nin `live_ingestion=false` alanı korunur. Ham okuma ayrı adaptördedir. Bağlantının gerçekten açık olduğu `/monitor/status.active` ile gösterilir. Yanlış API örneği/bayat heartbeat canlı kabul edilmez.
 
-Yanıt kayıtları `source=live_otlp`, akış dönemi, gerçek teslim zamanı, API süresi ve pencere gecikmesini içerir. [Aşama 42 raporu](../canli_telemetri_asama42_2026-11-06.md) test ve kabul kanıtlarını içerir.
+Yanıt kayıtları `source=live_otlp`, akış dönemi, gerçek teslim zamanı, API süresi ve pencere gecikmesini içerir. Aşama 42 raporu test ve kabul kanıtlarını içerir.

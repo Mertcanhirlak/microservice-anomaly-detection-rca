@@ -2,7 +2,7 @@
 
 Ana sonuç ve kararlar: [veri_arastirmasi_2026-10-27.md](veri_arastirmasi_2026-10-27.md).
 
-28 Ekim devamı: Yerel altı örnek ve geçerli Bank oturumları için ortak Parquet okuyucusu, kalite raporu ve sabit rol kataloğu [DATA.md](../BankBackend-API/DATA.md) içinde hazır. [Aşama 4 raporu](../veri_asama4_2026-10-28.md) gerçek tarama ve çıktı sayılarını içerir. 27 Ekim erişim/hash kanıtları ve ham kaynaklar değiştirilmedi; 735 vaka yalnız indeks, tam telemetri indirmesi değildir.
+28 Ekim devamı: Yerel altı örnek ve geçerli Bank oturumları için ortak Parquet okuyucusu, kalite raporu ve sabit rol kataloğu [DATA.md](../BankBackend-API/DATA.md) içinde hazır. Aşama 4 raporu gerçek tarama ve çıktı sayılarını içerir. 27 Ekim erişim/hash kanıtları ve ham kaynaklar değiştirilmedi; 735 vaka yalnız indeks, tam telemetri indirmesi değildir.
 
 ## Klasörler
 

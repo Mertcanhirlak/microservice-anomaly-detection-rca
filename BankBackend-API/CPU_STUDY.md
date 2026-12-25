@@ -46,7 +46,7 @@ PowerShell ve Docker açık kaldığı sürece Codex bağımsız kapatılabilir.
 
 ## Tamamlanan paket
 
-4 Kasım 2026'da bağlı paket 32/32 oturum ve 16/16 çiftle tamamlandı. Hazırlanan özellikler ve sabit r2 değerlendirmesi doğrulandı. 86.592 HTTP 200 ve 3.360 tahmin kaydedildi. [Sonuçlar ve çevrimdışı karşılaştırma](../cpu_kisitlama_sonuclari_asama25_26_2026-11-04.md).
+4 Kasım 2026'da bağlı paket 32/32 oturum ve 16/16 çiftle tamamlandı. Hazırlanan özellikler ve sabit r2 değerlendirmesi doğrulandı. 86.592 HTTP 200 ve 3.360 tahmin kaydedildi. Sonuçlar ve çevrimdışı karşılaştırma.
 
 ## Account sayaç pilotu
 
@@ -54,28 +54,28 @@ PowerShell ve Docker açık kaldığı sürece Codex bağımsız kapatılabilir.
 
 İşlem bittiğinde PowerShell'deki `Paket:` satırı sonuç klasörünü gösterir. Temiz duraklatma için `-Action Stop -StudyPath <paket>` çalışır ve mevcut çiftin bitmesini bekler. Temiz duraklamadan devam etmek için `-Action Resume -StudyPath <paket> -MaxMinutes 55` kullanılır.
 
-4 Kasım 2026 pilotu 4/4 oturumla tamamlandı. 420 servis penceresinin tümünde kısıtlanma süresi değerlendirilebildi. [Pilot sonucu ve iki kanallı karar karşılaştırması](../account_cpu_sayac_sonuclari_asama28_2026-11-04.md).
+4 Kasım 2026 pilotu 4/4 oturumla tamamlandı. 420 servis penceresinin tümünde kısıtlanma süresi değerlendirilebildi. Pilot sonucu ve iki kanallı karar karşılaştırması.
 
 ## Normal CPU kotası pilotu
 
-`-Action NominalPilot -CheckPath <Account-ön-koşusu> -AdditionalCheckPath <Transfer-ön-koşusu> -MaxMinutes 100` sekiz oturumlu yeni paket açar. Normal kota her iki eşlenmiş oturumda da uygulanır. Müdahale sonunda normal kotaya, ölçüm bitince başlangıç ayarına dönülür. Yaklaşık 50–65 dakika ayır. `Status`, `Stop`, `Resume` ve `Finish` aynı paket yoluyla çalışır. [Pilot tasarımı ve kabul koşulları](../normal_cpu_kotasi_pilotu_asama29_2026-11-04.md).
+`-Action NominalPilot -CheckPath <Account-ön-koşusu> -AdditionalCheckPath <Transfer-ön-koşusu> -MaxMinutes 100` sekiz oturumlu yeni paket açar. Normal kota her iki eşlenmiş oturumda da uygulanır. Müdahale sonunda normal kotaya, ölçüm bitince başlangıç ayarına dönülür. Yaklaşık 50–65 dakika ayır. `Status`, `Stop`, `Resume` ve `Finish` aynı paket yoluyla çalışır. Pilot tasarımı ve kabul koşulları.
 
 ## Sağlıklı kota toplaması
 
-`-Action HealthyQuota -CollectionDay 1 -MaxMinutes 125` ilk 12 oturumu açar. `-CollectionDay 2 -CalibrationStudyPath <birinci-gün-paketi>` tamamlanmış ilk günden daha sonra yeni doğrulama kaydı açar. Bu modda `Stop` çift yerine tek oturum sınırını bekler. [İki günlük tasarım ve komutlar](../saglikli_cpu_kotasi_toplama_asama31_2026-11-04.md).
+`-Action HealthyQuota -CollectionDay 1 -MaxMinutes 125` ilk 12 oturumu açar. `-CollectionDay 2 -CalibrationStudyPath <birinci-gün-paketi>` tamamlanmış ilk günden daha sonra yeni doğrulama kaydı açar. Bu modda `Stop` çift yerine tek oturum sınırını bekler. İki günlük tasarım ve komutlar.
 
 Sağlıklı kota modunda, teknik bütünlüğü tam ve güvenli temizliği doğrulanan HTTP 5xx oturumu `quarantined_http_5xx` olarak saklanır ve sonraki planlı oturuma geçilir. `Status` çıktısındaki `attempted` tamamlanan denemeleri, `accepted` sağlıklı kabulü, `quarantined` dışarıda tutulan oturumları gösterir. Hazırlanan sağlıklı veri yalnız kabul edilmiş kayıtları içerir.
 
 ## Account kapasite kontrolü
 
-`-Action CapacityCheck -MaxMinutes 110` toplam 10 oturumda 0,60 ve 1,00 çekirdek ile kotasız karşılaştırmayı ölçer. Her koşul için iki bağımsız başlangıç vardır. Sonuç seçimi `capacity-report.json` dosyasına yazılır. `Stop` ve `Resume` tek oturum sınırını kullanır. [Tasarım ve aday seçme koşulları](../account_kapasite_kontrolu_asama34_2026-11-05.md).
+`-Action CapacityCheck -MaxMinutes 110` toplam 10 oturumda 0,60 ve 1,00 çekirdek ile kotasız karşılaştırmayı ölçer. Her koşul için iki bağımsız başlangıç vardır. Sonuç seçimi `capacity-report.json` dosyasına yazılır. `Stop` ve `Resume` tek oturum sınırını kullanır. Tasarım ve aday seçme koşulları.
 
 ## Doğrulanan başlangıçtan arıza karşılaştırması
 
-`-Action StableFaults -CapacityStudyPath <tamamlanan-kapasite-paketi> -MaxMinutes 100` seçilen başlangıç kotası ve ısınmayla dört eşlenmiş çift çalıştırır. Sağlıklı başlangıç, kontrol ve kota geri alma denetimleri uygulanır. [Tasarım ve tam komut](../account_sabit_baslangic_ariza_deneyi_asama35_2026-11-05.md).
+`-Action StableFaults -CapacityStudyPath <tamamlanan-kapasite-paketi> -MaxMinutes 100` seçilen başlangıç kotası ve ısınmayla dört eşlenmiş çift çalıştırır. Sağlıklı başlangıç, kontrol ve kota geri alma denetimleri uygulanır. Tasarım ve tam komut.
 
-`-Action DoseCheck -CapacityStudyPath <kapasite-paketi> -WarmupSeconds 102 -MaxMinutes 50` 0,24 ve 0,20 çekirdek dozlarını iki eşlenmiş çiftte ölçer. `dose-report.json` önceden tanımlı gecikme/hata ölçütleriyle doz seçer. [Pilot tasarımı](../account_sabit_baslangic_sonuclari_asama37_2026-11-06.md).
+`-Action DoseCheck -CapacityStudyPath <kapasite-paketi> -WarmupSeconds 102 -MaxMinutes 50` 0,24 ve 0,20 çekirdek dozlarını iki eşlenmiş çiftte ölçer. `dose-report.json` önceden tanımlı gecikme/hata ölçütleriyle doz seçer. Pilot tasarımı.
 
-`-Action ConfirmDose -DoseStudyPath <tamamlanan-doz-pilotu> -MaxMinutes 100` seçilen dozu dört yeni eşlenmiş çiftte, toplam sekiz oturumda doğrular. Pilotun mühürleri ve tahminlerden bağımsız doz seçimi yeniden doğrulanır. Dört çiftin tohumları pilottan ve birbirinden ayrıdır. Her çift içinde istek planı eşittir. İki çift kontrolle, iki çift müdahaleyle başlar. Normal kota ve ısınma pilotla aynıdır. Yeni model veya eşik eğitilmez. Yaklaşık 50–60 dakika ayır. `Stop`, `Resume`, `Status`, `Continuation` ve `Finish` aynı paket yoluyla kullanılabilir. [Doz sonucu ve tam komut](../account_doz_pilotu_sonuclari_asama38_2026-11-06.md).
+`-Action ConfirmDose -DoseStudyPath <tamamlanan-doz-pilotu> -MaxMinutes 100` seçilen dozu dört yeni eşlenmiş çiftte, toplam sekiz oturumda doğrular. Pilotun mühürleri ve tahminlerden bağımsız doz seçimi yeniden doğrulanır. Dört çiftin tohumları pilottan ve birbirinden ayrıdır. Her çift içinde istek planı eşittir. İki çift kontrolle, iki çift müdahaleyle başlar. Normal kota ve ısınma pilotla aynıdır. Yeni model veya eşik eğitilmez. Yaklaşık 50–60 dakika ayır. `Stop`, `Resume`, `Status`, `Continuation` ve `Finish` aynı paket yoluyla kullanılabilir. Doz sonucu ve tam komut.
 
 [Docker CPU sınırları](https://docs.docker.com/engine/containers/resource_constraints) · [Docker Engine sayaç uç noktası](https://docs.docker.com/reference/api/engine/version/v1.51/)

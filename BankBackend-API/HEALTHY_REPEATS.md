@@ -48,6 +48,6 @@ Bu işlem açıkça yalnız bu 12 Bank oturumunu seçer; eski üç pilot test ve
 
 ## 29 Ekim tamamlanan çalışma
 
-`experiments/studies/20261029T065158Z-healthy-repeats` tamamlandı: 12/12 oturum, 10.800 başarılı ölçüm isteği, gönderici kaybı yok. **Bu çalışma tekrar çalıştırılmamalı.** Yeni veri `datasets/prepared/20261029-repeats-v1`, özellik `datasets/features/20261029-repeats-v1`, donmuş model `models/runs/20261029-bank-repeats-v1`. Her serviste 102 eğitim/108 doğrulama penceresi, toplam 1.080 kullanılabilir servis-pencere var. Tam sonuçlar [aşama 7 raporunda](../saglikli_tekrar_asama7_2026-10-28.md).
+`experiments/studies/20261029T065158Z-healthy-repeats` tamamlandı: 12/12 oturum, 10.800 başarılı ölçüm isteği, gönderici kaybı yok. **Bu çalışma tekrar çalıştırılmamalı.** Yeni veri `datasets/prepared/20261029-repeats-v1`, özellik `datasets/features/20261029-repeats-v1`, donmuş model `models/runs/20261029-bank-repeats-v1`. Her serviste 102 eğitim/108 doğrulama penceresi, toplam 1.080 kullanılabilir servis-pencere var. Tam sonuçlar aşama 7 raporunda.
 
 İşlemci ayrıca kayıtlı gerçek başlama zamanlarıyla yeni/aynı süreç koşulunu, ölçüm öncesi-sırası-sonrası kararlılığı ve grup/rol ayrımını denetler. Denetim kaynağı ve hash'i kabul raporuyla birlikte saklanır. Sonraki [altı sağlıklı kör test](HEALTHY_HOLDOUT.md) de tamamlandı; `--test-features` arayüzüyle modeller değiştirilmeden değerlendirildi. Sonraki iş yeni arıza testleridir; tamamlanan sağlıklı toplama yeniden çalıştırılmaz.

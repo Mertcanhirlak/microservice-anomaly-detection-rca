@@ -64,6 +64,6 @@ CPU için güncel/önceki kısıtlanma oranı, önceki pencere bitişi ve iki s�
 
 ## Doğrulama
 
-İlk API sürümünde 20 test geçti. Canlı adaptörle toplam 40 API/önbellek/akış testi geçti. Beş mevcut gruptaki **798 pencere / 3.990 servis tahmini** güncel HTTP sürümünde de puan, eşik, alarm, kararsızlık ve kaynak adayında çevrimdışı çıktıyla eşleşti. Bu mühendislik eşdeğerliği kontrolüdür. Yeni model başarısı veya yeni kör test değildir. [Canlı kabul raporu](../canli_telemetri_asama42_2026-11-06.md).
+İlk API sürümünde 20 test geçti. Canlı adaptörle toplam 40 API/önbellek/akış testi geçti. Beş mevcut gruptaki **798 pencere / 3.990 servis tahmini** güncel HTTP sürümünde de puan, eşik, alarm, kararsızlık ve kaynak adayında çevrimdışı çıktıyla eşleşti. Bu mühendislik eşdeğerliği kontrolüdür. Yeni model başarısı veya yeni kör test değildir. Canlı kabul raporu.
 
-[Aşama 41 raporu](../ml_api_asama41_2026-11-06.md), [son mühürlü HTTP çıktısı](../validation/ml-api-20261106/http-replay-v2/summary.json) ve [kabul kaydı](../validation/ml-api-20261106/acceptance.json).
+Aşama 41 raporu, [son mühürlü HTTP çıktısı](../validation/ml-api-20261106/http-replay-v2/summary.json) ve [kabul kaydı](../validation/ml-api-20261106/acceptance.json).

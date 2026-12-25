@@ -1,7 +1,7 @@
 # ML veri araştırması, erişim doğrulaması ve veri stratejisi
 
 **Tarih:** 27 Ekim 2026  
-**Bağlı plan:** [plan1.0.md](../plan1.0.md)  
+**Bağlı plan:** plan1.0.md  
 **Durum:** Kaynak taraması, örnek indirme ve veri yapısı incelemesi tamamlandı. Model eğitimi ve uygulama kurulumu yapılmadı.
 
 ## 1. Karar

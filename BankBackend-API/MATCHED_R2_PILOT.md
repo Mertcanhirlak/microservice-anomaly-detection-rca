@@ -1,6 +1,6 @@
 # r2 eşlenmiş kontrol ve arıza pilotu
 
-3 Kasım 2026 koşusunda 5/6 oturum teknik kabul aldı. Son arıza oturumu iz arşivi nedeniyle reddedildi. İki sağlam çift ayrı bir geliştirme çıktısında değerlendirildi. [Aşama 22 raporu](../eslenmis_ariza_pilotu_asama22_2026-11-03.md).
+3 Kasım 2026 koşusunda 5/6 oturum teknik kabul aldı. Son arıza oturumu iz arşivi nedeniyle reddedildi. İki sağlam çift ayrı bir geliştirme çıktısında değerlendirildi. Aşama 22 raporu.
 
 Pilot, iki günlük sağlıklı veriyle eğitilen `20261102-v2-two-day-r2` paketini üç trafik koşulunda değerlendirir. Her koşul için bir sağlıklı kontrol ve bir arızalı oturum vardır.
 

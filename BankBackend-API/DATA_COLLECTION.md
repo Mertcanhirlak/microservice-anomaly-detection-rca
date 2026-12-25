@@ -18,7 +18,7 @@ Docker Desktop ve mevcut mikroservis ortamı açıkken herhangi bir PowerShell
 penceresinde çalıştırın:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-Data.ps1"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-Data.ps1"
 ```
 
 Varsayılan `development` paketi **16 oturumdur**: dört sağlıklı eğitim adayı,
@@ -31,7 +31,7 @@ yeterliliği taahhüdü değildir; sonrasında kapsam raporunu inceleyeceğiz.
 Ortam kapalıysa, Docker Desktop'ı açtıktan sonra mevcut görüntülerle başlatın:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Start-Microservices.ps1" -NoBuild
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Start-Microservices.ps1" -NoBuild
 ```
 
 `rtk` ve `../tmp/ml_venv/Scripts/python.exe` kurulu olmalıdır; mevcut bilgisayarda
@@ -91,9 +91,9 @@ Başta yazılan **Kampanya:** klasör yolunu saklayın. İlerleme `console.log` 
 `state.json` içinde tutulur. Aşağıdaki `PAKET_KLASORU` yerine bu yolu yazın:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-Data.ps1" -Action Status -CampaignPath "PAKET_KLASORU"
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-Data.ps1" -Action Stop -CampaignPath "PAKET_KLASORU"
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-Data.ps1" -Action Run -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-Data.ps1" -Action Status -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-Data.ps1" -Action Stop -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-Data.ps1" -Action Run -CampaignPath "PAKET_KLASORU"
 ```
 
 `Stop` ikinci terminalden verilir; mevcut oturum bitip doğrulanınca duraklar.
@@ -138,7 +138,7 @@ Sağlıklı hata oranının sürekli sıfır olması da normal olabilir; raporda
 Hazırlamayı ertelemek için `-SkipPrepare` kullanın. Sonradan:
 
 ```powershell
-rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\ramze\OneDrive\Desktop\mikroservis_ml\BankBackend-API\scripts\Collect-Data.ps1" -Action Prepare -CampaignPath "PAKET_KLASORU"
+rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\Collect-Data.ps1" -Action Prepare -CampaignPath "PAKET_KLASORU"
 ```
 
 Tamamlanmış aynı seçki tekrar hazırlanmaz; mevcut hazırlanmış kayıtların
@@ -156,7 +156,7 @@ hazırlayabilir. Bu bir devam/retry komutu değildir; orijinal kampanya ve
 roller değişmez. Başarılı kayıtların keyfî çıkarılması ve yarım eşlenmiş
 çiftler reddedilir. 31 Ekim'deki ilk günlük kampanyanın 15 sağlam oturumu
 bu yolla hazırlandı; ayrıntılar
-[aşama 13 raporunda](../veri_toplama_analizi_asama13_2026-10-31.md).
+aşama 13 raporunda.
 
 ## Kalite ve yeterlilik
 

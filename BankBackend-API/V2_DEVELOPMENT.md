@@ -5,7 +5,7 @@
 20'şer modelle kaydedildi. Ayrı günler arası sağlıklı sonuç istatistiksel/yönlü
 1/360, IF/birleşik 92/360 sistem yanlış alarmıdır. Ana paketin arıza duyarlılığı
 henüz ölçülmedi. Sırada hedefli eşlenmiş kontrol/arıza pilotu var.
-[Aşama 21](../iki_gun_egitim_asama21_2026-11-02.md) ve
+Aşama 21 ve
 [TWO_DAY_TRAINING.md](TWO_DAY_TRAINING.md) günceldir. Aşağıdaki r1 protokolü
 tarihsel kayıt olarak korunur; JSON veya mevcut paketlerin üzerine yazılmaz.
 
@@ -15,22 +15,22 @@ kullanılabilir vektör ve 3.432 fit girdisi var. Sıradaki iş ilk günün kayn
 köprüsünü koruyan yeni girdi seçkisi/protokol revizyonu, ayrı eğitim/kalibrasyon
 ve ana eğitimden ayrı günler arası geliştirme denemesidir. Mevcut r1 JSON ve
 modeller korunur; yeni eğitim bu kabul incelemesinde yapılmadı.
-[Aşama 20](../dengeli_veri_ikinci_gun_asama20_2026-11-02.md).
+Aşama 20.
 
 **1 Kasım veri güncellemesi:** Dengeli birinci gün 24/24 koşulla hazır; eksik
 1/sn eğitim kapsamı tamamlandı. Farklı gerçek gün tekrarı hâlâ gerekiyor.
 Ardından yeni protokol revizyonuyla eğitim/kalibrasyon yapılacak; mevcut r1
-modelleri ve kayıtlı JSON politikası korunur. [Aşama 19 sonuçları](../dengeli_veri_tamamlama_asama19_2026-11-01.md).
+modelleri ve kayıtlı JSON politikası korunur. Aşama 19 sonuçları.
 
 **Sonuç güncellemesi:** İlk karşılaştırma tamamlandı. `directional_robust`
 kayıtlı geliştirme hedeflerini geçti; referans istatistiksel yöntemle aynı
 kararları verdi. Birleşik aday yüksek yanlış alarmla elendi. Ayrıntılar
-[aşama 16 raporunda](../v2_degerlendirme_asama16_2026-10-31.md). Model/eşikler
+aşama 16 raporunda. Model/eşikler
 değişmedi; nihai kör test ve ML iyileştirmesi henüz tamamlanmadı.
 
 **Uygulama güncellemesi:** Dört yöntem beş serviste eğitildi ve
 `models/runs/20261031-v2-development-r1` altında geliştirme için sabitlendi.
-[Aşama 15 raporu](../v2_egitim_asama15_2026-10-31.md) gerçek eğitim ve doğrulama
+Aşama 15 raporu gerçek eğitim ve doğrulama
 kayıtlarını içerir. Dört çiftte geliştirme değerlendirmesi sonrasında yapıldı.
 Aşağıdaki planın ilk kaydı ve o tarihteki belgesi, aşama 14'ün mühürlü
 `protocol-snapshot.zip` dosyasında korunur; kayıtlı JSON politikası değişmedi.
@@ -61,7 +61,7 @@ ayrı yöntemlerle araştıracak. Daha iyi sonuç alacağımız peşinen varsay�
 
 Girdi, kabul edilmiş
 `datasets/collections/20261031T084208Z-collection-development-bdac35dc-reviewed/`
-seçkisidir. [Aşama 13](../veri_toplama_analizi_asama13_2026-10-31.md) kullanım
+seçkisidir. Aşama 13 kullanım
 kararını ve 16. oturumun dışlanma gerekçesini içerir.
 
 | İş | Oturumlar | Kullanım |
